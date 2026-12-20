@@ -1,0 +1,51 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_env: str = "development"
+    data_dir: str = "../data"
+
+    database_url: str = "postgresql+asyncpg://sanjeevani:sanjeevani_secret@localhost:5432/sanjeevani"
+
+    jwt_secret: str = "sanjeevani-dev-jwt-secret-change-in-production"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+    refresh_token_expire_days: int = 7
+    cookie_secure: bool = False
+    cookie_samesite: str = "lax"
+
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:8000/api/auth/google/callback"
+    frontend_url: str = "http://localhost:3000"
+
+    cors_origins: str = "http://localhost,http://localhost:3000"
+
+    google_genai_api_key: str = ""
+    google_places_api_key: str = ""
+
+    @property
+    def resolved_data_dir(self) -> Path:
+        p = Path(self.data_dir)
+        if p.is_absolute():
+            return p
+        # Resolve relative to backend root or cwd
+        backend_relative = Path(__file__).resolve().parents[2] / self.data_dir
+        if backend_relative.exists():
+            return backend_relative.resolve()
+        return (Path.cwd() / self.data_dir).resolve()
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,26 @@
+botanical_name,sanskrit_name,common_name,part_used,rasa,virya,vipaka,dosha_action,primary_indications,source_reference
+Withania somnifera,Ashwagandha,Indian Ginseng,Root,Tikta Kashaya Madhura,Ushna,Madhura,Vata-Kapha Shamaka,"Stress anxiety insomnia fatigue muscle strength immunity",NMPB / FRLHT Indian Medicinal Plants
+Tinospora cordifolia,Guduchi / Amrita,Giloy,Stem,Tikta Kashaya,Ushna,Madhura,Tridoshaghna,"Fever immunity liver protection gout diabetes skin health",NMPB / FRLHT Indian Medicinal Plants
+Phyllanthus emblica,Amalaki,Amla / Indian Gooseberry,Fruit,Pancha Rasa (Amla dominant),Sheeta,Madhura,Tridoshaghna (Pitta focus),"Acidity immunity hair health eye health rejuvenation antioxidant",NMPB / FRLHT Indian Medicinal Plants
+Bacopa monnieri,Brahmi,Water Hyssop,Whole plant,Tikta Kashaya Madhura,Sheeta,Madhura,Tridoshaghna,"Memory focus anxiety sleep cognitive health",NMPB / FRLHT Indian Medicinal Plants
+Terminalia arjuna,Arjuna,Arjun Tree,Bark,Kashaya,Sheeta,Katu,Kapha-Pitta Shamaka,"Cardiac wellness blood pressure palpitations wound healing",NMPB / FRLHT Indian Medicinal Plants
+Ocimum tenuiflorum,Tulsi,Holy Basil,Leaf,Katu Tikta,Ushna,Katu,Kapha-Vata Shamaka,"Cough cold fever allergic rhinitis respiratory immunity",NMPB / FRLHT Indian Medicinal Plants
+Curcuma longa,Haridra,Turmeric,Rhizome,Tikta Katu,Ushna,Katu,Tridoshaghna (Kapha-Vata),"Inflammation allergies diabetes skin eczema wound healing",NMPB / FRLHT Indian Medicinal Plants
+Azadirachta indica,Nimba,Neem,Leaf / Bark,Tikta Kashaya,Sheeta,Katu,Kapha-Pitta Shamaka,"Eczema acne skin infections blood purification fever",NMPB / FRLHT Indian Medicinal Plants
+Glycyrrhiza glabra,Yashtimadhu,Mulethi / Licorice,Root,Madhura,Sheeta,Madhura,Vata-Pitta Shamaka,"Sore throat cough hyperacidity ulcers voice hoarseness",NMPB / FRLHT Indian Medicinal Plants
+Tribulus terrestris,Gokshura,Puncture Vine,Fruit,Madhura,Sheeta,Madhura,Tridoshaghna,"UTI kidney stones urinary burning vitality prostate support",NMPB / FRLHT Indian Medicinal Plants
+Boerhavia diffusa,Punarnava,Hogweed,Root / Whole plant,Madhura Tikta Kashaya,Ushna,Madhura,Tridoshaghna,"Edema liver jaundice anemia kidney health urinary support",NMPB / FRLHT Indian Medicinal Plants
+Terminalia chebula,Haritaki,Harad / Chebulic Myrobalan,Fruit,Pancha Rasa (Kashaya dominant),Ushna,Madhura,Tridoshaghna,"Constipation piles digestive motility rejuvenation",NMPB / FRLHT Indian Medicinal Plants
+Terminalia bellirica,Bibhitaki,Baheda,Fruit,Kashaya,Ushna,Madhura,Kapha-Pitta Shamaka,"Cough respiratory congestion hair health digestion",NMPB / FRLHT Indian Medicinal Plants
+Asparagus racemosus,Shatavari,Wild Asparagus,Root,Madhura Tikta,Sheeta,Madhura,Vata-Pitta Shamaka,"Hyperacidity hormonal balance lactation stress ulcers",NMPB / FRLHT Indian Medicinal Plants
+Commiphora wightii,Guggulu,Indian Bdellium,Oleo-gum resin,Tikta Katu,Ushna,Katu,Tridoshaghna (Vata-Kapha),"Arthritis cholesterol obesity thyroid sciatica inflammation",NMPB / FRLHT Indian Medicinal Plants
+Justicia adhatoda,Vasa / Vasaka,Malabar Nut,Leaf,Tikta Kashaya,Sheeta,Katu,Kapha-Pitta Shamaka,"Bronchial asthma cough congestion bleeding disorders",NMPB / FRLHT Indian Medicinal Plants
+Piper longum,Pippali,Long Pepper,Fruit / Root,Katu,Anushna-Sheeta,Madhura,Vata-Kapha Shamaka,"Cough asthma indigestion bioavailability enhancer fever",NMPB / FRLHT Indian Medicinal Plants
+Nardostachys jatamansi,Jatamansi,Spikenard,Rhizome,Tikta Kashaya Madhura,Sheeta,Katu,Tridoshaghna,"Insomnia anxiety hypertension migraine palpitations",NMPB / FRLHT Indian Medicinal Plants
+Phyllanthus niruri,Bhumyamalaki,Stonebreaker,Whole plant,Tikta Kashaya Madhura,Sheeta,Madhura,Kapha-Pitta Shamaka,"Jaundice viral hepatitis fatty liver kidney stones",NMPB / FRLHT Indian Medicinal Plants
+Gymnema sylvestre,Gudmar,Madhunashini,Leaf,Kashaya Tikta,Ushna,Katu,Kapha-Vata Shamaka,"Diabetes blood sugar control lipid metabolism",NMPB / FRLHT Indian Medicinal Plants
+Boswellia serrata,Shallaki,Indian Frankincense,Resin,Kashaya Tikta Madhura,Ushna,Katu,Kapha-Pitta Shamaka,"Osteoarthritis joint pain swelling rheumatoid inflammation",NMPB / FRLHT Indian Medicinal Plants
+Zingiber officinale,Shunthi / Ardraka,Ginger,Rhizome,Katu,Ushna,Madhura,Vata-Kapha Shamaka,"Indigestion bloating nausea arthritis cough cold",NMPB / FRLHT Indian Medicinal Plants
+Convolvulus pluricaulis,Shankhpushpi,Morning Glory,Whole plant,Tikta Kashaya,Sheeta,Madhura,Tridoshaghna,"Memory anxiety insomnia mental fatigue hypertension",NMPB / FRLHT Indian Medicinal Plants
+Rubia cordifolia,Manjistha,Indian Madder,Root,Tikta Kashaya Madhura,Ushna,Katu,Kapha-Pitta Shamaka,"Skin disorders eczema gout blood purification acne",NMPB / FRLHT Indian Medicinal Plants
+Aegle marmelos,Bilva,Bael,Fruit / Root,Kashaya Tikta,Ushna,Katu,Vata-Kapha Shamaka,"IBS diarrhea grahani colitis digestive inflammation",NMPB / FRLHT Indian Medicinal Plants

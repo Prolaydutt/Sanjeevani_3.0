@@ -1,0 +1,123 @@
+[
+  {
+    "id": "fever",
+    "symptom": "Fever / High Body Temperature",
+    "keywords": ["fever", "high temperature", "chills", "bukhar", "jwara", "sweating", "body ache"],
+    "primaryDosha": "Pitta-Vata",
+    "bodySystem": "Systemic / Immune",
+    "possibleConditions": ["Fever (Jwara)", "Viral Upper Respiratory Infection"],
+    "redFlags": ["Temperature above 103 F (39.4 C)", "Stiff neck", "Confusion or seizures", "Fever lasting more than 3 days"],
+    "recommendedHerbs": ["Giloy (Guduchi)", "Tulsi", "Kalmegh", "Coriander"],
+    "guidance": "Stay hydrated with warm boiled water and light rice gruel; monitor temperature every 4 hours."
+  },
+  {
+    "id": "cough-congestion",
+    "symptom": "Cough & Chest Congestion",
+    "keywords": ["cough", "phlegm", "mucus", "sore throat", "khansi", "wheezing", "shortness of breath", "chest tightness"],
+    "primaryDosha": "Kapha-Vata",
+    "bodySystem": "Respiratory",
+    "possibleConditions": ["Dry & Productive Cough (Kasa)", "Bronchial Asthma (Tamaka Shwasa)", "Allergic Rhinitis & Sinusitis (Pratishyaya)"],
+    "redFlags": ["Severe shortness of breath", "Bluish lips", "Coughing up blood", "Chest pain"],
+    "recommendedHerbs": ["Vasaka", "Tulsi", "Pippali", "Mulethi (Yashtimadhu)"],
+    "guidance": "Use warm steam inhalation and ginger-tulsi decoction; avoid cold beverages and dairy at night."
+  },
+  {
+    "id": "acidity-reflux",
+    "symptom": "Heartburn, Acidity & Reflux",
+    "keywords": ["acidity", "heartburn", "acid reflux", "sour belching", "burning stomach", "gastritis", "amlapitta", "nausea"],
+    "primaryDosha": "Pitta",
+    "bodySystem": "Digestive",
+    "possibleConditions": ["Hyperacidity & GERD (Amlapitta)"],
+    "redFlags": ["Crushing chest pain", "Pain radiating to jaw or left arm", "Black tarry stools", "Vomiting blood"],
+    "recommendedHerbs": ["Amalaki", "Shatavari", "Yashtimadhu", "Fennel"],
+    "guidance": "Favor cooling foods, small regular meals, and avoid lying down within 2 hours of eating."
+  },
+  {
+    "id": "indigestion-bloating",
+    "symptom": "Bloating, Gas & Indigestion",
+    "keywords": ["bloating", "gas", "indigestion", "constipation", "hard stool", "cramps", "diarrhea", "ibs", "kabz", "badhazmi"],
+    "primaryDosha": "Vata-Kapha",
+    "bodySystem": "Digestive",
+    "possibleConditions": ["Indigestion & Bloating (Agnimandya)", "Constipation (Vibandha)", "Irritable Bowel & Malabsorption (Grahani)"],
+    "redFlags": ["Severe acute abdominal pain", "Persistent vomiting", "Blood in stool", "Unexplained weight loss"],
+    "recommendedHerbs": ["Shunthi (Ginger)", "Ajwain", "Hing", "Triphala", "Bilva"],
+    "guidance": "Sip warm water, eat warm freshly cooked meals, and support digestive fire (Agni) before heavy meals."
+  },
+  {
+    "id": "joint-pain",
+    "symptom": "Joint Pain, Stiffness & Backache",
+    "keywords": ["joint pain", "knee pain", "arthritis", "stiffness", "swelling", "back pain", "sciatica", "toe pain", "gout"],
+    "primaryDosha": "Vata",
+    "bodySystem": "Musculoskeletal",
+    "possibleConditions": ["Osteoarthritis & Joint Pain (Sandhivata)", "Rheumatoid & Inflammatory Arthritis (Amavata)", "Sciatica & Lower Back Pain (Gridhrasi)", "Gout & High Uric Acid (Vatarakta)"],
+    "redFlags": ["Sudden hot red swollen single joint with fever", "Loss of bladder/bowel control", "Sudden leg weakness"],
+    "recommendedHerbs": ["Shallaki", "Guggulu", "Nirgundi", "Rasna", "Guduchi"],
+    "guidance": "Apply gentle warm herbal oil massage (unless joint is hot/acutely inflamed) and avoid cold damp exposure."
+  },
+  {
+    "id": "headache-migraine",
+    "symptom": "Headache & Migraine",
+    "keywords": ["headache", "migraine", "throbbing head", "light sensitivity", "aura", "dizziness", "sinus headache"],
+    "primaryDosha": "Vata-Pitta",
+    "bodySystem": "Neurological",
+    "possibleConditions": ["Migraine & Headache (Ardhavabhedaka)", "Hypertension Support (Raktachapa)"],
+    "redFlags": ["Sudden worst headache of life", "Headache with fever and stiff neck", "Vision loss or slurred speech"],
+    "recommendedHerbs": ["Brahmi", "Jatamansi", "Pathya (Haritaki)", "Coriander"],
+    "guidance": "Rest in a quiet dark room, maintain regular hydration and sleep, and check blood pressure if recurrent."
+  },
+  {
+    "id": "stress-insomnia",
+    "symptom": "Insomnia, Anxiety & Mental Fatigue",
+    "keywords": ["insomnia", "cant sleep", "sleeplessness", "anxiety", "stress", "worry", "restless", "brain fog", "memory"],
+    "primaryDosha": "Vata",
+    "bodySystem": "Neurological / Mental Wellness",
+    "possibleConditions": ["Insomnia & Sleep Disturbance (Anidra)", "Anxiety & Stress (Chittodvega)", "Memory & Cognitive Fatigue (Smritibhransha)"],
+    "redFlags": ["Thoughts of self-harm", "Severe chest pain during panic", "Sudden confusion"],
+    "recommendedHerbs": ["Ashwagandha", "Brahmi", "Jatamansi", "Shankhpushpi"],
+    "guidance": "Establish a calming evening routine, practice slow pranayama breathing, and limit evening stimulants."
+  },
+  {
+    "id": "metabolic-blood-sugar",
+    "symptom": "Excessive Thirst, Fatigue & Metabolic Symptoms",
+    "keywords": ["thirst", "frequent urination", "diabetes", "sugar", "fatigue", "weight gain", "tingling feet", "thyroid"],
+    "primaryDosha": "Kapha-Vata",
+    "bodySystem": "Endocrine / Metabolic",
+    "possibleConditions": ["Diabetes & Metabolic Disorder (Madhumeha)", "Thyroid & Glandular Swelling (Galaganda)", "Obesity & Dyslipidemia (Sthaulya)"],
+    "redFlags": ["Fruity breath with rapid breathing", "Severe confusion or fainting", "Non-healing foot ulcer"],
+    "recommendedHerbs": ["Gudmar", "Vijaysar", "Jamun seed", "Turmeric", "Kanchanar"],
+    "guidance": "Pair Ayurvedic dietary discipline (millets, bitter greens) with regular blood glucose and thyroid lab monitoring."
+  },
+  {
+    "id": "urinary-kidney",
+    "symptom": "Burning Urination & Flank Discomfort",
+    "keywords": ["burning urination", "uti", "urinary", "kidney stone", "flank pain", "cloudy urine", "frequent urge"],
+    "primaryDosha": "Pitta-Kapha",
+    "bodySystem": "Renal / Urinary",
+    "possibleConditions": ["Urinary Tract Infection (Mutrakrichra)", "Kidney Stone Support (Ashmari)"],
+    "redFlags": ["High fever with chills", "Severe back/flank pain", "Visible blood in urine", "Inability to urinate"],
+    "recommendedHerbs": ["Gokshura", "Punarnava", "Varuna", "Pashanbheda"],
+    "guidance": "Increase clean water and barley water intake; obtain urine testing or imaging if fever or severe pain is present."
+  },
+  {
+    "id": "skin-hair",
+    "symptom": "Skin Rash, Itching & Hair Fall",
+    "keywords": ["rash", "itching", "eczema", "skin", "acne", "hair fall", "dandruff", "dry scalp", "allergy"],
+    "primaryDosha": "Pitta-Kapha",
+    "bodySystem": "Integumentary",
+    "possibleConditions": ["Skin Eczema & Dermatitis (Vicharchika)", "Hair Fall & Premature Greying (Khalitya)"],
+    "redFlags": ["Spreading red streaks or pus", "Facial/lip swelling with trouble breathing", "High fever with rash"],
+    "recommendedHerbs": ["Neem", "Manjistha", "Haridra", "Bhringraj", "Amalaki"],
+    "guidance": "Avoid harsh chemical irritants and incompatible food combinations; prioritize gentle cooling bitter herbs."
+  },
+  {
+    "id": "cardiac-liver",
+    "symptom": "Palpitations, Yellow Eyes or Severe Fatigue",
+    "keywords": ["palpitations", "chest tightness", "high bp", "blood pressure", "jaundice", "yellow eyes", "dark urine", "anemia", "pale"],
+    "primaryDosha": "Pitta-Vata",
+    "bodySystem": "Cardiovascular / Hepatic",
+    "possibleConditions": ["Cardiac Wellness & Angina Support (Hridayaroga)", "Hypertension Support (Raktachapa)", "Jaundice & Liver Dysfunction (Kamala)", "Anemia (Pandu)"],
+    "redFlags": ["Crushing chest pain", "Shortness of breath at rest", "Fainting", "Severe jaundice with confusion"],
+    "recommendedHerbs": ["Arjuna", "Bhumyamalaki", "Kutki", "Punarnava"],
+    "guidance": "Seek prompt clinical evaluation (ECG, BP, LFT, CBC) before relying solely on supportive herbal regimens."
+  }
+]
