@@ -39,53 +39,65 @@ def _demo_facilities(req: NearbyFacilitiesRequest, message: str) -> NearbyFacili
 
 
 async def find_nearby_facilities(req: NearbyFacilitiesRequest) -> NearbyFacilitiesResponse:
-    api_key = get_settings().google_places_api_key.strip()
+    api_key = get_settings().resolved_geoapify_key
     if not api_key:
         return _demo_facilities(
             req,
-            "GOOGLE_PLACES_API_KEY is not configured on FastAPI backend. Showing sample fallback pins.",
+            "GEOAPIFY_KEY / GEOAPIFY_API_KEY is not configured on FastAPI backend. Showing sample fallback pins.",
         )
 
-    keyword = {"blood_bank": "blood bank", "pharmacy": "pharmacy medical store", "hospital": "hospital clinic"}[req.type]
-    params: dict[str, str] = {
-        "location": f"{req.lat},{req.lng}",
-        "radius": str(req.radius_meters),
-        "keyword": keyword,
-        "key": api_key,
+    categories = {
+        "hospital": "healthcare.hospital,healthcare.clinic_or_praxis",
+        "pharmacy": "healthcare.pharmacy",
+        "blood_bank": "healthcare",
+    }[req.type]
+
+    params: dict[str, str | int] = {
+        "categories": categories,
+        "filter": f"circle:{req.lng},{req.lat},{req.radius_meters}",
+        "bias": f"proximity:{req.lng},{req.lat}",
+        "limit": 15,
+        "apiKey": api_key,
     }
-    if req.type != "blood_bank":
-        params["type"] = req.type
 
     try:
-        async with httpx.AsyncClient(timeout=6.0) as client:
-            resp = await client.get("https://maps.googleapis.com/maps/api/place/nearbysearch/json", params=params)
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get("https://api.geoapify.com/v2/places", params=params)
             resp.raise_for_status()
             data = resp.json()
 
-        status_str = data.get("status", "")
-        if status_str not in {"OK", "ZERO_RESULTS"}:
-            return _demo_facilities(req, f"Places API returned {status_str}. Showing sample fallback pins.")
-
+        features = data.get("features", [])
         facilities: list[MedicalFacilityOut] = []
-        for item in data.get("results", [])[:15]:
-            loc = item.get("geometry", {}).get("location")
-            if not loc:
+        for idx, feat in enumerate(features):
+            props = feat.get("properties") or {}
+            coords = (feat.get("geometry") or {}).get("coordinates") or []
+            lat = props.get("lat") if props.get("lat") is not None else (coords[1] if len(coords) >= 2 else None)
+            lng = props.get("lon") if props.get("lon") is not None else (coords[0] if len(coords) >= 2 else None)
+            if lat is None or lng is None:
                 continue
-            pid = item["place_id"]
+
+            pid = str(props.get("place_id") or f"geoapify-{idx}")
+            name = props.get("name") or props.get("address_line1") or "Medical Facility"
+            address = props.get("formatted") or props.get("address_line2") or "Address unavailable"
+
             facilities.append(
                 MedicalFacilityOut(
                     id=pid,
-                    name=item.get("name", "Medical Facility"),
-                    address=item.get("vicinity", "Address unavailable"),
-                    lat=float(loc["lat"]),
-                    lng=float(loc["lng"]),
+                    name=str(name),
+                    address=str(address),
+                    lat=float(lat),
+                    lng=float(lng),
                     category=req.type,
-                    rating=item.get("rating"),
-                    user_ratings_total=item.get("user_ratings_total"),
-                    open_now=item.get("opening_hours", {}).get("open_now"),
-                    place_url=f"https://www.google.com/maps/place/?q=place_id:{pid}",
+                    rating=None,
+                    user_ratings_total=None,
+                    open_now=None,
+                    place_url=f"https://www.google.com/maps/search/?api=1&query={lat},{lng}",
                 )
             )
-        return NearbyFacilitiesResponse(facilities=facilities, source="google_places")
+
+        if not facilities:
+            return _demo_facilities(req, "No nearby places returned by Geoapify for this area. Showing sample fallback pins.")
+
+        return NearbyFacilitiesResponse(facilities=facilities, source="geoapify")
     except Exception as exc:
-        return _demo_facilities(req, f"Places lookup failed ({exc}). Showing sample fallback pins.")
+        return _demo_facilities(req, f"Geoapify Places lookup failed ({exc}). Showing sample fallback pins.")

@@ -272,6 +272,7 @@ async def run_ayurvedic_nlp_pipeline(query: str, prakriti: str = "unknown") -> A
     markdown = _build_markdown(query, prakriti, conditions, medicines, plants, red_flags)
 
     return AyurvedicSymptomResponse(
+        query=query,
         nlp_classification=NlpClassificationOut(
             intent=predicted_intent,
             confidence=confidence,

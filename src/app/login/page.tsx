@@ -3,10 +3,10 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Leaf, Loader2, Lock, Mail } from "lucide-react";
+import { apiClient, getApiUrl } from "@/lib/api-client";
 import { loginSchema, type LoginInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,20 +32,15 @@ function LoginFormContent() {
     setError(null);
     setLoading(true);
     try {
-      const res = await signIn("credentials", {
-        email: values.email,
-        password: values.password,
-        redirect: false,
-      });
-
-      if (res?.error) {
-        setError("Invalid email or password (or database is not running yet).");
-      } else {
-        router.push(callbackUrl);
-        router.refresh();
-      }
-    } catch {
-      setError("Authentication request failed.");
+      await apiClient.login({ email: values.email, password: values.password });
+      router.push(callbackUrl);
+      router.refresh();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Invalid email or password (or backend/database is not running yet)."
+      );
     } finally {
       setLoading(false);
     }
@@ -59,7 +54,7 @@ function LoginFormContent() {
         </Link>
         <CardTitle className="text-xl">Sign in to Sanjeevani</CardTitle>
         <CardDescription>
-          Layer 2 Security · JWT Sessions with Google OAuth &amp; Credentials
+          Layer 3 Security · FastAPI httpOnly JWT Sessions with Google OAuth &amp; Credentials
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -123,7 +118,9 @@ function LoginFormContent() {
           type="button"
           variant="outline"
           className="w-full"
-          onClick={() => signIn("google", { callbackUrl })}
+          onClick={() => {
+            window.location.href = getApiUrl("/api/auth/google/login");
+          }}
         >
           Continue with Google OAuth
         </Button>

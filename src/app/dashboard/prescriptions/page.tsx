@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2, ShieldAlert, Stethoscope, Upload } from "lucide-react";
+import { apiClient, type PrescriptionResponse } from "@/lib/api-client";
 import { prescriptionSchema, type PrescriptionInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,22 +13,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
 
-interface PrescriptionResult {
-  prescriberOrClinic: string;
-  diagnosisOrNotes: string;
-  medications: Array<{
-    name: string;
-    genericComposition: string;
-    dosage: string;
-    frequency: string;
-    duration: string;
-    purpose: string;
-    instructions: string;
-  }>;
-  safetyChecks: string[];
-  markdownSummary: string;
-}
-
 const SAMPLE_RX = `Rx:
 1. Tab Augmentin 625 Duo - 1 tab BD x 5 days after food
 2. Tab Pan-D - 1 cap OD before breakfast x 10 days
@@ -35,7 +20,7 @@ const SAMPLE_RX = `Rx:
 4. Syp Ascoril LS - 10 ml TID x 5 days`;
 
 export default function PrescriptionParserPage() {
-  const [result, setResult] = useState<PrescriptionResult | null>(null);
+  const [result, setResult] = useState<PrescriptionResponse | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -63,19 +48,14 @@ export default function PrescriptionParserPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/prescriptions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+      const data = await apiClient.parsePrescription({
+        prescription_text: values.prescriptionText,
+        file_data_url: values.fileDataUrl,
+        mime_type: values.mimeType,
       });
-      const data = (await res.json()) as PrescriptionResult & { error?: string };
-      if (!res.ok) {
-        setError(data.error ?? "Failed to parse prescription.");
-        return;
-      }
       setResult(data);
-    } catch {
-      setError("Network error while calling the Genkit Prescription Parser.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to parse prescription.");
     } finally {
       setLoading(false);
     }
@@ -85,7 +65,7 @@ export default function PrescriptionParserPage() {
     <div className="space-y-6">
       <div>
         <Badge variant="secondary" className="mb-2">
-          Layer 4A · Firebase Genkit + Gemini 2.5 Flash Prescription Parsing
+          Layer 5A · google-genai SDK + Gemini 2.5 Flash Prescription Parsing
         </Badge>
         <h1 className="text-2xl font-bold tracking-tight">Prescription Parser</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -163,7 +143,7 @@ export default function PrescriptionParserPage() {
                     <CardTitle className="text-base">{med.name}</CardTitle>
                     <Badge variant="secondary">{med.frequency}</Badge>
                   </div>
-                  <CardDescription className="text-xs">{med.genericComposition}</CardDescription>
+                  <CardDescription className="text-xs">{med.generic_composition}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-1.5 text-xs">
                   <p>
@@ -178,7 +158,7 @@ export default function PrescriptionParserPage() {
             ))}
           </div>
 
-          {result.safetyChecks.length > 0 && (
+          {result.safety_checks.length > 0 && (
             <Card className="border-amber-200 bg-amber-50/70">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-sm text-amber-900">
@@ -187,7 +167,7 @@ export default function PrescriptionParserPage() {
               </CardHeader>
               <CardContent>
                 <ul className="list-disc pl-5 text-xs text-amber-900 space-y-1">
-                  {result.safetyChecks.map((note) => (
+                  {result.safety_checks.map((note) => (
                     <li key={note}>{note}</li>
                   ))}
                 </ul>
@@ -200,7 +180,7 @@ export default function PrescriptionParserPage() {
               <CardTitle className="text-base">Structured Schedule Overview</CardTitle>
             </CardHeader>
             <CardContent>
-              <MarkdownRenderer content={result.markdownSummary} />
+              <MarkdownRenderer content={result.markdown_summary} />
             </CardContent>
           </Card>
         </div>

@@ -1,5 +1,6 @@
-import fs from "node:fs/promises";
-import path from "node:path";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -14,94 +15,89 @@ import {
   Pill,
   Stethoscope,
 } from "lucide-react";
-import { auth } from "@/lib/auth";
-import { isDatabaseAvailable } from "@/db";
-import { isGeminiConfigured } from "@/lib/ai/genkit";
+import { apiClient, type HealthStatus, type UserProfile } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
-async function checkModelArtifact(): Promise<boolean> {
-  try {
-    await fs.access(path.join(process.cwd(), "data", "model.nlp"));
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 const MODULES = [
   {
     title: "Ayurvedic Symptom Checker",
-    description: "node-nlp model.nlp + parallel CSV & JSON retrieval + Web Speech API",
+    description: "scikit-learn model.joblib + parallel pandas & JSON retrieval + Web Speech API",
     href: "/dashboard/symptoms",
     icon: Leaf,
-    tag: "Layer 4B · Local NLP",
+    tag: "Layer 5B · Local NLP",
   },
   {
     title: "Medical Report Summarizer",
     description: "Gemini 2.5 Flash OCR, biomarker extraction & plain-English summary",
     href: "/dashboard/reports",
     icon: FileText,
-    tag: "Layer 4A · Genkit",
+    tag: "Layer 5A · google-genai",
   },
   {
     title: "Prescription Parser",
     description: "Extract drug salts, dosages, schedules, and pharmacist safety checks",
     href: "/dashboard/prescriptions",
     icon: Stethoscope,
-    tag: "Layer 4A · Genkit",
+    tag: "Layer 5A · google-genai",
   },
   {
     title: "Medicine Comparison",
-    description: "Indian generic & Jan Aushadhi alternatives via Genkit Web Search Tool",
+    description: "Indian generic & Jan Aushadhi alternatives via Gemini Google Search grounding",
     href: "/dashboard/medicines",
     icon: Pill,
-    tag: "Layer 4A · Web Search",
+    tag: "Layer 5A · Search Grounding",
   },
   {
     title: "Hospital Cost Estimator",
     description: "Procedure estimates across Indian hospital tiers & room categories",
     href: "/dashboard/cost-estimator",
     icon: Hospital,
-    tag: "Layer 4A · Genkit",
+    tag: "Layer 5A · google-genai",
   },
   {
     title: "Health News",
-    description: "Live WebMD & ScienceDaily RSS feeds with static curated fallback",
+    description: "Live WebMD & ScienceDaily RSS feeds via httpx + feedparser with static fallback",
     href: "/dashboard/news",
     icon: Newspaper,
-    tag: "Layer 5A · RSS",
+    tag: "Layer 6 · RSS",
   },
   {
     title: "Nearby Medical Facilities",
-    description: "Google Maps & Places lookup for hospitals, pharmacies, and blood banks",
+    description: "Google Maps & server-side Places lookup for hospitals, pharmacies, and blood banks",
     href: "/dashboard/facilities",
     icon: MapPin,
-    tag: "Layer 5B · Maps",
+    tag: "Layer 6 · Maps",
   },
 ];
 
-export default async function DashboardOverviewPage() {
-  const [session, dbOnline, nlpReady] = await Promise.all([
-    auth(),
-    isDatabaseAvailable(),
-    checkModelArtifact(),
-  ]);
+export default function DashboardOverviewPage() {
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [health, setHealth] = useState<HealthStatus | null>(null);
 
-  const geminiReady = isGeminiConfigured();
+  useEffect(() => {
+    Promise.allSettled([apiClient.me(), apiClient.health()]).then(([meRes, healthRes]) => {
+      if (meRes.status === "fulfilled") setUser(meRes.value);
+      if (healthRes.status === "fulfilled") setHealth(healthRes.value);
+    });
+  }, []);
+
+  const nlpReady = Boolean(health?.nlp_model_loaded);
+  const geminiReady = Boolean(health?.gemini_configured);
+  const dbOnline = Boolean(health?.db_connected);
   const mapsReady = Boolean(
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_PLACES_API_KEY
+    process.env.NEXT_PUBLIC_GEOAPIFY_API_KEY || health?.places_configured
   );
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Welcome back, {session?.user?.name?.split(" ")[0] || "Patient"}
+          Welcome back, {user?.name?.split(" ")[0] || "Patient"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Layer 7 Sanjeevani Dashboard · Unified access to both Generative AI (4A) and Custom NLP
-          (4B) pipelines.
+          Layer 8 Sanjeevani Dashboard · Unified access to both Generative AI (5A) and Custom NLP
+          (5B) FastAPI pipelines.
         </p>
       </div>
 
@@ -110,14 +106,14 @@ export default async function DashboardOverviewPage() {
         <Card>
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <CardDescription className="text-xs font-medium">Layer 4B · model.nlp</CardDescription>
+              <CardDescription className="text-xs font-medium">Layer 5B · model.joblib</CardDescription>
               <Cpu className="h-4 w-4 text-primary" />
             </div>
             <CardTitle className="text-base">Custom NLP Engine</CardTitle>
           </CardHeader>
           <CardContent>
             <Badge variant={nlpReady ? "secondary" : "destructive"}>
-              {nlpReady ? "Trained Artifact Loaded" : "Missing model.nlp"}
+              {nlpReady ? "Trained Artifact Loaded" : "Missing model.joblib"}
             </Badge>
           </CardContent>
         </Card>
@@ -125,7 +121,7 @@ export default async function DashboardOverviewPage() {
         <Card>
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <CardDescription className="text-xs font-medium">Layer 4A · Genkit</CardDescription>
+              <CardDescription className="text-xs font-medium">Layer 5A · google-genai</CardDescription>
               <Bot className="h-4 w-4 text-primary" />
             </div>
             <CardTitle className="text-base">Gemini 2.5 Flash</CardTitle>
@@ -140,10 +136,10 @@ export default async function DashboardOverviewPage() {
         <Card>
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <CardDescription className="text-xs font-medium">Layer 6A · PostgreSQL</CardDescription>
+              <CardDescription className="text-xs font-medium">Layer 7 · PostgreSQL</CardDescription>
               <Database className="h-4 w-4 text-primary" />
             </div>
-            <CardTitle className="text-base">Drizzle ORM</CardTitle>
+            <CardTitle className="text-base">SQLAlchemy 2.0</CardTitle>
           </CardHeader>
           <CardContent>
             <Badge variant={dbOnline ? "secondary" : "amber"}>
@@ -155,14 +151,14 @@ export default async function DashboardOverviewPage() {
         <Card>
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <CardDescription className="text-xs font-medium">Layer 5B · Location</CardDescription>
+              <CardDescription className="text-xs font-medium">Layer 6 · Location</CardDescription>
               <MapPin className="h-4 w-4 text-primary" />
             </div>
-            <CardTitle className="text-base">Google Maps &amp; Places</CardTitle>
+            <CardTitle className="text-base">Geoapify Maps &amp; Places</CardTitle>
           </CardHeader>
           <CardContent>
             <Badge variant={mapsReady ? "secondary" : "amber"}>
-              {mapsReady ? "Maps API Configured" : "Sample Pin Mode"}
+              {mapsReady ? "Geoapify Configured" : "Sample Pin Mode"}
             </Badge>
           </CardContent>
         </Card>

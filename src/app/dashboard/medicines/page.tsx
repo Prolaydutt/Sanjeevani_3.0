@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { apiClient, type MedicineCompareResponse } from "@/lib/api-client";
 import { medicineCompareSchema, type MedicineCompareInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,26 +22,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
 
-interface MedicineComparisonResult {
-  queriedMedicine: string;
-  activeComposition: string;
-  therapeuticClass: string;
-  estimatedOriginalPriceInr: number;
-  indianAlternatives: Array<{
-    brandOrGenericName: string;
-    manufacturer: string;
-    type: "Jan Aushadhi Generic" | "Indian Branded Generic" | "Branded Equivalent";
-    estimatedPriceInr: number;
-    compositionMatch: string;
-    notes: string;
-  }>;
-  sideEffectsAndWarnings: string[];
-  ayurvedicSupportNote: string;
-  markdownSummary: string;
-}
-
 export default function MedicineComparisonPage() {
-  const [result, setResult] = useState<MedicineComparisonResult | null>(null);
+  const [result, setResult] = useState<MedicineCompareResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -62,19 +45,14 @@ export default function MedicineComparisonPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/medicines", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+      const data = await apiClient.compareMedicine({
+        medicine_name: values.medicineName,
+        prefer_generic: values.preferGeneric,
+        include_ayurvedic_context: values.includeAyurvedicContext,
       });
-      const data = (await res.json()) as MedicineComparisonResult & { error?: string };
-      if (!res.ok) {
-        setError(data.error ?? "Failed to compare medicine.");
-        return;
-      }
       setResult(data);
-    } catch {
-      setError("Network error while calling Genkit Medicine Comparison flow.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to compare medicine.");
     } finally {
       setLoading(false);
     }
@@ -83,12 +61,12 @@ export default function MedicineComparisonPage() {
   const chartData = result
     ? [
         {
-          name: result.queriedMedicine.slice(0, 18),
-          priceInr: result.estimatedOriginalPriceInr,
+          name: result.queried_medicine.slice(0, 18),
+          priceInr: result.estimated_original_price_inr,
         },
-        ...result.indianAlternatives.map((alt) => ({
-          name: alt.brandOrGenericName.slice(0, 18),
-          priceInr: alt.estimatedPriceInr,
+        ...result.indian_alternatives.map((alt) => ({
+          name: alt.brand_or_generic_name.slice(0, 18),
+          priceInr: alt.estimated_price_inr,
         })),
       ]
     : [];
@@ -97,7 +75,7 @@ export default function MedicineComparisonPage() {
     <div className="space-y-6">
       <div>
         <Badge variant="secondary" className="mb-2">
-          Layer 4A · Gemini 2.5 Flash + Genkit Web Search Tool
+          Layer 5A · Gemini 2.5 Flash + Google Search Grounding
         </Badge>
         <h1 className="text-2xl font-bold tracking-tight">
           Medicine Comparison &amp; Indian Alternatives
@@ -170,19 +148,19 @@ export default function MedicineComparisonPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Pill className="h-4 w-4 text-primary" />
-                  {result.queriedMedicine}
+                  {result.queried_medicine}
                 </CardTitle>
-                <CardDescription className="text-xs">{result.therapeuticClass}</CardDescription>
+                <CardDescription className="text-xs">{result.therapeutic_class}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 <p>
-                  <strong>Active Composition:</strong> {result.activeComposition}
+                  <strong>Active Composition:</strong> {result.active_composition}
                 </p>
                 <p>
-                  <strong>Estimated Reference MRP:</strong> ₹{result.estimatedOriginalPriceInr}
+                  <strong>Estimated Reference MRP:</strong> ₹{result.estimated_original_price_inr}
                 </p>
                 <div className="rounded-lg bg-secondary/70 p-3 text-secondary-foreground">
-                  <strong>Integrative Note:</strong> {result.ayurvedicSupportNote}
+                  <strong>Integrative Note:</strong> {result.ayurvedic_support_note}
                 </div>
               </CardContent>
             </Card>
@@ -206,12 +184,12 @@ export default function MedicineComparisonPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {result.indianAlternatives.map((alt) => (
-              <Card key={alt.brandOrGenericName}>
+            {result.indian_alternatives.map((alt) => (
+              <Card key={alt.brand_or_generic_name}>
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-base">{alt.brandOrGenericName}</CardTitle>
-                    <Badge variant="secondary">₹{alt.estimatedPriceInr}</Badge>
+                    <CardTitle className="text-base">{alt.brand_or_generic_name}</CardTitle>
+                    <Badge variant="secondary">₹{alt.estimated_price_inr}</Badge>
                   </div>
                   <CardDescription className="text-xs">
                     {alt.type} · {alt.manufacturer}
@@ -219,7 +197,7 @@ export default function MedicineComparisonPage() {
                 </CardHeader>
                 <CardContent className="space-y-1 text-xs">
                   <p>
-                    <strong>Composition Match:</strong> {alt.compositionMatch}
+                    <strong>Composition Match:</strong> {alt.composition_match}
                   </p>
                   <p className="text-muted-foreground">{alt.notes}</p>
                 </CardContent>
@@ -232,7 +210,7 @@ export default function MedicineComparisonPage() {
               <CardTitle className="text-base">Detailed Comparison &amp; Safety Guidance</CardTitle>
             </CardHeader>
             <CardContent>
-              <MarkdownRenderer content={result.markdownSummary} />
+              <MarkdownRenderer content={result.markdown_summary} />
             </CardContent>
           </Card>
         </div>

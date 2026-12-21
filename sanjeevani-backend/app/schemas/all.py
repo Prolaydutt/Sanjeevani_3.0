@@ -278,7 +278,7 @@ class MedicalFacilityOut(BaseModel):
 
 class NearbyFacilitiesResponse(BaseModel):
     facilities: list[MedicalFacilityOut]
-    source: Literal["google_places", "demo_fallback"]
+    source: Literal["geoapify", "google_places", "demo_fallback"]
     message: str | None = None
 
 

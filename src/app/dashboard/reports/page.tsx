@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, FileText, Loader2, Upload } from "lucide-react";
+import { apiClient, type MedicalReportResponse } from "@/lib/api-client";
 import { medicalReportSchema, type MedicalReportInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,20 +13,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
-
-interface ReportResult {
-  reportType: string;
-  extractedBiomarkers: Array<{
-    name: string;
-    value: string;
-    referenceRange: string;
-    status: "normal" | "high" | "low" | "borderline" | "unknown";
-  }>;
-  keyFindings: string[];
-  questionsForDoctor: string[];
-  urgentWarnings: string[];
-  markdownSummary: string;
-}
 
 const SAMPLE_REPORT = `Complete Blood Count & Metabolic Panel
 Hemoglobin: 10.4 g/dL (Ref: 13.0 - 17.0)
@@ -36,7 +23,7 @@ Vitamin D (25-OH): 16 ng/mL (Ref: 30 - 100)
 TSH: 3.1 mIU/L (Ref: 0.4 - 4.5)`;
 
 export default function MedicalReportsPage() {
-  const [result, setResult] = useState<ReportResult | null>(null);
+  const [result, setResult] = useState<MedicalReportResponse | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -64,19 +51,15 @@ export default function MedicalReportsPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/reports", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+      const data = await apiClient.analyzeReport({
+        report_text: values.reportText,
+        file_data_url: values.fileDataUrl,
+        mime_type: values.mimeType,
+        patient_context: values.patientContext,
       });
-      const data = (await res.json()) as ReportResult & { error?: string };
-      if (!res.ok) {
-        setError(data.error ?? "Failed to analyze report.");
-        return;
-      }
       setResult(data);
-    } catch {
-      setError("Network error while calling the Genkit Medical Report flow.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to analyze report.");
     } finally {
       setLoading(false);
     }
@@ -86,7 +69,7 @@ export default function MedicalReportsPage() {
     <div className="space-y-6">
       <div>
         <Badge variant="secondary" className="mb-2">
-          Layer 4A · Firebase Genkit + Gemini 2.5 Flash OCR &amp; Summarization
+          Layer 5A · google-genai SDK + Gemini 2.5 Flash OCR &amp; Summarization
         </Badge>
         <h1 className="text-2xl font-bold tracking-tight">Medical Report Processing</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -99,7 +82,7 @@ export default function MedicalReportsPage() {
         <CardHeader>
           <CardTitle className="text-base">Upload or Paste Medical Report</CardTitle>
           <CardDescription>
-            Validated with Zod and processed by the Genkit <code className="text-xs">medicalReportFlow</code>.
+            Validated with Pydantic v2 and processed by the FastAPI <code className="text-xs">google-genai</code> pipeline.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -172,9 +155,9 @@ export default function MedicalReportsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">{result.reportType}</CardTitle>
+                <CardTitle className="text-base">{result.report_type}</CardTitle>
                 <Badge variant="secondary">
-                  {result.extractedBiomarkers.length} Biomarkers Extracted
+                  {result.extracted_biomarkers.length} Biomarkers Extracted
                 </Badge>
               </div>
             </CardHeader>
@@ -189,11 +172,11 @@ export default function MedicalReportsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {result.extractedBiomarkers.map((b) => (
+                  {result.extracted_biomarkers.map((b) => (
                     <tr key={b.name} className="border-b border-border">
                       <td className="p-2.5 font-medium">{b.name}</td>
                       <td className="p-2.5">{b.value}</td>
-                      <td className="p-2.5 text-muted-foreground">{b.referenceRange}</td>
+                      <td className="p-2.5 text-muted-foreground">{b.reference_range}</td>
                       <td className="p-2.5">
                         <Badge
                           variant={
@@ -219,14 +202,14 @@ export default function MedicalReportsPage() {
               <CardTitle className="text-base">Patient-Friendly Summary &amp; Doctor Questions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <MarkdownRenderer content={result.markdownSummary} />
-              {result.questionsForDoctor.length > 0 && (
+              <MarkdownRenderer content={result.markdown_summary} />
+              {result.questions_for_doctor.length > 0 && (
                 <div className="rounded-lg border border-border bg-muted/40 p-4">
                   <p className="mb-2 text-xs font-semibold text-foreground">
                     Questions to Ask Your Physician
                   </p>
                   <ul className="list-disc pl-5 text-xs text-muted-foreground space-y-1">
-                    {result.questionsForDoctor.map((q) => (
+                    {result.questions_for_doctor.map((q) => (
                       <li key={q}>{q}</li>
                     ))}
                   </ul>

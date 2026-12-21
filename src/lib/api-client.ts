@@ -170,7 +170,7 @@ export interface MedicalFacility {
 
 export interface NearbyFacilitiesResponse {
   facilities: MedicalFacility[];
-  source: "google_places" | "demo_fallback";
+  source: "geoapify" | "google_places" | "demo_fallback";
   message?: string | null;
 }
 

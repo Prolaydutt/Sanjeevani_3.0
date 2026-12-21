@@ -58,5 +58,5 @@ async def health_check():
         db_connected=db_ok,
         nlp_model_loaded=nlp_ok,
         gemini_configured=is_gemini_configured(),
-        places_configured=bool(settings.google_places_api_key.strip()),
+        places_configured=bool(settings.resolved_geoapify_key),
     )

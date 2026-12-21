@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://sanjeevani:sanjeevani_secret@localhost:5432/sanjeevani"
 
-    jwt_secret: str = "sanjeevani-dev-jwt-secret-change-in-production"
+    jwt_secret: str
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
@@ -28,7 +28,12 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost,http://localhost:3000"
 
     google_genai_api_key: str = ""
-    google_places_api_key: str = ""
+    geoapify_key: str = ""
+    geoapify_api_key: str = ""
+
+    @property
+    def resolved_geoapify_key(self) -> str:
+        return self.geoapify_key.strip() or self.geoapify_api_key.strip()
 
     @property
     def resolved_data_dir(self) -> Path:

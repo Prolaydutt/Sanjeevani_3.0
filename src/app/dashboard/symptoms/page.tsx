@@ -20,8 +20,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { apiClient, type AyurvedicSymptomResponse } from "@/lib/api-client";
 import { symptomCheckSchema, type SymptomCheckInput } from "@/lib/validation/schemas";
-import type { AyurvedicSymptomResponse } from "@/lib/ai/nlp-retriever";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -63,19 +63,14 @@ export default function AyurvedicSymptomCheckerPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/symptoms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+      const data = await apiClient.checkSymptoms({
+        query: values.query,
+        prakriti: values.prakriti,
+        age: values.age,
       });
-      const data = (await res.json()) as AyurvedicSymptomResponse & { error?: string };
-      if (!res.ok) {
-        setError(data.error ?? "Failed to evaluate symptoms.");
-        return;
-      }
       setResult(data);
-    } catch {
-      setError("Network error while querying the Custom NLP pipeline.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to evaluate symptoms.");
     } finally {
       setLoading(false);
     }
@@ -86,12 +81,12 @@ export default function AyurvedicSymptomCheckerPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Badge variant="secondary" className="mb-2">
-            Layer 4B · Custom NLP (node-nlp + model.nlp) &amp; Parallel CSV/JSON Retrieval
+            Layer 5B · scikit-learn (model.joblib) &amp; Parallel pandas/JSON Retrieval
           </Badge>
           <h1 className="text-2xl font-bold tracking-tight">Ayurvedic Symptom Checker</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Describe your symptoms by typing or speaking (Web Speech API). Queries run locally
-            through <code className="text-xs">model.nlp</code> and parallel AyurGenixAI CSV + JSON
+            Describe your symptoms by typing or speaking (Web Speech API). Queries run on FastAPI
+            through <code className="text-xs">model.joblib</code> and parallel AyurGenixAI CSV + JSON
             retrievers.
           </p>
         </div>
@@ -186,28 +181,28 @@ export default function AyurvedicSymptomCheckerPage() {
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="rounded-lg bg-muted/70 p-3 space-y-1">
-                  <p className="text-muted-foreground">Predicted Intent (model.nlp)</p>
+                  <p className="text-muted-foreground">Predicted Intent (model.joblib)</p>
                   <p className="font-semibold text-foreground break-all">
-                    {result.nlpClassification.intent}
+                    {result.nlp_classification.intent}
                   </p>
                   <p className="text-primary font-medium">
-                    Confidence: {(result.nlpClassification.confidence * 100).toFixed(1)}%
+                    Confidence: {(result.nlp_classification.confidence * 100).toFixed(1)}%
                   </p>
                 </div>
                 <div className="flex items-center justify-between rounded-lg border border-border p-3">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <GitBranch className="h-3.5 w-3.5" /> CSV Branch Matches
                   </span>
-                  <Badge variant="secondary">{result.parallelBranches.csvBranchCount}</Badge>
+                  <Badge variant="secondary">{result.parallel_branches.csv_branch_count}</Badge>
                 </div>
                 <div className="flex items-center justify-between rounded-lg border border-border p-3">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <GitBranch className="h-3.5 w-3.5" /> JSON Branch Matches
                   </span>
-                  <Badge variant="secondary">{result.parallelBranches.jsonBranchCount}</Badge>
+                  <Badge variant="secondary">{result.parallel_branches.json_branch_count}</Badge>
                 </div>
                 <p className="text-[11px] text-muted-foreground">
-                  Converged in {result.parallelBranches.executionMs} ms
+                  Converged in {result.parallel_branches.execution_ms} ms
                 </p>
               </CardContent>
             </Card>
@@ -221,7 +216,7 @@ export default function AyurvedicSymptomCheckerPage() {
               </CardHeader>
               <CardContent className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={result.doshaProfile} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                  <BarChart data={result.dosha_profile} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e3" />
                     <XAxis dataKey="dosha" fontSize={12} />
                     <YAxis domain={[0, 100]} fontSize={12} />
@@ -233,7 +228,7 @@ export default function AyurvedicSymptomCheckerPage() {
             </Card>
           </div>
 
-          {result.redFlags.length > 0 && (
+          {result.red_flags.length > 0 && (
             <Card className="border-red-200 bg-red-50/70">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-sm text-red-800">
@@ -242,7 +237,7 @@ export default function AyurvedicSymptomCheckerPage() {
               </CardHeader>
               <CardContent>
                 <ul className="list-disc pl-5 text-xs text-red-800 space-y-1">
-                  {result.redFlags.map((flag) => (
+                  {result.red_flags.map((flag) => (
                     <li key={flag}>{flag}</li>
                   ))}
                 </ul>
@@ -255,16 +250,16 @@ export default function AyurvedicSymptomCheckerPage() {
               <TabsList>
                 <TabsTrigger value="summary">Structured Summary</TabsTrigger>
                 <TabsTrigger value="csv">
-                  AyurGenixAI CSV ({result.matchedConditions.length})
+                  AyurGenixAI CSV ({result.matched_conditions.length})
                 </TabsTrigger>
                 <TabsTrigger value="json">
-                  Formulations JSON ({result.matchedFormulations.length})
+                  Formulations JSON ({result.matched_formulations.length})
                 </TabsTrigger>
                 <TabsTrigger value="plants">
-                  Medicinal Plants ({result.matchedPlants.length})
+                  Medicinal Plants ({result.matched_plants.length})
                 </TabsTrigger>
               </TabsList>
-              <VoiceReadoutButton text={result.markdownSummary} />
+              <VoiceReadoutButton text={result.markdown_summary} />
             </div>
 
             <TabsContent value="summary">
@@ -272,18 +267,18 @@ export default function AyurvedicSymptomCheckerPage() {
                 <CardHeader className="pb-2">
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Sparkles className="h-4 w-4 text-primary" />
-                    Layer 7 · Converged Ayurvedic Assessment
+                    Layer 8 · Converged Ayurvedic Assessment
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <MarkdownRenderer content={result.markdownSummary} />
+                  <MarkdownRenderer content={result.markdown_summary} />
                 </CardContent>
               </Card>
             </TabsContent>
 
             <TabsContent value="csv">
               <div className="grid gap-4 md:grid-cols-2">
-                {result.matchedConditions.map((m) => (
+                {result.matched_conditions.map((m) => (
                   <Card key={m.record.disease}>
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-2">
@@ -315,7 +310,7 @@ export default function AyurvedicSymptomCheckerPage() {
 
             <TabsContent value="json">
               <div className="grid gap-4 md:grid-cols-2">
-                {result.matchedFormulations.map((med) => (
+                {result.matched_formulations.map((med) => (
                   <Card key={med.id}>
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between">
@@ -347,7 +342,7 @@ export default function AyurvedicSymptomCheckerPage() {
 
             <TabsContent value="plants">
               <div className="grid gap-4 md:grid-cols-2">
-                {result.matchedPlants.map((plant) => (
+                {result.matched_plants.map((plant) => (
                   <Card key={plant.botanical_name}>
                     <CardHeader className="pb-2">
                       <CardTitle className="text-base">

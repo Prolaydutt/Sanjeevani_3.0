@@ -1,27 +1,58 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { APIProvider, Map as GoogleMap, Marker } from "@vis.gl/react-google-maps";
-import { Compass, ExternalLink, Loader2, MapPin, Star } from "lucide-react";
-import type {
-  FacilityCategory,
-  MedicalFacility,
-  NearbyFacilitiesResponse,
-} from "@/lib/services/location-services";
+import { Compass, ExternalLink, Loader2, MapPin, Minus, Plus, Star } from "lucide-react";
+import {
+  apiClient,
+  type FacilityCategory,
+  type MedicalFacility,
+  type NearbyFacilitiesResponse,
+} from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 const DEFAULT_COORDS = { lat: 28.5672, lng: 77.21 }; // New Delhi default
 
+function buildGeoapifyStaticMapUrl(
+  apiKey: string,
+  center: { lat: number; lng: number },
+  zoom: number,
+  facilities: MedicalFacility[],
+  selectedId?: string
+): string {
+  const params = new URLSearchParams({
+    style: "osm-bright",
+    width: "900",
+    height: "460",
+    center: `lonlat:${center.lng},${center.lat}`,
+    zoom: String(zoom),
+    apiKey,
+  });
+
+  const markers = facilities.slice(0, 15).map((f) => {
+    const isSelected = f.id === selectedId;
+    const color = isSelected ? "#dc2626" : "#166534";
+    const size = isSelected ? "large" : "medium";
+    return `lonlat:${f.lng},${f.lat};type:material;color:${color};size:${size}`;
+  });
+
+  if (markers.length > 0) {
+    params.set("marker", markers.join("|"));
+  }
+
+  return `https://maps.geoapify.com/v1/staticmap?${params.toString()}`;
+}
+
 export default function NearbyFacilitiesPage() {
   const [coords, setCoords] = useState(DEFAULT_COORDS);
+  const [zoom, setZoom] = useState(13);
   const [category, setCategory] = useState<FacilityCategory>("hospital");
   const [data, setData] = useState<NearbyFacilitiesResponse | null>(null);
   const [selected, setSelected] = useState<MedicalFacility | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
+  const geoapifyKey = process.env.NEXT_PUBLIC_GEOAPIFY_API_KEY || "";
 
   const searchFacilities = async (
     targetCoords = coords,
@@ -29,17 +60,12 @@ export default function NearbyFacilitiesPage() {
   ) => {
     setLoading(true);
     try {
-      const res = await fetch("/api/facilities", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          lat: targetCoords.lat,
-          lng: targetCoords.lng,
-          type: targetCategory,
-          radiusMeters: 5000,
-        }),
+      const json = await apiClient.nearbyFacilities({
+        lat: targetCoords.lat,
+        lng: targetCoords.lng,
+        type: targetCategory,
+        radius_meters: 5000,
       });
-      const json = (await res.json()) as NearbyFacilitiesResponse;
       setData(json);
       setSelected(json.facilities?.[0] ?? null);
     } finally {
@@ -61,12 +87,17 @@ export default function NearbyFacilitiesPage() {
     });
   };
 
+  const mapCenter = selected ? { lat: selected.lat, lng: selected.lng } : coords;
+  const mapUrl = geoapifyKey
+    ? buildGeoapifyStaticMapUrl(geoapifyKey, mapCenter, zoom, data?.facilities ?? [], selected?.id)
+    : "";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Badge variant="secondary" className="mb-2">
-            Layer 5B · Google Maps API · Google Places API · @vis.gl/react-google-maps
+            Layer 6 · Geoapify Places API &amp; Geoapify Static Map
           </Badge>
           <h1 className="text-2xl font-bold tracking-tight">Nearby Medical Facilities</h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -110,46 +141,60 @@ export default function NearbyFacilitiesPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Interactive Google Map */}
+        {/* Geoapify Map */}
         <Card className="lg:col-span-2 overflow-hidden">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Interactive Facility Map</CardTitle>
-            <CardDescription className="text-xs">
-              Center: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
-            </CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <div>
+              <CardTitle className="text-sm">Geoapify Facility Map</CardTitle>
+              <CardDescription className="text-xs">
+                Center: {mapCenter.lat.toFixed(4)}, {mapCenter.lng.toFixed(4)} · Zoom {zoom}x
+              </CardDescription>
+            </div>
+            {geoapifyKey && (
+              <div className="flex items-center gap-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={() => setZoom((z) => Math.max(10, z - 1))}
+                  aria-label="Zoom out"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="h-7 w-7"
+                  onClick={() => setZoom((z) => Math.min(17, z + 1))}
+                  aria-label="Zoom in"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+            )}
           </CardHeader>
           <CardContent className="p-0">
-            {mapsApiKey ? (
-              <div className="h-[420px] w-full">
-                <APIProvider apiKey={mapsApiKey}>
-                  <GoogleMap
-                    defaultCenter={coords}
-                    center={selected ? { lat: selected.lat, lng: selected.lng } : coords}
-                    defaultZoom={13}
-                    gestureHandling="greedy"
-                  >
-                    {(data?.facilities ?? []).map((facility) => (
-                      <Marker
-                        key={facility.id}
-                        position={{ lat: facility.lat, lng: facility.lng }}
-                        title={facility.name}
-                        onClick={() => setSelected(facility)}
-                      />
-                    ))}
-                  </GoogleMap>
-                </APIProvider>
+            {geoapifyKey ? (
+              <div className="relative h-[420px] w-full bg-muted/30">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={mapUrl}
+                  alt="Geoapify map of nearby medical facilities"
+                  className="h-full w-full object-cover"
+                />
               </div>
             ) : (
               <div className="flex h-[420px] flex-col items-center justify-center bg-muted/50 px-6 text-center">
                 <MapPin className="mb-3 h-10 w-10 text-primary/70" />
                 <p className="text-sm font-semibold text-foreground">
-                  Google Maps Interactive Canvas Ready
+                  Geoapify Map Canvas Ready
                 </p>
                 <p className="mt-1 max-w-md text-xs text-muted-foreground">
-                  Add <code className="rounded bg-white px-1 py-0.5">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code>{" "}
-                  in <code className="rounded bg-white px-1 py-0.5">.env</code> to render live{" "}
-                  <code className="rounded bg-white px-1 py-0.5">@vis.gl/react-google-maps</code>{" "}
-                  tiles alongside the facility pins listed on the right.
+                  Add <code className="rounded bg-white px-1 py-0.5">NEXT_PUBLIC_GEOAPIFY_API_KEY</code>{" "}
+                  in <code className="rounded bg-white px-1 py-0.5">.env</code> to render Geoapify
+                  map tiles alongside the facility pins listed on the right.
                 </p>
               </div>
             )}
@@ -178,12 +223,12 @@ export default function NearbyFacilitiesPage() {
                 </div>
                 <CardDescription className="text-xs">{facility.address}</CardDescription>
                 <div className="mt-2 flex items-center justify-between text-[11px]">
-                  <span className={facility.openNow ? "text-emerald-700 font-medium" : "text-muted-foreground"}>
-                    {facility.openNow ? "Open now" : "Hours not listed"}
+                  <span className={facility.open_now ? "text-emerald-700 font-medium" : "text-muted-foreground"}>
+                    {facility.open_now ? "Open now" : "Tap pin to center map"}
                   </span>
                   <a
                     href={
-                      facility.placeUrl ||
+                      facility.place_url ||
                       `https://www.google.com/maps/search/?api=1&query=${facility.lat},${facility.lng}`
                     }
                     target="_blank"

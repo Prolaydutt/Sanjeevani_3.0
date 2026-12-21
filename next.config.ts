@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["node-nlp", "pg", "bcryptjs", "genkit", "@genkit-ai/google-genai"],
+  output: "standalone",
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "maps.googleapis.com" },
+      { protocol: "https", hostname: "maps.geoapify.com" },
     ],
   },
 };

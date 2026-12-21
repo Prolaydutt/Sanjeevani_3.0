@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sanjeevani — Seven-Layer AI Healthcare & Ayurvedic Intelligence",
+  title: "Sanjeevani — Decoupled AI Healthcare & Ayurvedic Intelligence",
   description:
-    "Clinical AI & Ayurvedic intelligence platform powered by Next.js 16, NextAuth v5, Firebase Genkit (Gemini 2.5 Flash), node-nlp, and PostgreSQL.",
+    "Clinical AI & Ayurvedic intelligence platform powered by Next.js 16, FastAPI, Google GenAI (Gemini 2.5 Flash), scikit-learn, and PostgreSQL.",
 };
 
 export default function RootLayout({

@@ -22,9 +22,9 @@ const FEATURES = [
   {
     title: "Ayurvedic Symptom Checking",
     description:
-      "Custom node-nlp intent model with parallel AyurGenixAI CSV & local JSON retrieval and Web Speech voice input.",
+      "Custom scikit-learn intent model with parallel AyurGenixAI CSV & local JSON retrieval and Web Speech voice input.",
     icon: Leaf,
-    pipeline: "Layer 4B · Custom NLP",
+    pipeline: "Layer 5B · Custom NLP",
     href: "/dashboard/symptoms",
   },
   {
@@ -32,7 +32,7 @@ const FEATURES = [
     description:
       "Upload lab reports or paste findings for Gemini 2.5 Flash OCR, biomarker extraction, and plain-language summaries.",
     icon: FileText,
-    pipeline: "Layer 4A · Genkit AI",
+    pipeline: "Layer 5A · google-genai",
     href: "/dashboard/reports",
   },
   {
@@ -40,15 +40,15 @@ const FEATURES = [
     description:
       "Structured extraction of medications, dosages, frequencies, and red-flag drug interactions.",
     icon: Stethoscope,
-    pipeline: "Layer 4A · Genkit AI",
+    pipeline: "Layer 5A · google-genai",
     href: "/dashboard/prescriptions",
   },
   {
     title: "Medicine Comparison & Alternatives",
     description:
-      "Compare branded drugs against bioequivalent Indian generics using the Genkit Web Search Tool.",
+      "Compare branded drugs against bioequivalent Indian generics using Gemini Google Search grounding.",
     icon: Pill,
-    pipeline: "Layer 4A · Web Search Tool",
+    pipeline: "Layer 5A · Search Grounding",
     href: "/dashboard/medicines",
   },
   {
@@ -56,27 +56,28 @@ const FEATURES = [
     description:
       "City- and tier-aware procedure cost ranges across government, charitable, and corporate hospitals.",
     icon: Hospital,
-    pipeline: "Layer 4A · Genkit AI",
+    pipeline: "Layer 5A · google-genai",
     href: "/dashboard/cost-estimator",
   },
   {
     title: "Health News & Nearby Facilities",
     description:
-      "Live WebMD & ScienceDaily RSS briefings plus Google Maps & Places discovery for hospitals, pharmacies, and blood banks.",
+      "Live WebMD & ScienceDaily RSS briefings via httpx + feedparser plus server-side Google Places discovery.",
     icon: MapPin,
-    pipeline: "Layer 5 · External Services",
+    pipeline: "Layer 6 · External Services",
     href: "/dashboard/facilities",
   },
 ];
 
 const LAYERS = [
   { num: "L1", name: "Client / Presentation", tech: "Next.js 16 App Router, React 19, Tailwind, shadcn/ui, Recharts, Web Speech API" },
-  { num: "L2", name: "Authentication & Security", tech: "NextAuth.js v5, Middleware, Google OAuth, Credentials + bcryptjs, JWT, Drizzle Adapter" },
-  { num: "L3", name: "Application Backend", tech: "Next.js Server Actions, API Routes, TypeScript, React Hook Form, Zod" },
-  { num: "L4", name: "AI & Intelligence (Dual)", tech: "Genkit + Gemini 2.5 Flash + Web Search Tool | node-nlp + model.nlp + Parallel CSV/JSON" },
-  { num: "L5", name: "External Integrations", tech: "WebMD & ScienceDaily RSS Scraper + Static Fallback | Google Maps & Places API" },
-  { num: "L6", name: "Database & Knowledge Base", tech: "PostgreSQL, Drizzle ORM, Docker | AyurGenixAI CSV, NMPB/FRLHT Plants, JSON" },
-  { num: "L7", name: "Response & Presentation", tech: "Structured Response Generation, React Markdown Renderer, Sanjeevani Dashboard" },
+  { num: "L2", name: "Gateway & Infrastructure", tech: "Nginx Reverse Proxy in Docker, TLS, CORS, Rate Limiting, Request-Size Limits" },
+  { num: "L3", name: "Authentication & Security", tech: "Authlib (Google OAuth), PyJWT, bcrypt, httpOnly Cookies, FastAPI Depends" },
+  { num: "L4", name: "Application Backend", tech: "FastAPI, Uvicorn/Gunicorn, Pydantic v2, Feature APIRouters" },
+  { num: "L5", name: "AI & Intelligence (Dual)", tech: "google-genai (Gemini 2.5 Flash + Search Grounding) | scikit-learn (model.joblib) + pandas" },
+  { num: "L6", name: "External Integrations", tech: "httpx + feedparser (WebMD & ScienceDaily RSS) | Server-side Google Places API" },
+  { num: "L7", name: "Database & Knowledge Base", tech: "PostgreSQL, SQLAlchemy 2.0 (asyncpg), Alembic | AyurGenixAI CSV, Plants, JSON" },
+  { num: "L8", name: "Response & Presentation", tech: "Structured JSON + Markdown, React Markdown Renderer, Recharts, Sanjeevani Dashboard" },
 ];
 
 export default function LandingPage() {
@@ -101,7 +102,7 @@ export default function LandingPage() {
               Features
             </a>
             <a href="#architecture" className="hover:text-foreground transition-colors">
-              7-Layer Architecture
+              8-Layer Architecture
             </a>
             <Link href="/dashboard/news" className="hover:text-foreground transition-colors">
               Health News
@@ -125,20 +126,20 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <Badge variant="secondary" className="mb-4 px-3 py-1 text-xs">
-              Seven-Layer Integrative Health &amp; Ayurvedic Intelligence
+              Decoupled 8-Layer Integrative Health &amp; Ayurvedic Intelligence
             </Badge>
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               Ancient Ayurvedic Wisdom Meets{" "}
               <span className="text-primary">Clinical AI Precision</span>
             </h1>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Sanjeevani combines two independent intelligence pipelines—a locally trained{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold">node-nlp</code>{" "}
+              Sanjeevani combines two independent FastAPI intelligence pipelines—a locally trained{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold">scikit-learn</code>{" "}
               Ayurvedic retrieval engine and a{" "}
               <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold">
-                Firebase Genkit + Gemini 2.5 Flash
+                google-genai + Gemini 2.5 Flash
               </code>{" "}
-              clinical pipeline—backed by PostgreSQL and Drizzle ORM.
+              clinical pipeline—backed by PostgreSQL and SQLAlchemy 2.0.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Button size="lg" asChild>
@@ -160,16 +161,16 @@ export default function LandingPage() {
                   <Bot className="h-5 w-5" />
                 </div>
                 <div>
-                  <CardTitle className="text-base">Layer 4A · Generative AI Pipeline</CardTitle>
+                  <CardTitle className="text-base">Layer 5A · Generative AI Pipeline</CardTitle>
                   <CardDescription>
-                    Firebase Genkit · Gemini 2.5 Flash · Genkit Web Search Tool · Zod
+                    google-genai SDK · Gemini 2.5 Flash · Google Search Grounding · Pydantic v2
                   </CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
                 Orchestrates Medical Report OCR &amp; Summarization, Prescription Parsing, Medicine
-                Comparison with Indian Alternatives, and Hospital Cost Estimation with strict Zod
-                structured output validation.
+                Comparison with Indian Alternatives, and Hospital Cost Estimation with strict
+                Pydantic v2 structured output validation.
               </CardContent>
             </Card>
 
@@ -180,16 +181,16 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <CardTitle className="text-base">
-                    Layer 4B · Custom NLP &amp; Parallel Local Retrieval
+                    Layer 5B · Custom NLP &amp; Parallel Local Retrieval
                   </CardTitle>
                   <CardDescription>
-                    node-nlp · model.nlp · PapaParse · medicines.json &amp; symptoms.json
+                    scikit-learn · model.joblib · pandas · medicines.json &amp; symptoms.json
                   </CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Classifies symptom intent via the offline-trained <code className="text-xs">model.nlp</code>{" "}
-                artifact, then executes parallel CSV (AyurGenixAI + PapaParse) and JSON retrieval
+                Classifies symptom intent via the offline-trained <code className="text-xs">model.joblib</code>{" "}
+                artifact, then executes parallel CSV (AyurGenixAI + pandas) and JSON retrieval
                 branches converging on structured Ayurvedic guidance.
               </CardContent>
             </Card>
@@ -204,7 +205,7 @@ export default function LandingPage() {
             Clinical &amp; Ayurvedic Feature Modules
           </h2>
           <p className="text-sm text-muted-foreground">
-            Every feature routes through Layer 3 Server Actions / API Routes with Zod validation.
+            Every feature routes through Nginx to FastAPI APIRouters with Pydantic v2 validation.
           </p>
         </div>
 
@@ -242,17 +243,17 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">Seven-Layer System Architecture</h2>
+              <h2 className="text-2xl font-bold tracking-tight">Eight-Layer Decoupled Architecture</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Implemented end-to-end across client UI, middleware auth, backend routing, dual AI
-                pipelines, external services, and PostgreSQL.
+                Implemented end-to-end across Next.js UI, Nginx gateway, FastAPI auth &amp; routers,
+                dual AI pipelines, external services, and PostgreSQL.
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="h-4 w-4 text-primary" />
-              <span>Protected routes via NextAuth.js v5</span>
+              <span>httpOnly JWT via FastAPI</span>
               <Database className="ml-3 h-4 w-4 text-primary" />
-              <span>Drizzle ORM + PostgreSQL</span>
+              <span>SQLAlchemy 2.0 + PostgreSQL</span>
             </div>
           </div>
 

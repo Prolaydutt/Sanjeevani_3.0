@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Leaf, Loader2, Lock, Mail, User } from "lucide-react";
+import { apiClient } from "@/lib/api-client";
 import { registerSchema, type RegisterInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,32 +30,15 @@ export default function RegisterPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as { error?: string };
-
-      if (!res.ok) {
-        setError(data.error ?? "Failed to create account.");
-        return;
-      }
-
-      const signInRes = await signIn("credentials", {
+      await apiClient.register({
+        name: values.name,
         email: values.email,
         password: values.password,
-        redirect: false,
       });
-
-      if (signInRes?.error) {
-        router.push("/login");
-      } else {
-        router.push("/dashboard");
-        router.refresh();
-      }
-    } catch {
-      setError("Network error while registering account.");
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create account.");
     } finally {
       setLoading(false);
     }
@@ -70,7 +53,7 @@ export default function RegisterPage() {
           </Link>
           <CardTitle className="text-xl">Create Patient Account</CardTitle>
           <CardDescription>
-            Stored in PostgreSQL via Drizzle ORM with bcryptjs password hashing
+            Stored in PostgreSQL via SQLAlchemy 2.0 with bcrypt password hashing
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { ExternalLink, Loader2, Newspaper, RefreshCw } from "lucide-react";
-import type { HealthNewsResult } from "@/lib/services/health-news";
+import { apiClient, type HealthNewsResponse } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function HealthNewsPage() {
-  const [data, setData] = useState<HealthNewsResult | null>(null);
+  const [data, setData] = useState<HealthNewsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -16,9 +16,7 @@ export default function HealthNewsPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/news", { cache: "no-store" });
-      if (!res.ok) throw new Error("Failed to fetch health news.");
-      const json = (await res.json()) as HealthNewsResult;
+      const json = await apiClient.getNews();
       setData(json);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load news.");
@@ -36,7 +34,7 @@ export default function HealthNewsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Badge variant="secondary" className="mb-2">
-            Layer 5A · Native Fetch API · WebMD &amp; ScienceDaily RSS Scraper + Static Fallback
+            Layer 6 · FastAPI httpx &amp; feedparser · WebMD &amp; ScienceDaily RSS + Static Fallback
           </Badge>
           <h1 className="text-2xl font-bold tracking-tight">Health News</h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -50,7 +48,7 @@ export default function HealthNewsPage() {
         </Button>
       </div>
 
-      {data?.usedFallback && (
+      {data?.used_fallback && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
           External RSS feeds were unreachable or offline — displaying Sanjeevani&apos;s static
           curated health fallback briefings.
@@ -86,7 +84,7 @@ export default function HealthNewsPage() {
               <CardContent className="flex items-center justify-between pt-0 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Newspaper className="h-3.5 w-3.5" />
-                  {new Date(item.publishedAt).toLocaleDateString("en-IN", {
+                  {new Date(item.published_at).toLocaleDateString("en-IN", {
                     day: "numeric",
                     month: "short",
                     year: "numeric",

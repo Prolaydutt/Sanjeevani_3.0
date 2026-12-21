@@ -1,25 +1,27 @@
 # Sanjeevani 2.0
 
-A seven-layer integrative healthcare & Ayurvedic intelligence platform built with **Next.js 16 App Router**, **React 19**, **NextAuth.js v5**, **PostgreSQL + Drizzle ORM**, **Firebase Genkit + Gemini 2.5 Flash**, and a custom **node-nlp + PapaParse** Ayurvedic retrieval engine.
+A decoupled eight-layer integrative healthcare & Ayurvedic intelligence platform built with **Next.js 16 App Router**, **React 19**, **Nginx**, **FastAPI**, **PostgreSQL + SQLAlchemy 2.0**, **google-genai (Gemini 2.5 Flash)**, and a custom **scikit-learn + pandas** Ayurvedic retrieval engine.
 
-## Seven-Layer System Architecture
+## Eight-Layer System Architecture
 
-1. **Layer 1 · Client / Presentation Layer** (`src/app/**`, `src/components/**`)
-   - Next.js 16 App Router, React 19, Tailwind CSS v4, shadcn/ui & Radix UI, Lucide React, Recharts, React Markdown (`remark-gfm`), Web Speech API (`VoiceInputButton` / `VoiceReadoutButton`), `@vis.gl/react-google-maps`.
-2. **Layer 2 · Authentication & Security Layer** (`src/lib/auth.ts`, `src/lib/auth.config.ts`, `src/middleware.ts`)
-   - NextAuth.js v5, Next.js Middleware protecting `/dashboard/*`, Google OAuth, Credentials Auth with `bcryptjs`, JWT sessions, and `@auth/drizzle-adapter`.
-3. **Layer 3 · Application Backend Layer** (`src/app/api/**`, `src/app/actions/**`, `src/lib/validation/schemas.ts`)
-   - Next.js 16 Server Actions & Node.js runtime API Routes, TypeScript, React Hook Form, Zod validation.
-4. **Layer 4 · AI & Intelligence Processing Layer** (`src/lib/ai/**`)
-   - **4A Generative AI Pipeline**: Firebase Genkit, Google Gemini 2.5 Flash, custom `webSearchTool`, Zod structured outputs (`medicalReportFlow`, `prescriptionParserFlow`, `medicineComparisonFlow`, `hospitalCostFlow`).
-   - **4B Custom NLP & Local Retrieval Pipeline**: `node-nlp` + offline-trained `data/model.nlp`, parallel retrieval branches (`PapaParse` over `ayurgenix.csv` & `medicinal_plants.csv` || TypeScript JSON retrieval over `medicines.json` & `symptoms.json`).
-5. **Layer 5 · External Services & Integrations** (`src/lib/services/**`)
-   - **5A Health News**: Native Fetch API + RSS XML Scraper (`WebMD` & `ScienceDaily`) with static fallback.
-   - **5B Location Services**: Google Maps & Places API via `@vis.gl/react-google-maps` for hospitals, pharmacies, and blood banks.
-6. **Layer 6 · Database & Data Sources Layer** (`src/db/**`, `data/**`, `scripts/train-nlp.ts`, `docker-compose.yml`)
-   - PostgreSQL + Drizzle ORM + Drizzle Kit (`User`, `Account`, `Session`, `VerificationToken`), Ayurvedic knowledge base CSV/JSON files, and offline `node-nlp` training script.
-7. **Layer 7 · Response Processing & Presentation Layer**
-   - Structured clinical/Ayurvedic responses rendered via React Markdown, Recharts visualizations, and the Sanjeevani Dashboard.
+1. **Layer 1 · Client / Presentation Layer** (`src/app/**`, `src/components/**`, `src/lib/api-client.ts`)
+   - Next.js 16 App Router, React 19, Tailwind CSS v4, shadcn/ui & Radix UI, Lucide React, Recharts, React Markdown (`remark-gfm`), Web Speech API (`VoiceInputButton` / `VoiceReadoutButton`), Geoapify static maps.
+2. **Layer 2 · Gateway & Infrastructure Layer** (`nginx/nginx.conf`, `docker-compose.yml`)
+   - Nginx reverse proxy in Docker handling rate limiting, request-size limits (`25M`), and routing `/api/*` to FastAPI and `/*` to Next.js.
+3. **Layer 3 · Authentication & Security Layer** (`sanjeevani-backend/app/core/security.py`, `sanjeevani-backend/app/routers/auth.py`)
+   - Authlib (Google OAuth), PyJWT (access & refresh tokens in `httpOnly` cookies), `bcrypt`, and FastAPI `Depends` route protection.
+4. **Layer 4 · Application Backend Layer** (`sanjeevani-backend/app/routers/**`, `sanjeevani-backend/app/schemas/all.py`)
+   - FastAPI, Uvicorn/Gunicorn, Pydantic v2, and one `APIRouter` per feature.
+5. **Layer 5 · AI & Intelligence Processing Layer** (`sanjeevani-backend/app/services/**`)
+   - **5A Generative AI Pipeline**: `google-genai` SDK + Gemini 2.5 Flash + Google Search grounding + Pydantic structured outputs (`analyze_medical_report`, `parse_prescription`, `compare_medicine`, `estimate_hospital_cost`).
+   - **5B Custom NLP & Local Retrieval Pipeline**: `scikit-learn` (`model.joblib`) + parallel `pandas` CSV retrieval (`ayurgenix.csv`, `medicinal_plants.csv`) and JSON retrieval (`medicines.json`, `symptoms.json`).
+6. **Layer 6 · External Integrations Layer** (`news_service.py`, `places_service.py`)
+   - **6A Health News**: `httpx` + `feedparser` over WebMD & ScienceDaily RSS with static curated fallback.
+   - **6B Location Services**: Server-side Geoapify Places API (`GEOAPIFY_KEY`) for hospitals, pharmacies, and blood banks, paired with Geoapify static maps (`NEXT_PUBLIC_GEOAPIFY_API_KEY`) on the frontend.
+7. **Layer 7 · Database & Data Sources Layer** (`sanjeevani-backend/app/db/**`, `sanjeevani-backend/alembic/**`, `data/**`)
+   - PostgreSQL + SQLAlchemy 2.0 (`asyncpg`) + Alembic migrations (`User`, `Account`, `Session`, `VerificationToken`), Ayurvedic CSV/JSON datasets, and offline `train_nlp.py`.
+8. **Layer 8 · Response Processing & Presentation Layer**
+   - Structured JSON + Markdown responses rendered via React Markdown, Recharts visualizations, and the Sanjeevani Dashboard.
 
 ## Getting Started
 
@@ -27,20 +29,15 @@ A seven-layer integrative healthcare & Ayurvedic intelligence platform built wit
    ```bash
    cp .env.example .env
    ```
-   Fill in `AUTH_SECRET`, `GOOGLE_GENAI_API_KEY`, and optionally `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `GOOGLE_PLACES_API_KEY`, and `TAVILY_API_KEY`.
+   Set a strong `JWT_SECRET`, `GOOGLE_GENAI_API_KEY`, `GEOAPIFY_KEY` (server-side Geoapify Places), and a domain-restricted `NEXT_PUBLIC_GEOAPIFY_API_KEY` (client-side Geoapify static maps).
 
-2. **Start PostgreSQL & push Drizzle schema**:
+2. **Run with Docker**:
    ```bash
-   docker compose up -d
-   npm run db:push
+   docker compose up --build -d
    ```
+   Open `http://localhost`. Alembic database migrations run automatically when `sanjeevani-backend` starts.
 
-3. **Train / refresh the offline NLP model (`data/model.nlp`)**:
+3. **Retrain the offline NLP intent classifier (`data/model.joblib`)**:
    ```bash
-   npm run train:nlp
-   ```
-
-4. **Run the development server**:
-   ```bash
-   npm run dev
+   python sanjeevani-backend/scripts/train_nlp.py
    ```

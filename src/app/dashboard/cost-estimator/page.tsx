@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { apiClient, type HospitalCostResponse } from "@/lib/api-client";
 import { hospitalCostSchema, type HospitalCostInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,21 +22,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
 
-interface CostEstimateResult {
-  procedure: string;
-  city: string;
-  currency: "INR";
-  estimatedMinInr: number;
-  estimatedMaxInr: number;
-  typicalStayDays: string;
-  costBreakdown: Array<{ category: string; minInr: number; maxInr: number }>;
-  tierComparison: Array<{ tier: string; estimatedAvgInr: number }>;
-  insuranceAndSchemeTips: string[];
-  markdownSummary: string;
-}
-
 export default function HospitalCostEstimatorPage() {
-  const [result, setResult] = useState<CostEstimateResult | null>(null);
+  const [result, setResult] = useState<HospitalCostResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -58,19 +46,16 @@ export default function HospitalCostEstimatorPage() {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/cost-estimate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+      const data = await apiClient.estimateCost({
+        procedure: values.procedure,
+        city: values.city,
+        hospital_tier: values.hospitalTier,
+        room_type: values.roomType,
+        has_insurance: values.hasInsurance,
       });
-      const data = (await res.json()) as CostEstimateResult & { error?: string };
-      if (!res.ok) {
-        setError(data.error ?? "Failed to estimate costs.");
-        return;
-      }
       setResult(data);
-    } catch {
-      setError("Network error while calling Hospital Cost Estimation flow.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to estimate costs.");
     } finally {
       setLoading(false);
     }
@@ -80,7 +65,7 @@ export default function HospitalCostEstimatorPage() {
     <div className="space-y-6">
       <div>
         <Badge variant="secondary" className="mb-2">
-          Layer 4A · Firebase Genkit + Gemini 2.5 Flash Hospital Cost Estimation
+          Layer 5A · google-genai SDK + Gemini 2.5 Flash Hospital Cost Estimation
         </Badge>
         <h1 className="text-2xl font-bold tracking-tight">Hospital Cost Estimator</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -170,21 +155,21 @@ export default function HospitalCostEstimatorPage() {
                 <CardDescription className="text-xs">Estimated Range ({result.city})</CardDescription>
                 <CardTitle className="flex items-center gap-1 text-xl text-primary">
                   <IndianRupee className="h-5 w-5" />
-                  {result.estimatedMinInr.toLocaleString("en-IN")} –{" "}
-                  {result.estimatedMaxInr.toLocaleString("en-IN")}
+                  {result.estimated_min_inr.toLocaleString("en-IN")} –{" "}
+                  {result.estimated_max_inr.toLocaleString("en-IN")}
                 </CardTitle>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription className="text-xs">Typical Hospital Stay</CardDescription>
-                <CardTitle className="text-xl">{result.typicalStayDays}</CardTitle>
+                <CardTitle className="text-xl">{result.typical_stay_days}</CardTitle>
               </CardHeader>
             </Card>
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription className="text-xs">Cost Components</CardDescription>
-                <CardTitle className="text-xl">{result.costBreakdown.length} Categories</CardTitle>
+                <CardTitle className="text-xl">{result.cost_breakdown.length} Categories</CardTitle>
               </CardHeader>
             </Card>
           </div>
@@ -196,12 +181,12 @@ export default function HospitalCostEstimatorPage() {
               </CardHeader>
               <CardContent className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={result.tierComparison}>
+                  <BarChart data={result.tier_comparison}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e3" />
                     <XAxis dataKey="tier" fontSize={11} />
                     <YAxis fontSize={11} />
                     <Tooltip />
-                    <Bar dataKey="estimatedAvgInr" fill="#166534" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="estimated_avg_inr" fill="#166534" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -212,14 +197,14 @@ export default function HospitalCostEstimatorPage() {
                 <CardTitle className="text-sm">Itemized Cost Breakdown</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2.5 text-xs">
-                {result.costBreakdown.map((item) => (
+                {result.cost_breakdown.map((item) => (
                   <div
                     key={item.category}
                     className="flex items-center justify-between rounded-lg border border-border px-3 py-2"
                   >
                     <span className="font-medium">{item.category}</span>
                     <span className="font-semibold text-primary">
-                      ₹{item.minInr.toLocaleString("en-IN")} – ₹{item.maxInr.toLocaleString("en-IN")}
+                      ₹{item.min_inr.toLocaleString("en-IN")} – ₹{item.max_inr.toLocaleString("en-IN")}
                     </span>
                   </div>
                 ))}
@@ -232,10 +217,10 @@ export default function HospitalCostEstimatorPage() {
               <CardTitle className="text-base">Insurance &amp; Cost Guidance</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <MarkdownRenderer content={result.markdownSummary} />
-              {result.insuranceAndSchemeTips.length > 0 && (
+              <MarkdownRenderer content={result.markdown_summary} />
+              {result.insurance_and_scheme_tips.length > 0 && (
                 <ul className="list-disc pl-5 text-xs text-muted-foreground space-y-1">
-                  {result.insuranceAndSchemeTips.map((tip) => (
+                  {result.insurance_and_scheme_tips.map((tip) => (
                     <li key={tip}>{tip}</li>
                   ))}
                 </ul>
