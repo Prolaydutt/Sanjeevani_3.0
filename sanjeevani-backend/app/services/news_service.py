@@ -62,9 +62,10 @@ async def _fetch_feed(client: httpx.AsyncClient, url: str, source: str, category
             summary = _clean_html(str(entry.get("summary", entry.get("description", ""))))
             if len(summary) > 260:
                 summary = summary[:257] + "..."
+            slug = re.sub(r"\W+", "", title[:14])
             items.append(
                 HealthNewsItem(
-                    id=f"{source.lower()}-{idx}-{re.sub(r'\\W+', '', title[:14])}",
+                    id=f"{source.lower()}-{idx}-{slug}",
                     title=title,
                     summary=summary or "Read the full briefing from the publisher.",
                     link=str(entry.get("link", "#")),
