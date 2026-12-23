@@ -77,14 +77,16 @@ export default function AyurvedicSymptomCheckerPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 p-4 sm:p-6 lg:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Badge variant="secondary" className="mb-2">
             Layer 5B · scikit-learn (model.joblib) &amp; Parallel pandas/JSON Retrieval
           </Badge>
-          <h1 className="text-2xl font-bold tracking-tight">Ayurvedic Symptom Checker</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="text-3xl font-bold tracking-tight text-primary">
+            Ayurvedic Symptom Checker
+          </h1>
+          <p className="mt-2 text-muted-foreground">
             Describe your symptoms by typing or speaking (Web Speech API). Queries run on FastAPI
             through <code className="text-xs">model.joblib</code> and parallel AyurGenixAI CSV + JSON
             retrievers.
@@ -128,7 +130,7 @@ export default function AyurvedicSymptomCheckerPage() {
                 <Label htmlFor="prakriti">Prakriti (Optional)</Label>
                 <select
                   id="prakriti"
-                  className="flex h-10 w-full rounded-lg border border-input bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   {...register("prakriti")}
                 >
                   <option value="unknown">Unknown</option>
@@ -217,11 +219,11 @@ export default function AyurvedicSymptomCheckerPage() {
               <CardContent className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={result.dosha_profile} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e3" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis dataKey="dosha" fontSize={12} />
                     <YAxis domain={[0, 100]} fontSize={12} />
                     <Tooltip />
-                    <Bar dataKey="weight" fill="#166534" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="weight" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>

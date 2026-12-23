@@ -25,7 +25,7 @@ def resolve_data_dir() -> Path:
 
 def train() -> Path:
     data_dir = resolve_data_dir()
-    csv_path = data_dir / "ayurgenix.csv"
+    csv_path = data_dir / "AyurGenixAI_Dataset.csv"
     model_path = data_dir / "model.joblib"
 
     if not csv_path.exists():
@@ -36,15 +36,15 @@ def train() -> Path:
     labels: list[str] = []
 
     for _, row in df.iterrows():
-        disease = str(row.get("disease", "")).strip()
-        symptoms_raw = str(row.get("symptoms", "")).strip()
+        disease = str(row.get("Disease") or row.get("disease") or "").strip()
+        symptoms_raw = str(row.get("Symptoms") or row.get("symptoms") or "").strip()
         if not disease or not symptoms_raw:
             continue
 
         intent = normalize_intent(disease)
-        hindi = str(row.get("hindi_name", "")).strip()
-        sanskrit = str(row.get("sanskrit_name", "")).strip()
-        symptoms = [s.strip() for s in symptoms_raw.split(";") if s.strip()]
+        hindi = str(row.get("Hindi Name") or row.get("hindi_name") or "").strip()
+        sanskrit = str(row.get("Marathi Name") or row.get("sanskrit_name") or "").strip()
+        symptoms = [s.strip() for s in re.split(r"[;,]", symptoms_raw) if s.strip()]
 
         utterances = {
             disease,

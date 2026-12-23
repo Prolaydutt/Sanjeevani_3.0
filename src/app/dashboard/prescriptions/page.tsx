@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Loader2, ShieldAlert, Stethoscope, Upload } from "lucide-react";
-import { apiClient, type PrescriptionResponse } from "@/lib/api-client";
-import { prescriptionSchema, type PrescriptionInput } from "@/lib/validation/schemas";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertCircle, Loader2, ShieldAlert, Stethoscope, Upload } from 'lucide-react';
+import { apiClient, type PrescriptionResponse } from '@/lib/api-client';
+import { prescriptionSchema, type PrescriptionInput } from '@/lib/validation/schemas';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { MarkdownRenderer } from '@/components/shared/markdown-renderer';
 
 const SAMPLE_RX = `Rx:
 1. Tab Augmentin 625 Duo - 1 tab BD x 5 days after food
@@ -27,7 +27,7 @@ export default function PrescriptionParserPage() {
 
   const { register, handleSubmit, setValue } = useForm<PrescriptionInput>({
     resolver: zodResolver(prescriptionSchema),
-    defaultValues: { prescriptionText: "" },
+    defaultValues: { prescriptionText: '' },
   });
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,9 +36,9 @@ export default function PrescriptionParserPage() {
     setFileName(file.name);
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setValue("fileDataUrl", reader.result);
-        setValue("mimeType", file.type || "image/png");
+      if (typeof reader.result === 'string') {
+        setValue('fileDataUrl', reader.result);
+        setValue('mimeType', file.type || 'image/png');
       }
     };
     reader.readAsDataURL(file);
@@ -55,20 +55,17 @@ export default function PrescriptionParserPage() {
       });
       setResult(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to parse prescription.");
+      setError(err instanceof Error ? err.message : 'Failed to parse prescription.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 p-4 sm:p-6 lg:p-8">
       <div>
-        <Badge variant="secondary" className="mb-2">
-          Layer 5A · google-genai SDK + Gemini 2.5 Flash Prescription Parsing
-        </Badge>
-        <h1 className="text-2xl font-bold tracking-tight">Prescription Parser</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-3xl font-bold tracking-tight text-primary">Prescription Parser</h1>
+        <p className="mt-2 text-muted-foreground">
           Decode prescription abbreviations (OD, BD, SOS), active salt compositions, and food
           timing instructions.
         </p>
@@ -88,7 +85,7 @@ export default function PrescriptionParserPage() {
                 className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-input bg-muted/40 px-3 text-xs text-muted-foreground hover:bg-muted"
               >
                 <Upload className="h-4 w-4 text-primary" />
-                <span className="truncate">{fileName ?? "Choose prescription photo or PDF"}</span>
+                <span className="truncate">{fileName ?? 'Choose prescription photo or PDF'}</span>
               </label>
               <input
                 id="rxFile"
@@ -104,7 +101,7 @@ export default function PrescriptionParserPage() {
                 <Label htmlFor="prescriptionText">Prescription Text</Label>
                 <button
                   type="button"
-                  onClick={() => setValue("prescriptionText", SAMPLE_RX)}
+                  onClick={() => setValue('prescriptionText', SAMPLE_RX)}
                   className="text-xs font-medium text-primary hover:underline cursor-pointer"
                 >
                   Load sample Rx
@@ -114,12 +111,16 @@ export default function PrescriptionParserPage() {
                 id="prescriptionText"
                 rows={5}
                 placeholder="Paste prescription lines..."
-                {...register("prescriptionText")}
+                {...register('prescriptionText')}
               />
             </div>
 
             <Button type="submit" disabled={loading}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Stethoscope className="h-4 w-4" />}
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Stethoscope className="h-4 w-4" />
+              )}
               Parse Prescription
             </Button>
           </form>

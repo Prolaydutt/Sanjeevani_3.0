@@ -54,16 +54,25 @@ def load_nlp_model() -> tuple[Any | None, bool]:
 
 def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tuple[list[ScoredCsvMatchOut], list[MedicinalPlantOut]]:
     data_dir = get_settings().resolved_data_dir
-    ayur_df = pd.read_csv(data_dir / "ayurgenix.csv").fillna("")
-    plants_df = pd.read_csv(data_dir / "medicinal_plants.csv").fillna("")
+    ayur_df = pd.read_csv(data_dir / "AyurGenixAI_Dataset.csv").fillna("")
+    plants_df = pd.read_csv(data_dir / "medicinal_plants_final.csv").fillna("")
     q_lower = query.lower()
 
     scored_conditions: list[ScoredCsvMatchOut] = []
     for _, row in ayur_df.iterrows():
-        disease = str(row.get("disease", "")).strip()
-        symptoms = str(row.get("symptoms", "")).strip()
+        disease = str(row.get("Disease") or row.get("disease") or "").strip()
+        symptoms = str(row.get("Symptoms") or row.get("symptoms") or "").strip()
         if not disease or not symptoms:
             continue
+
+        hindi_name = str(row.get("Hindi Name") or row.get("hindi_name") or "")
+        sanskrit_name = str(row.get("Marathi Name") or row.get("sanskrit_name") or "")
+        dosha = str(row.get("Doshas") or row.get("dosha") or "")
+        ayurvedic_herbs = str(row.get("Ayurvedic Herbs") or row.get("ayurvedic_herbs") or "")
+        formulation = str(row.get("Formulation") or row.get("formulation") or "")
+        diet_lifestyle = str(row.get("Diet and Lifestyle Recommendations") or row.get("diet_lifestyle") or "")
+        precautions = str(row.get("Patient Recommendations") or row.get("precautions") or "")
+        severity = str(row.get("Symptom Severity") or row.get("severity") or "")
 
         score = 0.0
         matched_terms: list[str] = []
@@ -71,17 +80,17 @@ def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tu
             score += 5.0
             matched_terms.append("NLP Intent Match")
 
-        for sym in [s.strip().lower() for s in symptoms.split(";") if s.strip()]:
+        for sym in [s.strip().lower() for s in re.split(r"[;,]", symptoms) if s.strip()]:
             if sym in q_lower:
                 score += 4.0
                 matched_terms.append(sym)
 
         searchable = " ".join([
             disease,
-            str(row.get("hindi_name", "")),
-            str(row.get("sanskrit_name", "")),
+            hindi_name,
+            sanskrit_name,
             symptoms,
-            str(row.get("ayurvedic_herbs", "")),
+            ayurvedic_herbs,
         ]).lower()
 
         for tok in tokens:
@@ -95,15 +104,15 @@ def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tu
                 ScoredCsvMatchOut(
                     record=AyurGenixRecordOut(
                         disease=disease,
-                        hindi_name=str(row.get("hindi_name", "")),
-                        sanskrit_name=str(row.get("sanskrit_name", "")),
-                        dosha=str(row.get("dosha", "")),
+                        hindi_name=hindi_name,
+                        sanskrit_name=sanskrit_name,
+                        dosha=dosha,
                         symptoms=symptoms,
-                        ayurvedic_herbs=str(row.get("ayurvedic_herbs", "")),
-                        formulation=str(row.get("formulation", "")),
-                        diet_lifestyle=str(row.get("diet_lifestyle", "")),
-                        precautions=str(row.get("precautions", "")),
-                        severity=str(row.get("severity", "")),
+                        ayurvedic_herbs=ayurvedic_herbs,
+                        formulation=formulation,
+                        diet_lifestyle=diet_lifestyle,
+                        precautions=precautions,
+                        severity=severity,
                     ),
                     score=score,
                     matched_terms=matched_terms,
@@ -116,19 +125,49 @@ def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tu
 
     scored_plants: list[tuple[float, MedicinalPlantOut]] = []
     for _, row in plants_df.iterrows():
+        botanical_name = str(row.get("Botanical Name") or row.get("botanical_name") or "").strip()
+        sanskrit_name = str(row.get("API Sanskrit Names") or row.get("sanskrit_name") or "").strip()
+        common_name = str(row.get("Trade Name") or row.get("common_name") or "").strip()
+        part_used = str(row.get("Part(s) Used") or row.get("part_used") or "").strip()
+        source_reference = str(row.get("Source") or row.get("source_reference") or "").strip()
+        primary_indications = str(row.get("Med. Sys. Tag") or row.get("primary_indications") or "").strip()
+        rasa = str(row.get("Family Name") or row.get("rasa") or "").strip()
+        virya = str(row.get("Habit") or row.get("virya") or "").strip()
+        vipaka = str(row.get("vipaka") or "").strip()
+        dosha_action = str(row.get("dosha_action") or "").strip()
+
         score = 0.0
-        plant_keys = f"{row.get('sanskrit_name', '')} {row.get('common_name', '')} {row.get('botanical_name', '')}".lower()
-        indications = str(row.get("primary_indications", "")).lower()
+        plant_keys = f"{sanskrit_name} {common_name} {botanical_name}".lower()
+        indications = primary_indications.lower()
         for tok in tokens:
             if tok in indications:
                 score += 2.0
             if tok in plant_keys:
                 score += 3.0
-        for st in re.split(r"[\s/]+", str(row.get("sanskrit_name", "")).lower()):
+        for st in re.split(r"[\s/,]+", sanskrit_name.lower()):
             if len(st) > 3 and st in top_herbs_text:
                 score += 3.0
+        for ct in re.split(r"[\s/,]+", common_name.lower()):
+            if len(ct) > 3 and ct in top_herbs_text:
+                score += 2.5
         if score > 0:
-            scored_plants.append((score, MedicinalPlantOut(**{k: str(row.get(k, "")) for k in MedicinalPlantOut.model_fields})))
+            scored_plants.append(
+                (
+                    score,
+                    MedicinalPlantOut(
+                        botanical_name=botanical_name,
+                        sanskrit_name=sanskrit_name,
+                        common_name=common_name,
+                        part_used=part_used,
+                        rasa=rasa,
+                        virya=virya,
+                        vipaka=vipaka,
+                        dosha_action=dosha_action,
+                        primary_indications=primary_indications,
+                        source_reference=source_reference,
+                    ),
+                )
+            )
 
     scored_plants.sort(key=lambda item: item[0], reverse=True)
     return top_conditions, [p for _, p in scored_plants[:5]]

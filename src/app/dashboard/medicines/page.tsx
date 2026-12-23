@@ -1,219 +1,348 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Loader2, Pill, Search } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { apiClient, type MedicineCompareResponse } from "@/lib/api-client";
-import { medicineCompareSchema, type MedicineCompareInput } from "@/lib/validation/schemas";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { apiClient, type MedicineCompareResponse } from '@/lib/api-client';
+import { Bot, Loader, Search, ChevronsRight, Repeat, AlertTriangle, IndianRupee } from 'lucide-react';
+import SimilarityChart from '@/components/medications/similarity-chart';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { MarkdownRenderer } from '@/components/shared/markdown-renderer';
 
-export default function MedicineComparisonPage() {
+export default function CompareMedicinesPage() {
+  const [medicineA, setMedicineA] = useState('');
+  const [medicineB, setMedicineB] = useState('');
+  const [alternativeMedicine, setAlternativeMedicine] = useState('');
+
   const [result, setResult] = useState<MedicineCompareResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [comparedSecond, setComparedSecond] = useState<MedicineCompareResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeMode, setActiveMode] = useState<'compare' | 'alternative' | null>(null);
+  const [serviceError, setServiceError] = useState<string | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm<MedicineCompareInput>({
-    resolver: zodResolver(medicineCompareSchema),
-    defaultValues: {
-      medicineName: "",
-      preferGeneric: true,
-      includeAyurvedicContext: true,
-    },
-  });
+  const handleSubmit = async (mode: 'compare' | 'alternative') => {
+    const isCompare = mode === 'compare';
+    const primaryMed = isCompare ? medicineA.trim() : alternativeMedicine.trim();
+    const secondaryMed = isCompare ? medicineB.trim() : '';
 
-  const onSubmit = async (values: MedicineCompareInput) => {
-    setError(null);
-    setLoading(true);
+    if (!primaryMed || (isCompare && !secondaryMed) || isLoading) return;
+
+    setIsLoading(true);
+    setActiveMode(mode);
+    setResult(null);
+    setComparedSecond(null);
+    setServiceError(null);
+
     try {
-      const data = await apiClient.compareMedicine({
-        medicine_name: values.medicineName,
-        prefer_generic: values.preferGeneric,
-        include_ayurvedic_context: values.includeAyurvedicContext,
-      });
-      setResult(data);
+      if (isCompare) {
+        const [resA, resB] = await Promise.all([
+          apiClient.compareMedicine({
+            medicine_name: primaryMed,
+            prefer_generic: true,
+            include_ayurvedic_context: true,
+          }),
+          apiClient.compareMedicine({
+            medicine_name: secondaryMed,
+            prefer_generic: true,
+            include_ayurvedic_context: true,
+          }),
+        ]);
+        setResult(resA);
+        setComparedSecond(resB);
+      } else {
+        const res = await apiClient.compareMedicine({
+          medicine_name: primaryMed,
+          prefer_generic: true,
+          include_ayurvedic_context: true,
+        });
+        setResult(res);
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to compare medicine.");
+      setServiceError(
+        err instanceof Error ? err.message : 'Service temporarily unavailable.'
+      );
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
-  const chartData = result
-    ? [
-        {
-          name: result.queried_medicine.slice(0, 18),
-          priceInr: result.estimated_original_price_inr,
-        },
-        ...result.indian_alternatives.map((alt) => ({
-          name: alt.brand_or_generic_name.slice(0, 18),
-          priceInr: alt.estimated_price_inr,
-        })),
-      ]
-    : [];
+  const computeCompositionSimilarity = (compA: string, compB: string): number => {
+    const tokensA = new Set(compA.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+    const tokensB = new Set(compB.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+    if (tokensA.size === 0 || tokensB.size === 0) return 50;
+    const overlap = [...tokensA].filter((t) => tokensB.has(t)).length;
+    return Math.min(100, Math.round((overlap / Math.max(tokensA.size, tokensB.size)) * 100));
+  };
+
+  const getAlternativeMatchScore = (matchText: string, idx: number): number => {
+    const lower = matchText.toLowerCase();
+    if (lower.includes('exact') || lower.includes('100') || lower.includes('identical')) return 98;
+    if (lower.includes('bioequivalent') || lower.includes('same')) return 95;
+    return Math.max(82, 94 - idx * 3);
+  };
+
+  const compareScore =
+    result && comparedSecond
+      ? computeCompositionSimilarity(result.active_composition, comparedSecond.active_composition)
+      : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 p-4 sm:p-6 lg:p-8">
       <div>
-        <Badge variant="secondary" className="mb-2">
-          Layer 5A · Gemini 2.5 Flash + Google Search Grounding
-        </Badge>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Medicine Comparison &amp; Indian Alternatives
+        <h1 className="text-3xl font-bold tracking-tight text-primary">
+          Compare &amp; Find Medicines
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Discover exact active salt compositions, Jan Aushadhi generics, and cost-effective Indian
-          alternatives.
+        <p className="mt-2 text-muted-foreground">
+          Compare medicines by composition or find Indian generic &amp; Jan Aushadhi alternatives.
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Compare a Medicine</CardTitle>
-          <CardDescription>
-            Enter a branded medicine name (e.g., Augmentin 625, Telma 40, Glycomet-GP 1).
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="medicineName">Medicine Name</Label>
-              <div className="flex gap-2">
-                <Input
-                  id="medicineName"
-                  placeholder="e.g., Augmentin 625 Duo"
-                  {...register("medicineName")}
-                />
-                <Button type="submit" disabled={loading}>
-                  {loading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Search className="h-4 w-4" />
-                  )}
-                  Compare
-                </Button>
+      {serviceError && (
+        <Alert
+          variant="destructive"
+          className="bg-yellow-50 border-yellow-200 text-yellow-800 dark:bg-yellow-950 dark:border-yellow-800 dark:text-yellow-200"
+        >
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>Service Temporarily Unavailable</AlertTitle>
+          <AlertDescription>{serviceError}</AlertDescription>
+        </Alert>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ChevronsRight /> Compare Two Medicines
+            </CardTitle>
+            <CardDescription>
+              Enter two medicine names to see how similar they are based on their active
+              ingredients.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleSubmit('compare');
+              }}
+              className="space-y-4"
+            >
+              <Input
+                placeholder="Enter Medicine A (e.g., Augmentin 625)"
+                value={medicineA}
+                onChange={(e) => setMedicineA(e.target.value)}
+                disabled={isLoading}
+              />
+              <Input
+                placeholder="Enter Medicine B (e.g., Moxikind-CV 625)"
+                value={medicineB}
+                onChange={(e) => setMedicineB(e.target.value)}
+                disabled={isLoading}
+              />
+              <Button
+                type="submit"
+                disabled={isLoading || !medicineA.trim() || !medicineB.trim()}
+                className="w-full"
+              >
+                {isLoading && activeMode === 'compare' ? (
+                  <Loader className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Repeat className="mr-2 h-4 w-4" />
+                )}
+                Compare
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+
+        <div className="relative flex items-center justify-center my-4 md:hidden">
+          <Separator className="w-full" />
+          <span className="absolute px-4 font-semibold text-muted-foreground bg-background">
+            OR
+          </span>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Search /> Find an Alternative
+            </CardTitle>
+            <CardDescription>
+              Enter one medicine name to find the closest available Indian alternatives &amp; Jan
+              Aushadhi generics.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleSubmit('alternative');
+              }}
+              className="space-y-4"
+            >
+              <Input
+                placeholder="Enter Medicine Name (e.g., Pan-D, Dolo 650)"
+                value={alternativeMedicine}
+                onChange={(e) => setAlternativeMedicine(e.target.value)}
+                disabled={isLoading}
+              />
+              <div className="flex flex-wrap gap-2">
+                {['Augmentin 625', 'Pan-D', 'Atorva 10', 'Dolo 650'].map((ex) => (
+                  <Button
+                    key={ex}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setAlternativeMedicine(ex)}
+                  >
+                    {ex}
+                  </Button>
+                ))}
               </div>
-              {errors.medicineName && (
-                <p className="text-xs text-destructive">{errors.medicineName.message}</p>
-              )}
-            </div>
+              <Button
+                type="submit"
+                disabled={isLoading || !alternativeMedicine.trim()}
+                className="w-full"
+              >
+                {isLoading && activeMode === 'alternative' ? (
+                  <Loader className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <Search className="mr-2 h-4 w-4" />
+                )}
+                Find Alternatives
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
 
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="text-muted-foreground">Examples:</span>
-              {["Augmentin 625", "Pan-D", "Atorva 10", "Dolo 650"].map((ex) => (
-                <button
-                  key={ex}
-                  type="button"
-                  onClick={() => setValue("medicineName", ex, { shouldValidate: true })}
-                  className="rounded-full border border-border bg-muted/60 px-3 py-1 hover:bg-secondary cursor-pointer"
-                >
-                  {ex}
-                </button>
-              ))}
-            </div>
-          </form>
-
-          {error && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      {isLoading && (
+        <div className="flex items-center justify-center p-8 text-muted-foreground">
+          <Loader className="mr-2 h-5 w-5 animate-spin" />
+          <span>Analyzing...</span>
+        </div>
+      )}
 
       {result && (
-        <div className="space-y-6">
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-1">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Pill className="h-4 w-4 text-primary" />
-                  {result.queried_medicine}
-                </CardTitle>
-                <CardDescription className="text-xs">{result.therapeutic_class}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2 text-xs">
-                <p>
-                  <strong>Active Composition:</strong> {result.active_composition}
-                </p>
-                <p>
-                  <strong>Estimated Reference MRP:</strong> ₹{result.estimated_original_price_inr}
-                </p>
-                <div className="rounded-lg bg-secondary/70 p-3 text-secondary-foreground">
-                  <strong>Integrative Note:</strong> {result.ayurvedic_support_note}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Bot className="h-6 w-6 text-primary" />
+              AI-Generated Assessment
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {activeMode === 'compare' && comparedSecond && (
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                <div className="w-48 h-48 shrink-0">
+                  <SimilarityChart
+                    similarity={compareScore}
+                    recommendation={
+                      compareScore >= 90
+                        ? '✅ Equivalent Salt'
+                        : compareScore >= 70
+                          ? 'Good Match'
+                          : '❌ Different Salt'
+                    }
+                  />
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card className="lg:col-span-2">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">Estimated Strip Price Comparison (INR)</CardTitle>
-              </CardHeader>
-              <CardContent className="h-60">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e3" />
-                    <XAxis dataKey="name" fontSize={11} />
-                    <YAxis fontSize={11} />
-                    <Tooltip />
-                    <Bar dataKey="priceInr" fill="#166534" radius={[6, 6, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {result.indian_alternatives.map((alt) => (
-              <Card key={alt.brand_or_generic_name}>
-                <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-base">{alt.brand_or_generic_name}</CardTitle>
-                    <Badge variant="secondary">₹{alt.estimated_price_inr}</Badge>
+                <div className="flex-1 space-y-3">
+                  <h3 className="text-lg font-semibold">
+                    Comparison Result for {result.queried_medicine} &amp;{' '}
+                    {comparedSecond.queried_medicine}
+                  </h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border p-3 bg-secondary/40">
+                      <p className="font-semibold">{result.queried_medicine}</p>
+                      <p className="text-xs text-muted-foreground">{result.active_composition}</p>
+                      <p className="text-sm font-medium mt-1">
+                        Est. MRP: ₹{result.estimated_original_price_inr}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border p-3 bg-secondary/40">
+                      <p className="font-semibold">{comparedSecond.queried_medicine}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {comparedSecond.active_composition}
+                      </p>
+                      <p className="text-sm font-medium mt-1">
+                        Est. MRP: ₹{comparedSecond.estimated_original_price_inr}
+                      </p>
+                    </div>
                   </div>
-                  <CardDescription className="text-xs">
-                    {alt.type} · {alt.manufacturer}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-1 text-xs">
-                  <p>
-                    <strong>Composition Match:</strong> {alt.composition_match}
-                  </p>
-                  <p className="text-muted-foreground">{alt.notes}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  <p className="text-sm text-muted-foreground">{result.ayurvedic_support_note}</p>
+                </div>
+              </div>
+            )}
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Detailed Comparison &amp; Safety Guidance</CardTitle>
-            </CardHeader>
-            <CardContent>
+            {activeMode === 'alternative' && (
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-secondary/40 p-4">
+                  <div>
+                    <h3 className="text-lg font-semibold">
+                      Alternatives for {result.queried_medicine}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      <strong>Active Composition:</strong> {result.active_composition} ·{' '}
+                      {result.therapeutic_class}
+                    </p>
+                  </div>
+                  <Badge variant="secondary" className="text-sm">
+                    <IndianRupee className="h-3.5 w-3.5 mr-1" />
+                    Reference MRP: ₹{result.estimated_original_price_inr}
+                  </Badge>
+                </div>
+
+                {result.indian_alternatives.map((alt, index) => {
+                  const score = getAlternativeMatchScore(alt.composition_match, index);
+                  return (
+                    <Card key={index} className="bg-secondary/50">
+                      <CardContent className="pt-6">
+                        <div className="flex flex-col md:flex-row items-center gap-6">
+                          <div className="w-32 h-32 flex-shrink-0">
+                            <SimilarityChart
+                              similarity={score}
+                              recommendation={score >= 90 ? '✅ Recommended' : 'Good'}
+                            />
+                          </div>
+                          <div className="flex-1 space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <h4 className="text-lg font-bold">{alt.brand_or_generic_name}</h4>
+                              <Badge>₹{alt.estimated_price_inr}</Badge>
+                            </div>
+                            <p className="text-sm">
+                              <span className="font-semibold">Manufacturer:</span>{' '}
+                              {alt.manufacturer} ({alt.type})
+                            </p>
+                            <p className="text-sm">
+                              <span className="font-semibold">Composition Match:</span>{' '}
+                              {alt.composition_match}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{alt.notes}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="rounded-lg border p-4 bg-card">
               <MarkdownRenderer content={result.markdown_summary} />
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+
+            <div className="border-t pt-4">
+              <p className="text-xs text-muted-foreground">
+                <strong>Disclaimer:</strong> This information is AI-generated and grounded with
+                public pharmaceutical references. Always consult a licensed doctor or pharmacist
+                before substituting medicines.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
