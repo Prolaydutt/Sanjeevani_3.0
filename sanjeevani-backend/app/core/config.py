@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -30,6 +31,29 @@ class Settings(BaseSettings):
     google_genai_api_key: str = ""
     geoapify_key: str = ""
     geoapify_api_key: str = ""
+
+    # Email / SMTP (Layer 3 & Support)
+    smtp_user: str = ""
+    smtp_pass: str = ""
+    smtp_host: str = ""
+    smtp_port: int = 0
+    smtp_secure: bool | None = None
+    from_email: str = ""
+    support_email: str = ""
+
+    @field_validator("smtp_port", mode="before")
+    @classmethod
+    def _empty_port_to_zero(cls, v: object) -> object:
+        if v == "" or v is None:
+            return 0
+        return v
+
+    @field_validator("smtp_secure", mode="before")
+    @classmethod
+    def _empty_secure_to_none(cls, v: object) -> object:
+        if v == "":
+            return None
+        return v
 
     @property
     def resolved_geoapify_key(self) -> str:

@@ -10,6 +10,32 @@ export interface AuthResponse {
   message: string;
 }
 
+export interface ForgotPasswordResponse {
+  message: string;
+}
+
+export interface VerifyOtpResponse {
+  reset_token: string;
+  expires_in_seconds: number;
+}
+
+export interface ResetPasswordResponse {
+  message: string;
+}
+
+export type ComplaintCategory =
+  | "bug_report"
+  | "account_issue"
+  | "ai_accuracy"
+  | "privacy_security"
+  | "billing"
+  | "general_feedback";
+
+export interface ComplaintResponse {
+  ticket_id: string;
+  message: string;
+}
+
 export interface HealthStatus {
   status: string;
   db_connected: boolean;
@@ -204,6 +230,26 @@ export const apiClient = {
   register: (body: { name: string; email: string; password: string }) =>
     apiRequest<AuthResponse>("/api/auth/register", { method: "POST", body: JSON.stringify(body) }),
   logout: () => apiRequest<{ message: string }>("/api/auth/logout", { method: "POST" }),
+  forgotPassword: (body: { email: string }) =>
+    apiRequest<ForgotPasswordResponse>("/api/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  verifyOtp: (body: { email: string; otp: string }) =>
+    apiRequest<VerifyOtpResponse>("/api/auth/verify-otp", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  resetPassword: (body: { reset_token: string; new_password: string }) =>
+    apiRequest<ResetPasswordResponse>("/api/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  submitComplaint: (body: { category: ComplaintCategory; description: string }) =>
+    apiRequest<ComplaintResponse>("/api/support/complaint", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
   checkSymptoms: (body: { query: string; prakriti?: string; age?: number }) =>
     apiRequest<AyurvedicSymptomResponse>("/api/symptoms", { method: "POST", body: JSON.stringify(body) }),
   analyzeReport: (body: {

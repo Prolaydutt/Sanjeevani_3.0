@@ -28,6 +28,53 @@ class AuthResponse(BaseModel):
     message: str
 
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ForgotPasswordResponse(BaseModel):
+    message: str
+
+
+class VerifyOtpRequest(BaseModel):
+    email: EmailStr
+    otp: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
+
+
+class VerifyOtpResponse(BaseModel):
+    reset_token: str
+    expires_in_seconds: int = 600
+
+
+class ResetPasswordRequest(BaseModel):
+    reset_token: str = Field(min_length=10)
+    new_password: str = Field(min_length=8, max_length=100)
+
+
+class ResetPasswordResponse(BaseModel):
+    message: str
+
+
+ComplaintCategory = Literal[
+    "bug_report",
+    "account_issue",
+    "ai_accuracy",
+    "privacy_security",
+    "billing",
+    "general_feedback",
+]
+
+
+class ComplaintRequest(BaseModel):
+    category: ComplaintCategory
+    description: str = Field(min_length=10, max_length=2000)
+
+
+class ComplaintResponse(BaseModel):
+    ticket_id: str
+    message: str
+
+
 # --- Layer 5B: Symptoms (Custom NLP + Parallel Retrieval) ---
 class SymptomCheckRequest(BaseModel):
     query: str = Field(min_length=3, max_length=1000)

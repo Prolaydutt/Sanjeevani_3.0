@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
 from typing import Any
 from authlib.integrations.starlette_client import OAuth
 import bcrypt
@@ -37,16 +39,55 @@ def verify_password(password: str, password_hash: str) -> bool:
     return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
 
 
-def create_jwt_token(user_id: str, email: str, token_type: str, expires_delta: timedelta) -> str:
+def hash_otp(email: str, otp: str) -> str:
+    msg = f"{email.lower().strip()}:{otp}".encode("utf-8")
+    return hmac.new(settings.jwt_secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()
+
+
+def verify_otp_hash(email: str, otp: str, expected_hash: str) -> bool:
+    computed = hash_otp(email, otp)
+    return hmac.compare_digest(computed, expected_hash)
+
+
+def create_jwt_token(
+    user_id: str,
+    email: str,
+    token_type: str,
+    expires_delta: timedelta,
+    token_version: int = 0,
+) -> str:
     now = datetime.now(timezone.utc)
     payload: dict[str, Any] = {
         "sub": user_id,
         "email": email,
         "type": token_type,
+        "ver": token_version,
         "iat": now,
         "exp": now + expires_delta,
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+
+
+def create_password_reset_token(user_id: str, jti: str) -> str:
+    now = datetime.now(timezone.utc)
+    payload: dict[str, Any] = {
+        "sub": user_id,
+        "purpose": "password_reset",
+        "jti": jti,
+        "iat": now,
+        "exp": now + timedelta(minutes=10),
+    }
+    return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+
+
+def decode_password_reset_token(token: str) -> dict[str, Any]:
+    try:
+        payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+        if payload.get("purpose") != "password_reset" or not payload.get("sub") or not payload.get("jti"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or expired reset token.")
+        return payload
+    except jwt.PyJWTError:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or expired reset token.")
 
 
 def issue_auth_cookies(response: Response, user: User) -> tuple[str, str]:
@@ -55,12 +96,14 @@ def issue_auth_cookies(response: Response, user: User) -> tuple[str, str]:
         user.email or "",
         "access",
         timedelta(minutes=settings.access_token_expire_minutes),
+        token_version=user.token_version,
     )
     refresh_token = create_jwt_token(
         user.id,
         user.email or "",
         "refresh",
         timedelta(days=settings.refresh_token_expire_days),
+        token_version=user.token_version,
     )
     samesite = settings.cookie_samesite if settings.cookie_samesite in {"lax", "strict", "none"} else "lax"
     response.set_cookie(
@@ -115,6 +158,6 @@ async def get_current_user(
 
     result = await db.execute(select(User).where(User.id == user_id))
     user = result.scalar_one_or_none()
-    if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+    if not user or payload.get("ver", 0) != user.token_version:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired session")
     return user

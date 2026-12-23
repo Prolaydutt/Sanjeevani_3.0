@@ -1,0 +1,14 @@
+Hi {{ first_name }},
+
+Thank you for contacting Sanjeevani. We have received your support message.
+
+Reference ID: {{ ticket_id }}
+Account Email: {{ user_email }}
+Category: {{ category_label }}
+
+Description:
+{{ description }}
+
+For medical emergencies, please contact local emergency services immediately.
+
+— Sanjeevani Support · Integrative Health & Ayurveda

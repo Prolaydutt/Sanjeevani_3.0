@@ -8,6 +8,7 @@ import {
   Hospital,
   LayoutDashboard,
   Leaf,
+  LifeBuoy,
   LogOut,
   MapPin,
   Menu,
@@ -29,6 +30,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/cost-estimator", label: "Hospital Cost Estimator", icon: Hospital },
   { href: "/dashboard/news", label: "Health News", icon: Newspaper },
   { href: "/dashboard/facilities", label: "Nearby Medical Facilities", icon: MapPin },
+  { href: "/dashboard/support", label: "Contact Support", icon: LifeBuoy },
 ];
 
 interface DashboardShellProps {

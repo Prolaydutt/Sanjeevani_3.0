@@ -19,6 +19,7 @@ class User(Base):
     email_verified: Mapped[datetime | None] = mapped_column("emailVerified", DateTime(timezone=True), nullable=True)
     image: Mapped[str | None] = mapped_column(String, nullable=True)
     password_hash: Mapped[str | None] = mapped_column("passwordHash", Text, nullable=True)
+    token_version: Mapped[int] = mapped_column("tokenVersion", Integer, default=0, server_default="0", nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         "createdAt", DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
@@ -64,3 +65,19 @@ class VerificationToken(Base):
     identifier: Mapped[str] = mapped_column(String, nullable=False)
     token: Mapped[str] = mapped_column(String, nullable=False)
     expires: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class PasswordResetOTP(Base):
+    __tablename__ = "password_reset_otp"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    email: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    otp_hash: Mapped[str] = mapped_column(String, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    used: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
+    reset_jti: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    reset_used: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )

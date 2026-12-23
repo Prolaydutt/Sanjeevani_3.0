@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Leaf, Loader2, Lock, Mail, User } from "lucide-react";
-import { apiClient } from "@/lib/api-client";
+import { apiClient, getApiUrl } from "@/lib/api-client";
 import { registerSchema, type RegisterInput } from "@/lib/validation/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -110,6 +110,26 @@ export default function RegisterPage() {
               Register &amp; Enter Dashboard
             </Button>
           </form>
+
+          <div className="relative my-2">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-border" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => {
+              window.location.href = getApiUrl("/api/auth/google/login");
+            }}
+          >
+            Continue with Google
+          </Button>
 
           <p className="text-center text-xs text-muted-foreground">
             Already have an account?{" "}
