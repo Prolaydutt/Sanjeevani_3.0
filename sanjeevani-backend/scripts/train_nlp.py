@@ -25,7 +25,7 @@ def resolve_data_dir() -> Path:
 
 def train() -> Path:
     data_dir = resolve_data_dir()
-    csv_path = data_dir / "ayurgenix.csv"
+    csv_path = data_dir / "AyurGenixAI_Dataset.csv"
     model_path = data_dir / "model.joblib"
 
     if not csv_path.exists():

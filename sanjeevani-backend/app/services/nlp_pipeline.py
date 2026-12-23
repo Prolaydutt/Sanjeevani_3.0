@@ -54,8 +54,8 @@ def load_nlp_model() -> tuple[Any | None, bool]:
 
 def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tuple[list[ScoredCsvMatchOut], list[MedicinalPlantOut]]:
     data_dir = get_settings().resolved_data_dir
-    ayur_df = pd.read_csv(data_dir / "ayurgenix.csv").fillna("")
-    plants_df = pd.read_csv(data_dir / "medicinal_plants.csv").fillna("")
+    ayur_df = pd.read_csv(data_dir / "AyurGenixAI_Dataset.csv").fillna("")
+    plants_df = pd.read_csv(data_dir / "medicinal_plants_final.csv").fillna("")
     q_lower = query.lower()
 
     scored_conditions: list[ScoredCsvMatchOut] = []
