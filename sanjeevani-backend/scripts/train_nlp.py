@@ -43,7 +43,7 @@ def train() -> Path:
 
         intent = normalize_intent(disease)
         hindi = str(row.get("Hindi Name") or row.get("hindi_name") or "").strip()
-        sanskrit = str(row.get("Marathi Name") or row.get("sanskrit_name") or "").strip()
+        marathi = str(row.get("Marathi Name") or "").strip()
         symptoms = [s.strip() for s in re.split(r"[;,]", symptoms_raw) if s.strip()]
 
         utterances = {
@@ -56,8 +56,8 @@ def train() -> Path:
         }
         if hindi:
             utterances.update({hindi, f"treatment for {hindi}"})
-        if sanskrit:
-            utterances.update({sanskrit, f"ayurvedic medicine for {sanskrit}"})
+        if marathi:
+            utterances.update({marathi, f"ayurvedic medicine for {marathi}"})
 
         for sym in symptoms:
             utterances.update({sym, f"I have {sym}", f"suffering from {sym}", f"remedy for {sym}"})

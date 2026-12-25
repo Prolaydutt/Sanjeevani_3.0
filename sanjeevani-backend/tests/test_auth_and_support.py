@@ -16,8 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 # Ensure required env vars exist before importing app modules
 os.environ.setdefault("JWT_SECRET", "test-jwt-secret-key-for-pytest-suite-only-32chars")
 os.environ.setdefault("APP_ENV", "production")
-os.environ.setdefault("SMTP_HOST", "smtp.example.com")
-os.environ.setdefault("SMTP_PORT", "587")
+os.environ.setdefault("RESEND_API_KEY", "re_test_key_for_pytest")
 os.environ.setdefault("FROM_EMAIL", "noreply@sanjeevani.health")
 os.environ.setdefault("SUPPORT_EMAIL", "support@sanjeevani.health")
 
@@ -40,6 +39,7 @@ try:
 except ImportError:
     sys.modules["feedparser"] = types.ModuleType("feedparser")
 
+from app.core.rate_limit import reset_rate_limiter  # noqa: E402
 from app.db.models import Base, PasswordResetOTP, User  # noqa: E402
 from app.db.session import get_db  # noqa: E402
 from app.main import app  # noqa: E402
@@ -86,6 +86,7 @@ def sent_emails(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def reset_rate_limits():
+    reset_rate_limiter()
     auth_router._email_cooldowns.clear()
     auth_router._ip_requests.clear()
     support_router._user_complaints.clear()
@@ -253,3 +254,65 @@ def test_complaint_email_authenticated_and_escaped(test_session_maker, sent_emai
         assert sent_emails[1]["to_email"] == "support@sanjeevani.health"
         assert "<script>" not in sent_emails[0]["html_body"]
         assert "&lt;script&gt;" in sent_emails[0]["html_body"]
+
+
+@pytest.mark.asyncio
+async def test_resend_https_api_used_when_configured(monkeypatch):
+    from app.core import config as cfg_mod
+    called = {}
+
+    class _FakeResp:
+        def raise_for_status(self):
+            return None
+
+    class _FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def post(self, url, json, headers):
+            called["url"] = url
+            called["json"] = json
+            called["headers"] = headers
+            return _FakeResp()
+
+    monkeypatch.setenv("RESEND_API_KEY", "re_test_key_123")
+    cfg_mod.get_settings.cache_clear()
+    monkeypatch.setattr(email_service.httpx, "AsyncClient", _FakeClient)
+
+    try:
+        await email_service.send_email(
+            to_email="user@example.com",
+            subject="Test Resend",
+            html_body="<p>Hi</p>",
+            text_body="Hi",
+        )
+        assert called["url"] == "https://api.resend.com/emails"
+        assert called["json"]["to"] == ["user@example.com"]
+        assert called["headers"]["Authorization"] == "Bearer re_test_key_123"
+    finally:
+        monkeypatch.delenv("RESEND_API_KEY", raising=False)
+        cfg_mod.get_settings.cache_clear()
+
+
+def test_fastapi_rate_limit_middleware_blocks_bursts(test_session_maker):
+    with TestClient(app) as client:
+        for i in range(10):
+            r = client.post(
+                "/api/auth/forgot-password",
+                json={"email": f"ratelimit{i}@example.com"},
+                headers={"X-Forwarded-For": "203.0.113.55"},
+            )
+            assert r.status_code == 200
+        blocked = client.post(
+            "/api/auth/forgot-password",
+            json={"email": "ratelimit11@example.com"},
+            headers={"X-Forwarded-For": "203.0.113.55"},
+        )
+        assert blocked.status_code == 429
+        assert "Retry-After" in blocked.headers

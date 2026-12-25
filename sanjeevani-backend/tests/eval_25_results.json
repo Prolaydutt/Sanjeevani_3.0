@@ -1,0 +1,258 @@
+{
+  "overall": {
+    "total": 25,
+    "old_top5_hits": 9,
+    "old_top5_pct": 36.0,
+    "new_top5_hits": 23,
+    "new_top5_pct": 92.0
+  },
+  "by_category": {
+    "english": {
+      "total": 12,
+      "old": 7,
+      "new": 11
+    },
+    "hinglish": {
+      "total": 6,
+      "old": 0,
+      "new": 6
+    },
+    "negation": {
+      "total": 4,
+      "old": 0,
+      "new": 3
+    },
+    "nonsense": {
+      "total": 3,
+      "old": 2,
+      "new": 3
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "category": "english",
+      "expected": "Acidity",
+      "old_ok": false,
+      "old_top1": "Candidiasis",
+      "new_ok": true,
+      "new_top1": "Gastroesophageal Reflux Disease (GERD)"
+    },
+    {
+      "id": 2,
+      "category": "english",
+      "expected": "Migraine",
+      "old_ok": false,
+      "old_top1": "Renal Hypertension",
+      "new_ok": true,
+      "new_top1": "Migraine"
+    },
+    {
+      "id": 3,
+      "category": "english",
+      "expected": "Arthritis",
+      "old_ok": false,
+      "old_top1": "Varicose Veins",
+      "new_ok": true,
+      "new_top1": "Joint Pain"
+    },
+    {
+      "id": 4,
+      "category": "english",
+      "expected": "Insomnia",
+      "old_ok": false,
+      "old_top1": "Hodgkin's Lymphoma",
+      "new_ok": true,
+      "new_top1": "Insomnia"
+    },
+    {
+      "id": 5,
+      "category": "english",
+      "expected": "Cough",
+      "old_ok": true,
+      "old_top1": "Cough",
+      "new_ok": true,
+      "new_top1": "Cough"
+    },
+    {
+      "id": 6,
+      "category": "english",
+      "expected": "Diabetes",
+      "old_ok": true,
+      "old_top1": "Diabetes",
+      "new_ok": true,
+      "new_top1": "Diabetes"
+    },
+    {
+      "id": 7,
+      "category": "english",
+      "expected": "Constipation",
+      "old_ok": true,
+      "old_top1": "Constipation",
+      "new_ok": true,
+      "new_top1": "Constipation"
+    },
+    {
+      "id": 8,
+      "category": "english",
+      "expected": "Skin Allergy",
+      "old_ok": false,
+      "old_top1": "Skin Rash",
+      "new_ok": false,
+      "new_top1": "Contact Dermatitis"
+    },
+    {
+      "id": 9,
+      "category": "english",
+      "expected": "Anxiety",
+      "old_ok": true,
+      "old_top1": "Anxiety",
+      "new_ok": true,
+      "new_top1": "Anxiety Disorder"
+    },
+    {
+      "id": 10,
+      "category": "english",
+      "expected": "Alopecia",
+      "old_ok": true,
+      "old_top1": "Alopecia",
+      "new_ok": true,
+      "new_top1": "Alopecia"
+    },
+    {
+      "id": 11,
+      "category": "english",
+      "expected": "Dandruff",
+      "old_ok": true,
+      "old_top1": "Dandruff",
+      "new_ok": true,
+      "new_top1": "Dandruff"
+    },
+    {
+      "id": 12,
+      "category": "english",
+      "expected": "Back Pain",
+      "old_ok": true,
+      "old_top1": "Back Pain",
+      "new_ok": true,
+      "new_top1": "Back Pain"
+    },
+    {
+      "id": 13,
+      "category": "hinglish",
+      "expected": "Acidity",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Acidity"
+    },
+    {
+      "id": 14,
+      "category": "hinglish",
+      "expected": "Insomnia",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Insomnia"
+    },
+    {
+      "id": 15,
+      "category": "hinglish",
+      "expected": "Arthritis",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Arthritis"
+    },
+    {
+      "id": 16,
+      "category": "hinglish",
+      "expected": "Migraine",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Migraine"
+    },
+    {
+      "id": 17,
+      "category": "hinglish",
+      "expected": "Constipation",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Constipation"
+    },
+    {
+      "id": 18,
+      "category": "hinglish",
+      "expected": "Cough",
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": "Cough"
+    },
+    {
+      "id": 19,
+      "category": "negation",
+      "expected": "Migraine",
+      "old_ok": false,
+      "old_top1": "Primary Amebic Meningoencephalitis",
+      "new_ok": true,
+      "new_top1": "Migraine"
+    },
+    {
+      "id": 20,
+      "category": "negation",
+      "expected": "Arthritis",
+      "old_ok": false,
+      "old_top1": "Dengue Fever",
+      "new_ok": false,
+      "new_top1": "Psoriatic Arthritis"
+    },
+    {
+      "id": 21,
+      "category": "negation",
+      "expected": "Indigestion",
+      "old_ok": false,
+      "old_top1": "Gastroenteritis",
+      "new_ok": true,
+      "new_top1": "Digestive Disorders"
+    },
+    {
+      "id": 22,
+      "category": "negation",
+      "expected": null,
+      "old_ok": false,
+      "old_top1": "Neurotoxocariasis",
+      "new_ok": true,
+      "new_top1": null
+    },
+    {
+      "id": 23,
+      "category": "nonsense",
+      "expected": null,
+      "old_ok": false,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": null
+    },
+    {
+      "id": 24,
+      "category": "nonsense",
+      "expected": null,
+      "old_ok": true,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": null
+    },
+    {
+      "id": 25,
+      "category": "nonsense",
+      "expected": null,
+      "old_ok": true,
+      "old_top1": "Graves Disease",
+      "new_ok": true,
+      "new_top1": null
+    }
+  ]
+}

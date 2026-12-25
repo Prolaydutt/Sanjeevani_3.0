@@ -1,20 +1,19 @@
 S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part(s) Used,Med. Sys. Tag
-1,2,3,4,5,6,7,8,9
 1,Abelmoschus esculentus (L.) Moench,MALVACEAE,,Bhendi,Shrub,C,Fruit (Seed),AFU
 2,Abelmoschus ficulneus (L.) Wight & Arn.,MALVACEAE,,Kattu vendai,Shrub,W,Fruit (Seed),AF
-3,Abelmoschus moschatus Medik.,MALVACEAE,Kasturilatika,"Muskdana,",Shrub,C/W,Fruit (Seed),AFU
-4,Abies pindrow (Royle ex D.Don) Royle,PINACEAE,,"Granthiparna,",Tree,W,Leaf,A
+3,Abelmoschus moschatus Medik.,MALVACEAE,Kasturilatika,Muskdana,Shrub,C/W,Fruit (Seed),AFU
+4,Abies pindrow (Royle ex D.Don) Royle,PINACEAE,,Granthiparna,Tree,W,Leaf,A
 5,Abies spectabilis (D.Don) Spach,PINACEAE,Talisa,Talispatra,Tree,W,Leaf,A
-6,Abrus precatorius L.,FABACEAE,Gunja,"Chirmati,",Climber,W,"Root,",AFHSTU
+6,Abrus precatorius L.,FABACEAE,Gunja,Chirmati,Climber,W,"Root,",AFHSTU
 7,Abutilon indicum (L.) Sweet,MALVACEAE,Atibala,Tutti,Shrub,W,"Leaf, Root",AFSTU
-8,Acacia caesia (L.) Willd.,MIMOSACEAE,Khadira,"Incha, Indu,",Shrub,W,Bark (Stem),AF
+8,Acacia caesia (L.) Willd.,MIMOSACEAE,Khadira,"Incha, Indu",Shrub,W,Bark (Stem),AF
 9,Acacia catechu (L.f.) Willd.,MIMOSACEAE,,Katha,Tree,W,"Bark (Stem),",AFSTU
 10,Acacia chundra (Roxb. ex Rottler) Willd.,MIMOSACEAE,,Khadir,Tree,W,Wood,A
 11,Acacia farnesiana (L.) Willd.,MIMOSACEAE,,Irmed,Tree,C,Bark (Stem),AFS
 12,Acacia nilotica (L.) Willd. ex Delile,MIMOSACEAE,Babbula,"Babul, Keekar",Tree,W/C,"Gum, Bark",AS
 13,Acacia sinuata (Lour.) Merr.,MIMOSACEAE,,Chikakai,Climber,W,Fruit,AF
 14,Acalypha fruticosa Forssk.,EUPHORBIACEAE,,Cinni,Shrub,W,Leaf,FS
-15,Acalypha indica L.,EUPHORBIACEAE,,"Khokali,",Herb,W,Whole Plant,AFHS
+15,Acalypha indica L.,EUPHORBIACEAE,,Khokali,Herb,W,Whole Plant,AFHS
 16,Achillea millefolium L.,ASTERACEAE,,Brinjasif,Herb,C/W,Fruit (Seed),HSUW
 17,Achyranthes aspera L.,AMARANTHACEAE,Apamarga,Apamarga,Herb,W,"Leaf, Fruit",AFHSTU
 18,Achyranthes bidentata Blume,AMARANTHACEAE,,Apamarga,Herb,W,Whole Plant,AF
@@ -24,52 +23,52 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 22,Aconitum deinorrhizum Stapf,RANUNCULACEAE,,Vatsnabha,Herb,W,Root,A
 23,Aconitum falconeri Stapf,RANUNCULACEAE,,Vatsnabha,Herb,W,Root,A
 24,Aconitum ferox Wall. ex Ser.,RANUNCULACEAE,,"Vachhnag, Atis",Herb,W,Root,AFHSU
-25,Aconitum heterophyllum Wall. ex Royle,RANUNCULACEAE,Ativisa,"Atis, Aconite,",Herb,W,Root (Tuber),AFSTU
+25,Aconitum heterophyllum Wall. ex Royle,RANUNCULACEAE,Ativisa,"Atis, Aconite",Herb,W,Root (Tuber),AFSTU
 26,Aconitum laciniatum Stapf,RANUNCULACEAE,,Kalo Bikhmo,Herb,W,Root,F
 27,Aconitum spicatum (Bruhl) Stapf,RANUNCULACEAE,,Bish,Herb,W,Root,F
 28,Aconitum violaceum Jacq. ex Stapf,RANUNCULACEAE,,Mitha Telia,Herb,W,Root,F
-29,Acorus calamus L.,ARACEAE,Vaca,"Vach, Vaj,",Herb,C/W,Root,AFSTUW
+29,Acorus calamus L.,ARACEAE,Vaca,"Vach, Vaj",Herb,C/W,Root,AFSTUW
 30,Actiniopteris dichotoma Mett.,ACTINIOPTERI-,,Mayurpankhi,Herb,W,Whole Plant,AS
 31,Adansonia digitata L.,BOMBACACEAE,,Gorakimli,Tree,C,Fruit,AFSU
-32,Adenanthera pavonina L.,MIMOSACEAE,,"Kamboji,",Tree,C/W,Wood,AFS
+32,Adenanthera pavonina L.,MIMOSACEAE,,Kamboji,Tree,C/W,Wood,AFS
 33,Adenia hondala (Gaertn.) W.J. de Wilde,PASSIFLORACEAE,,Vidari,Climber,W,Root (Tubers),AF
 34,Adhatoda beddomei C.B.Clarke,ACANTHACEAE,,Vasa,Shrub,W,Leaf,A
 35,Adhatoda zeylanica Medik.,ACANTHACEAE,Vasa,Adusa,Shrub,W/C,Leaf,AFHS
-36,Adiantum capillus-veneris L.,ADIANTACEAE,,"Hanraj,",Herb,W,"Whole Plant,",FU
+36,Adiantum capillus-veneris L.,ADIANTACEAE,,Hanraj,Herb,W,"Whole Plant,",FU
 37,Adiantum philippense L.f.,ADIANTACEAE,Hamsapadi,Hansraj,Herb,W,Whole Plant,AF
 38,Adiantum venustum D.Don.,ADIANTACEAE,,Hansraj,Herb,W,Whole Plant,F
-39,Aegle marmelos (L.) Correa,RUTACEAE,Bilva,"Bael, Belgiri,",Tree,C/W,"Leaf, Fruit,",AFHSTU
+39,Aegle marmelos (L.) Correa,RUTACEAE,Bilva,"Bael, Belgiri",Tree,C/W,"Leaf, Fruit,",AFHSTU
 40,Aerva lanata (L.) Juss.,AMARANTHACEAE,Pattura,Cheroola,Herb,W,Whole Plant,AFS
 41,Aesculus indica (Wall. ex Cambess),HIPPOCASTANA-,,Indian Horse,Tree,C/W,"Fruit (Fruit,",F
-42,Ageratum conyzoides L.,ASTERACEAE,,"Visamustih,",Herb,W,Whole Plant,AFS
+42,Ageratum conyzoides L.,ASTERACEAE,,Visamustih,Herb,W,Whole Plant,AFS
 43,Aglaia elaeagnoidea (A.Juss.) Benth.,MELIACEAE,,Priyangu,Tree,W,Fruit,AF
-44,Aglaia odorata Lour.,MELIACEAE,,"Pishthparni,",Tree,C,Leaf,F
+44,Aglaia odorata Lour.,MELIACEAE,,Pishthparni,Tree,C,Leaf,F
 45,Ailanthus excelsa Roxb.,SIMAROUBACEAE,Araluka,Aralu,Tree,C/W,Root,AFS
 46,Ailanthus triphysa (Dennst.) Alston,SIMAROUBACEAE,,Guggula Dhup,Tree,C/W,Bark (Stem),AF
 47,Ainsliaea aptera DC.,ASTERACEAE,,Sathjalani,Herb,W,Root,F
 48,Ajuga bracteosa Benth.,LAMIACEAE,,Nilkanti,Herb,W,Whole Plant,F
-49,Alangium salvifolium (L.f.) Wang.,ALANGIACEAE,Ankolah,"Ankodah,",Tree,W,"Leaf, Root",AFST
+49,Alangium salvifolium (L.f.) Wang.,ALANGIACEAE,Ankolah,Ankodah,Tree,W,"Leaf, Root",AFST
 50,Albizia amara (Roxb.) Boivin,MIMOSACEAE,,Krishnasirish,Tree,W,Leaf,AFS
-51,Albizia lebbeck (L.) Benth.,MIMOSACEAE,Sirisa,"Vaakaveru,",Tree,C/W,"Leaf, Bark",AFSU
+51,Albizia lebbeck (L.) Benth.,MIMOSACEAE,Sirisa,Vaakaveru,Tree,C/W,"Leaf, Bark",AFSU
 52,Albizia marginata Merr.,MIMOSACEAE,,Sirisah,Tree,W,Bark (Stem),A
 53,Albizia odoratissima (L.f.) Benth.,MIMOSACEAE,,Sirisa,Tree,C/W,Bark (Stem),AFS
-54,Alhagi pseudalhagi (M.Bieb.) Desv.,FABACEAE,Yavasaka,"Durlabha,",Shrub,W,Whole Plant,ASTU
-55,Allium ampeloprasum L.,LILIACEAE,,"Leek,",Herb,C,Root,FW
+54,Alhagi pseudalhagi (M.Bieb.) Desv.,FABACEAE,Yavasaka,Durlabha,Shrub,W,Whole Plant,ASTU
+55,Allium ampeloprasum L.,LILIACEAE,,Leek,Herb,C,Root,FW
 56,Allium cepa L.,LILIACEAE,,Onion,Herb,C,Root (Bulb),AFHS-
-57,Allium sativum L.,LILIACEAE,Lasuna,"Lasan,",Herb,C,Root,AFHS-
+57,Allium sativum L.,LILIACEAE,Lasuna,Lasan,Herb,C,Root,AFHS-
 58,Allium stracheyi Baker,LILIACEAE,,Jambu,Herb,W,Root,A
-59,Aloe barbadensis Mill.,LILIACEAE,Kanyasara,"Ghikanvar,",Herb,C/W,Leaf,AFSTUW
-60,Alpinia calcarata (Haw.) Roscoe,ZINGIBERACEAE,,"Chittaratha,",Herb,C,Root,A
-61,Alpinia galanga (L.) Willd.,ZINGIBERACEAE,Kulanjan,"Kulinjan,",Herb,C/W,Root,AFSU
+59,Aloe barbadensis Mill.,LILIACEAE,Kanyasara,Ghikanvar,Herb,C/W,Leaf,AFSTUW
+60,Alpinia calcarata (Haw.) Roscoe,ZINGIBERACEAE,,Chittaratha,Herb,C,Root,A
+61,Alpinia galanga (L.) Willd.,ZINGIBERACEAE,Kulanjan,Kulinjan,Herb,C/W,Root,AFSU
 62,Alpinia officinarum Hance,ZINGIBERACEAE,,Khulinjan,Herb,I,Root,ASU
 63,Alstonia scholaris (L.) R.Br.,APOCYNACEAE,Saptaparna,Saptaparnachal,Tree,W,Bark (Stem),AFHSTU
-64,Alstonia venenata R.Br.,APOCYNACEAE,,"Anadana,",Shrub,W,"Bark (Stem),",AF
+64,Alstonia venenata R.Br.,APOCYNACEAE,,Anadana,Shrub,W,"Bark (Stem),",AF
 65,Alternanthera sessilis (L.) R.Br. ex DC.,AMARANTHACEAE,Matsyaki,Ponnanganni,Herb,W,Whole Plant,AFST
-66,Althaea officinalis L.,MALVACEAE,Khatmi,"Khatmi,",Herb,C/W,Root,AFSU
+66,Althaea officinalis L.,MALVACEAE,Khatmi,Khatmi,Herb,C/W,Root,AFSU
 67,Altingia excelsa Noronha,ALTINGIACEAE,,Silaras,Tree,C/W,Resin,AFSU
-68,Amaranthus paniculatus L.,AMARANTHACEAE,,"Chaulai,",Herb,C,Fruit (Seed),AS
-69,Amaranthus spinosus L.,AMARANTHACEAE,,"Cholai,",Herb,W,Root,AFST
-70,Amaranthus tricolor L.,AMARANTHACEAE,Ramasitalika,"Lal sag,",Herb,C,Fruit (Seed),AS
+68,Amaranthus paniculatus L.,AMARANTHACEAE,,Chaulai,Herb,C,Fruit (Seed),AS
+69,Amaranthus spinosus L.,AMARANTHACEAE,,Cholai,Herb,W,Root,AFST
+70,Amaranthus tricolor L.,AMARANTHACEAE,Ramasitalika,Lal sag,Herb,C,Fruit (Seed),AS
 71,Ambroma augusta (L.) L.f.,STERCULIACEAE,,Ulatkambal,Shrub,C/W,Root (Tuber),AFH
 72,Ammannia baccifera L.,LYTHRACEAE,,Kurand ghas,Herb,W,Whole Plant,AS
 73,Ammi majus L.,APIACEAE,,Ammi,Herb,C,Fruit,FW
@@ -77,7 +76,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 75,Amomum kepulaga Sprague,ZINGIBERACEAE,,Elachi,Herb,I,Fruit (Seed),F
 76,Amomum subulatum Roxb.,ZINGIBERACEAE,Sthulaela,Elachi Badi,Herb,C/W,Fruit (Seed),AFSTU
 77,Amorphophallus dubius Blume,ARACEAE,,Surom (subs.),Herb,W,Root,F
-78,Amorphophallus paeoniifolius (Dennst.),ARACEAE,Surana,"Arsghna,",Herb,C/W,Root (Corm),AFSU
+78,Amorphophallus paeoniifolius (Dennst.),ARACEAE,Surana,Arsghna,Herb,C/W,Root (Corm),AFSU
 79,Amorphophallus sylvaticus (Roxb.),ARACEAE,,Tubers,Herb,W,Root (Tuber),AFS
 80,Anacardium occidentale L.,ANACARDIACEAE,,Kaju,Tree,C,"Bark (Stem),",AFHS
 81,Anacyclus pyrethrum (L.) Cass.,ASTERACEAE,Akarakarabha,Akarkara,Herb,I,"Stem, Root",ASU
@@ -88,18 +87,18 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 86,Angelica archangelica L.,APIACEAE,Canda,"Conda, Angelica",Herb,W,Root,AW
 87,Angelica glauca Edgew.,APIACEAE,Corakah,"Chuara, Choru",Herb,W,Root,AT
 88,Anisomeles malabarica (L.) R.Br. ex Sims,LAMIACEAE,,Karimthumpa,Shrub,W,Root,AFS
-89,Anodendron paniculatum A.DC.,APOCYNACEAE,,"Sarakkodi,",Climber,W,Whole Plant,F
+89,Anodendron paniculatum A.DC.,APOCYNACEAE,,Sarakkodi,Climber,W,Whole Plant,F
 90,Anogeissus latifolia (Roxb. ex DC.),COMBRETACEAE,,Dhawada,Tree,W,Gum,AFSTU
-91,Anthemis nobilis L.,ASTERACEAE,,"Babuna,",Herb,C/W,"Flower, Leaf",HSU
+91,Anthemis nobilis L.,ASTERACEAE,,Babuna,Herb,C/W,"Flower, Leaf",HSU
 92,Anthocephalus cadamba (Roxb.)Miq.,RUBIACEAE,Kadamba,Kadam,Tree,C/W,"Bark (Stem),",AS
-93,Aphanamixis polystachya (Wall.) Parker,MELIACEAE,,"Rakta Rohida,",Tree,C/W,Bark (Stem),AHS
+93,Aphanamixis polystachya (Wall.) Parker,MELIACEAE,,Rakta Rohida,Tree,C/W,Bark (Stem),AHS
 94,Aphananthe cuspidata (Blume) Planch.,ULMACEAE,,Peenari,Tree,W,"Bark (Stem),",F
 95,Apium graveolens L.,APIACEAE,,"Ajmoda, Celery",Herb,C/W,Fruit,AHSTU
 96,Aquilaria agallocha Roxb.,THYMELAEACEAE,Agaru,"Agar kala, Akil",Tree,I/W,"Bark (Stem),",AFSTU
 97,Arctium lappa L.,ASTERACEAE,,Phaggarmul,Herb,W,Fruit,FH
 98,Areca catechu L.,ARECACEAE,Puga,Supari,Tree,C,"Fruit, Root",AFHS-
-99,Argemone mexicana L.,PAPAVERACEAE,,"Brhami Dandi,",Herb,W,"Fruit (Seed),",AFHSU
-100,Argyreia speciosa (L.f.) Sweet,CONVOLVULACEAE,Bastantri,"Samudraphal,",Shrub,W,"Root, Fruit",ASTU
+99,Argemone mexicana L.,PAPAVERACEAE,,Brhami Dandi,Herb,W,"Fruit (Seed),",AFHSU
+100,Argyreia speciosa (L.f.) Sweet,CONVOLVULACEAE,Bastantri,Samudraphal,Shrub,W,"Root, Fruit",ASTU
 101,Aristolochia bracteolata Lam.,ARISTOLOCHIACEAE,,Kidamari,Herb,W,"Root, Fruit",AFS
 102,Aristolochia indica L.,ARISTOLOCHIACEAE,Isvari,Ishwar mool,Climber,W,"Fruit, Root,",AFSTU
 103,Aristolochia rotunda L,ARISTOLOCHIACEAE,,Zarawand,Climber,W,Root,FU
@@ -107,16 +106,16 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 105,Arnebia benthamii (Wall. ex G.Don),BORAGINACEAE,,Gauzaban,Herb,W,"Root,",A
 106,Arnebia euchroma (Royle) I.M.Johnst.,BORAGINACEAE,,Gaozaban,Herb,W,Root,F
 107,Arnebia nobilis Rech.f.,BORAGINACEAE,,Ratan jyothi /,Herb,I,Root,FU
-108,Artabotrys hexapetalus (L.f.) Bhandari,ANNONACEAE,,"Harichampa,",Shrub,C/W,Fruit,AF
+108,Artabotrys hexapetalus (L.f.) Bhandari,ANNONACEAE,,Harichampa,Shrub,C/W,Fruit,AF
 109,Artemisia absinthium L.,ASTERACEAE,,Afsanteen,Shrub,W,Whole Plant,AHSUW
-110,Artemisia maritima L. ex Hook.f.,ASTERACEAE,,"Ajavayana,",Herb,W,"Fruit (Seed),",AHW
+110,Artemisia maritima L. ex Hook.f.,ASTERACEAE,,Ajavayana,Herb,W,"Fruit (Seed),",AHW
 111,Artemisia nilagirica (C.B.Clarke) Pamp.,ASTERACEAE,,Thavanam,Herb,W,"Flower,",AF
 112,Artemisia pallens Wall. ex DC.,ASTERACEAE,,Davna,Herb,C,"Leaf, Flower",FS
 113,Artemisia parviflora Roxb. ex D.Don,ASTERACEAE,,Pati,Shrub,W,Whole Plant,F
 114,Artocarpus heterophyllus Lam.,MORACEAE,,"Kathal, Panasa",Tree,C/W,Fruit,AFS
-115,Arundo donax L.,POACEAE,,"Dhamana,",Shrub,W,Root,AHS
+115,Arundo donax L.,POACEAE,,Dhamana,Shrub,W,Root,AHS
 116,Asparagus adscendens Roxb.,LILIACEAE,,Musali,Climber,W,Root,ASU
-117,Asparagus racemosus Willd.,LILIACEAE,Satavari,"Satawar, Shatavari,",Climber,W/C,Root,AFSTU
+117,Asparagus racemosus Willd.,LILIACEAE,Satavari,"Satawar, Shatavari",Climber,W/C,Root,AFSTU
 118,Asparagus sarmentosus L.,LILIACEAE,,Satawa,Climber,W,Root,ASU
 119,Atalantia monophylla (L.) DC.,RUTACEAE,,Kurandubeeja,Tree,W,Fruit,AFS
 120,Atropa acuminata Royle ex Lindl.,SOLANACEAE,,Jharka,Herb,C/W,Leaf,FU
@@ -126,28 +125,28 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 124,Azadirachta indica A.Juss.,MELIACEAE,Nimba,Neem,Tree,C/W,"Fruit (Fruit,",AFHSTU
 125,Azima tetracantha Lam.,SALVADORACEAE,,Kanta-gur-,Shrub,W,"Leaf, Bark",AFS
 126,Bacopa monnieri (L.) Wettst.,SCROPHULARIACEAE,Brahmi,"Brahmi, Jal",Herb,W/C,Whole Plant,AFHS
-127,Balanites aegyptiaca (L.) Delile,BALANITACEAE,,"Hingan,",Tree,W,Semi-Ripe,AFTU
+127,Balanites aegyptiaca (L.) Delile,BALANITACEAE,,Hingan,Tree,W,Semi-Ripe,AFTU
 128,Balanophora fungosa J.R.Forst.,BALANOPHORACEAE,,"Ingua, Thippali",Herb,W,Whole Plant,S
-129,Baliospermum montanum (Willd.),EUPHORBIACEAE,Danti,"Dantimool,",Shrub,W,Root,AFSTU
-130,Bambusa arundinacea (Retz.) Willd.,BAMBUSEACEAE,,"Bansalochan,",Tree,W,Leaf,AFSU
+129,Baliospermum montanum (Willd.),EUPHORBIACEAE,Danti,Dantimool,Shrub,W,Root,AFSTU
+130,Bambusa arundinacea (Retz.) Willd.,BAMBUSEACEAE,,Bansalochan,Tree,W,Leaf,AFSU
 131,Bandeiraea simplicifolia (M.Vahl ex,CAESALPINIACEAE,,-,Climber,I,Fruit (Seed),W
-132,Barleria cristata L.,ACANTHACEAE,,"Raktapushpa,",Shrub,W,Whole Plant,AST
+132,Barleria cristata L.,ACANTHACEAE,,Raktapushpa,Shrub,W,Whole Plant,AST
 133,Barleria prionitis L.,ACANTHACEAE,Sahacara,"Saireyaka, Vajradanti",Shrub,C/W,Whole Plant,AFS
-134,Barleria strigosa Willd.,ACANTHACEAE,Nilajhint,"Bala, Dasi,",Shrub,W,Whole Plant,AST
+134,Barleria strigosa Willd.,ACANTHACEAE,Nilajhint,"Bala, Dasi",Shrub,W,Whole Plant,AST
 135,Barringtonia acutangula (L.) Gaertn.,BARINGTONIACEAE,Nicula,"Amli, Samudraphal",Tree,W,Fruit,AFSTU
 136,Barringtonia racemosa (L.) Spreng.,BARINGTONIACEAE,,Samuthira,Tree,W,Fruit (Seed),AFS
-137,Basella alba L.,BASELLACEAE,,"Pasalai,",Climber,C,Whole Plant,AF
-138,Bauhinia malabarica Roxb.,CAESALPINIACEAE,,"Amlosa,",Tree,W,Bark (Stem),AS
+137,Basella alba L.,BASELLACEAE,,Pasalai,Climber,C,Whole Plant,AF
+138,Bauhinia malabarica Roxb.,CAESALPINIACEAE,,Amlosa,Tree,W,Bark (Stem),AS
 139,Bauhinia purpurea L.,CAESALPINIACEAE,,Sonachal,Tree,C/W,Bark (Stem),AFST
 140,Bauhinia racemosa Lam.,CAESALPINIACEAE,,Kachnar,Tree,W,"Leaf,",ASU
-141,Bauhinia tomentosa L.,CAESALPINIACEAE,,"Kachnar,",Shrub,W,Root,AFS
+141,Bauhinia tomentosa L.,CAESALPINIACEAE,,Kachnar,Shrub,W,Root,AFS
 142,Bauhinia vahlii Wight & Arn.,CAESALPINIACEAE,,Adda,Climber,W,Leaf,AF
 143,Bauhinia variegata L.,CAESALPINIACEAE,Kancanara,Kachnar,Tree,C/W,Bark (Stem),AFS
 144,Benincasa hispida (Thunb.) Cogn.,CUCURBITACEAE,Kusmanda,Kumpalan,Climber,C,Fruit,AFSTU
 145,Berberis aristata DC.,BERBERIDACEAE,Daruharidra,Daruhal,Shrub,W,"Root,",AFSTU
 146,Berberis asiatica Roxb.,BERBERIDACEAE,,"n,, Daru",Shrub,W,Root,AFU
 147,Berberis chitria Lindl.,BERBERIDACEAE,,RDaasrouuhta l,Shrub,W,Root,AF
-148,Berberis lycium Royle,BERBERIDACEAE,,"Rasaut, Dar-hald,",Shrub,W,Root,AU
+148,Berberis lycium Royle,BERBERIDACEAE,,"Rasaut, Dar-hald",Shrub,W,Root,AU
 149,Berberis tinctoria Lesch.,BERBERIDACEAE,,Daruhal,Shrub,W,Root,F
 150,Berberis umbellata Wall. ex G.Don,BERBERIDACEAE,,RDaasrauuhta l,Shrub,W,Root,F
 151,Bergenia ciliata (Haw.) Sternb.,SAXIFRAGACEAE,Pasanabhedha,RPaasshanuta bheda,Herb,W,Root,A
@@ -155,28 +154,28 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 153,Betula utilis D.Don,BETULACEAE,Bhurjah,Bhojpatra,Tree,W,Bark (Stem),AST
 154,Biophytum sensitivum (L.) DC.,OXALIDACEAE,,Mukkutti,Herb,W,Whole Plant,AFS
 155,Bistorta amplexicaulis (D.Don) Greene,POLYGONACEAE,,Anjubar,Herb,W,Root,F
-156,Bixa orellana L.,BIXACEAE,,"Sindhuri,",Shrub,C,Fruit (Seed),AFHS
+156,Bixa orellana L.,BIXACEAE,,Sindhuri,Shrub,C,Fruit (Seed),AFHS
 157,Blepharis edulis auct. non (Forssk.) Pers.,ACANTHACEAE,Utingana,Uttangan,Herb,I,Fruit (Seed),AU
 158,Boerhavia diffusa L.,NYCTAGINACEAE,Punarnava,Punarnava,Herb,W,"Root,",AFHSU
-159,Boerhavia repanda Willd.,NYCTAGINACEAE,,"Cattaranai,",Herb,W,"Root,",S
+159,Boerhavia repanda Willd.,NYCTAGINACEAE,,Cattaranai,Herb,W,"Root,",S
 160,Bombax ceiba L.,BOMBACACEAE,Salmali,Mochras,Tree,W,Exudate Of,AFS
-161,Borassus flabellifer L.,ARECACEAE,Tala,"Palmyra palm,",Tree,C/W,"Fruit, Stem",AFSTU
+161,Borassus flabellifer L.,ARECACEAE,Tala,Palmyra palm,Tree,C/W,"Fruit, Stem",AFSTU
 162,Borreria hispida (L.) Schum.,RUBIACEAE,,Thaarthaaval,Herb,W,"Fruit (Seed),",AF
 163,Boswellia carteri Birdw.,BURSERACEAE,,Sali guggul,Tree,I,Oleo-Gum,F
 164,Boswellia frereana Birdw.,BURSERACEAE,,African elemi,Tree,I,Oleo-Gum,F
-165,Boswellia serrata Roxb.,BURSERACEAE,Kunduru,"Kandur,",Tree,W,Oleo-Gum,ASU
-166,Brassica alba (L.) Rabenh,BRASSICACEAE,,"Safed rai,",Herb,C,Fruit (Seed),AHSU
-167,Brassica juncea (L.) Czern.,BRASSICACEAE,,"Kaduku,",Herb,C,Fruit (Seed),AFS
+165,Boswellia serrata Roxb.,BURSERACEAE,Kunduru,Kandur,Tree,W,Oleo-Gum,ASU
+166,Brassica alba (L.) Rabenh,BRASSICACEAE,,Safed rai,Herb,C,Fruit (Seed),AHSU
+167,Brassica juncea (L.) Czern.,BRASSICACEAE,,Kaduku,Herb,C,Fruit (Seed),AFS
 168,Briedelia montana (Roxb.) Willd.,EUPHORBIACEAE,,"Gondni, Geia",Tree,W,Wood,AF
 169,Buchanania lanzan Spreng.,ANACARDIACEAE,Priyala,Chironji,Tree,W,Fruit (Seed),AFSTU
-170,Bunium persicum (Boiss.) B.Fedtsch.,APIACEAE,,"Kala-zirah,",Herb,C/W,Fruit,AF
-171,Butea monosperma (Lam.) Taub.,FABACEAE,"Palasa,","Palash, Tesu",Tree,W,"Bark (Stem),",AFSTU
-172,Butea superba Willd.,FABACEAE,,"Phul kesu,",Climber,W,Flower,AFS
+170,Bunium persicum (Boiss.) B.Fedtsch.,APIACEAE,,Kala-zirah,Herb,C/W,Fruit,AF
+171,Butea monosperma (Lam.) Taub.,FABACEAE,Palasa,"Palash, Tesu",Tree,W,"Bark (Stem),",AFSTU
+172,Butea superba Willd.,FABACEAE,,Phul kesu,Climber,W,Flower,AFS
 173,Caccinia crassifolia (Vent.) C.Koch,BORAGINACEAE,,Gaozaban,Climber,I,"Leaf, Flower",F
-174,Cadaba fruticosa (L.) Druce,CAPPARACEAE,,"Kodham,",Shrub,W,Leaf,FS
-175,Caesalpinia bonduc (L.) Roxb.,CAESALPINIACEAE,Latakaranja,"Sagargota,",Shrub,W,Fruit (Seed),AFHS
-176,Caesalpinia digyna Rottler.,CAESALPINIACEAE,,"Teripods,",Climber,W,Fruit,A
-177,Caesalpinia pulcherrima (L.) Sw.,CAESALPINIACEAE,,"Gultora,",Shrub,C,Root,AFS
+174,Cadaba fruticosa (L.) Druce,CAPPARACEAE,,Kodham,Shrub,W,Leaf,FS
+175,Caesalpinia bonduc (L.) Roxb.,CAESALPINIACEAE,Latakaranja,Sagargota,Shrub,W,Fruit (Seed),AFHS
+176,Caesalpinia digyna Rottler.,CAESALPINIACEAE,,Teripods,Climber,W,Fruit,A
+177,Caesalpinia pulcherrima (L.) Sw.,CAESALPINIACEAE,,Gultora,Shrub,C,Root,AFS
 178,Caesalpinia sappan L.,CAESALPINIACEAE,Pattanga,Pathimugam,Tree,C,Wood,AFSU
 179,Cajanus cajan (L.) Millsp.,FABACEAE,Adhaki,"Arhar, Tur",Shrub,C,Fruit (Seed),AFST
 180,Calamus rotang L.,ARECACEAE,,Pirapan,Shrub,W,"Root, Fruit",AFSU
@@ -186,10 +185,10 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 184,Calotropis gigantea (L.) R.Br.,ASCLEPIADACEAE,,Erukkin veru,Shrub,W,"Flower,",AFHSTU
 185,Calotropis procera (Aiton) W.T.Aiton,ASCLEPIADACEAE,Arka,Akada Phool,Shrub,W,"Flower,",AFSTU
 186,Calycopteris floribunda (Roxb.) Poir.,COMBRETACEAE,Pullani,Pullaaniyila,Climber,W,"Fruit, Leaf",AF
-187,Canarium strictum Roxb.,BURSERACEAE,,"Dhoop,",Tree,W,"Resin, Wood",AFS
+187,Canarium strictum Roxb.,BURSERACEAE,,Dhoop,Tree,W,"Resin, Wood",AFS
 188,Canella alba Murray,CANELLACEAE,,Kiliyuram,Tree,I,Bark (Stem),F
 189,Cannabis sativa L.,CANNABINACEAE,Vijaya,"Maya, Bhang",Shrub,C/W,"Fruit (Seed),",AFHS-
-190,Canscora decussata Schult. & Schult.f.,GENTIANACEAE,,"Shankhuli,",Herb,W,Whole Plant,ASU
+190,Canscora decussata Schult. & Schult.f.,GENTIANACEAE,,Shankhuli,Herb,W,Whole Plant,ASU
 191,Capparis divaricata Lam.,CAPPARACEAE,,Turatti,Tree,W,Leaf,S
 192,Capparis moonii Wight,CAPPARACEAE,,Rudanti,Climber,W,Fruit,A
 193,Capparis roxburghii DC.,CAPPARACEAE,,Rudanti (Subs.),Shrub,W,Fruit,A
@@ -197,35 +196,35 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 195,Capparis spinosa L.,CAPPARACEAE,Himsra,Kanther,Shrub,W,Fruit,AU
 196,Capparis zeylanica L. [ = C.horrida L.],CAPPARACEAE,Vyaghranakha,Sivappu Boomi,Climber,W,Root,AFS
 197,Cardiospermum halicacabum L.,SAPINDACEAE,Karnasphota,Mudakkathan,Climber,W,"Root, Fruit",AFHSU
-198,Carduus nutans L.,ASTERACEAE,,"Musk thistle,",Herb,W,Root,F
-199,Careya arborea Roxb.,LECYTHIDACEAE,Kumbhikah,"Vaaikumbha,",Tree,W,"Flower, Fruit,",AFS
+198,Carduus nutans L.,ASTERACEAE,,Musk thistle,Herb,W,Root,F
+199,Careya arborea Roxb.,LECYTHIDACEAE,Kumbhikah,Vaaikumbha,Tree,W,"Flower, Fruit,",AFS
 200,Carica papaya L.,CARICACEAE,,"Papaya, Papita",Tree,C,"Bark (Stem),",AFHSUW
-201,Carissa carandas L.,APOCYNACEAE,"Karamarda,","Christ’s thorn,",Shrub,W/C,Fruit,AFS
+201,Carissa carandas L.,APOCYNACEAE,Karamarda,Christ’s thorn,Shrub,W/C,Fruit,AFS
 202,Carthamus tinctorius L.,ASTERACEAE,,Kusum phool,Shrub,C,Fruit (Seed),AFSTU
-203,Carum carvi L.,APIACEAE,Krsnajiraka,"Shahjeera,",Herb,C/W,Fruit,AHSTU
+203,Carum carvi L.,APIACEAE,Krsnajiraka,Shahjeera,Herb,C/W,Fruit,AHSTU
 204,Carum strictocarpum C.B.Clarke,APIACEAE,,Kalzira (Subs.),Herb,W,Fruit,F
 205,Casearia esculenta Roxb.,FLACOURTIACEAE,,Saptarangi,Shrub,W,Root,A
 206,Cassia absus L.,CAESALPINIACEAE,,Chaksoo,Herb,W,"Fruit (Seed),",AFSTU
 207,Cassia alata L.,CAESALPINIACEAE,,Dadmurdan,Shrub,C/W,"Leaf, Root,",AFS
-208,Cassia angustifolia Vahl,CAESALPINIACEAE,Svarnapatri,"pat, Sona patta,",Herb,C,"Leaf, Fruit",AHSUW
+208,Cassia angustifolia Vahl,CAESALPINIACEAE,Svarnapatri,"pat, Sona patta",Herb,C,"Leaf, Fruit",AHSUW
 209,Cassia auriculata L.,CAESALPINIACEAE,,Avarai,Shrub,W,"Bark (Stem),",AFS
-210,Cassia fistula L.,CAESALPINIACEAE,Aragvadha,"Amalthasphali,",Tree,W/C,"Flower, Fruit",AFSTU
+210,Cassia fistula L.,CAESALPINIACEAE,Aragvadha,Amalthasphali,Tree,W/C,"Flower, Fruit",AFSTU
 211,Cassia obtusifolia L.,CAESALPINIACEAE,,"Panevar, Taga",Shrub,C/W,Fruit,A
-212,Cassia occidentalis L.,CAESALPINIACEAE,,"Kasondi,",Herb,W,"Fruit (Seed),",AFST
+212,Cassia occidentalis L.,CAESALPINIACEAE,,Kasondi,Herb,W,"Fruit (Seed),",AFST
 213,Cassia siamea Lam.,CAESALPINIACEAE,,Kassod,Tree,C,Leaf,FS
-214,Cassia sophera L.,CAESALPINIACEAE,,"Kasodi,",Shrub,W,Whole Plant,AFHS
-215,Cassia tora L.,CAESALPINIACEAE,Prapunnada,"Chakoda Beeja,",Herb,W,"Fruit (Seed),",AFSTU
-216,Cassytha filiformis L.,CASSYTHACEAE,,"Astimu,",Climber,W,Whole Plant,AFS
-217,Catharanthus roseus (L.) G.Don,APOCYNACEAE,,"Sadabahar,",Herb,C,"Leaf, Root",AFW
-218,Catunaregum spinosa (Thunb.) Tirveng.,RUBIACEAE,Madana,"Mainphal,",Shrub,W,Fruit,A
-219,Cayratia carnosa (Wall.) Gagnep.,VITACEAE,,"Amal ved,",Climber,W,Bark (Stem),AF
-220,Cayratia pedata (Lam.) A.Juss.,VITACEAE,,"Suvaha,",Climber,W,Whole Plant,AFS
+214,Cassia sophera L.,CAESALPINIACEAE,,Kasodi,Shrub,W,Whole Plant,AFHS
+215,Cassia tora L.,CAESALPINIACEAE,Prapunnada,Chakoda Beeja,Herb,W,"Fruit (Seed),",AFSTU
+216,Cassytha filiformis L.,CASSYTHACEAE,,Astimu,Climber,W,Whole Plant,AFS
+217,Catharanthus roseus (L.) G.Don,APOCYNACEAE,,Sadabahar,Herb,C,"Leaf, Root",AFW
+218,Catunaregum spinosa (Thunb.) Tirveng.,RUBIACEAE,Madana,Mainphal,Shrub,W,Fruit,A
+219,Cayratia carnosa (Wall.) Gagnep.,VITACEAE,,Amal ved,Climber,W,Bark (Stem),AF
+220,Cayratia pedata (Lam.) A.Juss.,VITACEAE,,Suvaha,Climber,W,Whole Plant,AFS
 221,Cedrus deodara (Roxb.) G.Don,PINACEAE,Devadaru,Devdar,Tree,W,Wood,AFSTU
 222,Ceiba pentandra (L.) Gaertn.,BOMBACACEAE,,Safed semal,Tree,C,Fruit,AFSU
-223,Celastrus paniculatus Willd.,CELASTRACEAE,Jyotismati,"Malkangani,",Climber,W,Fruit (Seed),AFSTU
+223,Celastrus paniculatus Willd.,CELASTRACEAE,Jyotismati,Malkangani,Climber,W,Fruit (Seed),AFSTU
 224,Celtis philippensis Blanco,ULMACEAE,,Kakamushti,Tree,W,Wood,FS
 225,Centaurea behen L.,ASTERACEAE,,Behmen Safed,Herb,I,Root,FU
-226,Centella asiatica (L.) Urb.,APIACEAE,Mandukaparni,"Brahmi,",Herb,C/W,"Leaf,",AFHSTW
+226,Centella asiatica (L.) Urb.,APIACEAE,Mandukaparni,Brahmi,Herb,C/W,"Leaf,",AFHSTW
 227,Centratherum anthelminticum (L.),ASTERACEAE,Vanyajiraka,Kali zeeri,Herb,W,Fruit,AHSU
 228,Cephaelis ipecacuanha (Brot.) A.Rich.,RUBIACEAE,,Ipecacuanha,Shrub,C,Root,HSUW
 229,Chaerophyllum villosum Wall. ex DC.,APIACEAE,,Mithi patis,Herb,W,Root,F
@@ -243,85 +242,85 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 241,Cinnamomum cassia Nees ex Blume,LAURACEAE,,Dalchini,Tree,I,Bark (Stem),ASTU
 242,Cinnamomum glaucenscens (Nees),LAURACEAE,,Sugandhakabila,Tree,W,Fruit,F
 243,Cinnamomum macrocarpum Hook.f.,LAURACEAE,,Lavang,Tree,W,Leaf,AFS
-244,Cinnamomum malabathrum (Lam.),LAURACEAE,,"Dalchini,",Tree,W,Bark (Stem),F
-245,Cinnamomum sulphuratum Nees,LAURACEAE,,"Dalchini,",Tree,W,Bark (Stem),F
-246,Cinnamomum tamala (Buch.-Ham.),LAURACEAE,Tvakapatra,"Tamal patra,",Tree,W,"Fruit, Leaf,",AFSTU
+244,Cinnamomum malabathrum (Lam.),LAURACEAE,,Dalchini,Tree,W,Bark (Stem),F
+245,Cinnamomum sulphuratum Nees,LAURACEAE,,Dalchini,Tree,W,Bark (Stem),F
+246,Cinnamomum tamala (Buch.-Ham.),LAURACEAE,Tvakapatra,Tamal patra,Tree,W,"Fruit, Leaf,",AFSTU
 247,Cinnamomum verum J.Presl,LAURACEAE,Tvak,Dalchini,Tree,C,"Bark (Stem),",AFH
-248,Cinnamomum wightii Meisn.,LAURACEAE,,"Dalchini,",Tree,W,Bark (Stem),AS
+248,Cinnamomum wightii Meisn.,LAURACEAE,,Dalchini,Tree,W,Bark (Stem),AS
 249,Cipadessa baccifera (Roth) Miq.,MELIACEAE,,Adusoge soppu,Shrub,W,Leaf,FS
 250,Cissampelos pareira L.,MENISPERMACEAE,Patha,Pahad mool,Climber,W,Root,AFHSTUW
 251,Cissus quadrangularis L.,VITACEAE,Asthisamhrta,Pirandai,Climber,W,Stem,AFS
-252,Citrullus colocynthis (L.) Schrad.,CUCURBITACEAE,Indravaruni,"Indrayan,",Climber,W,"Fruit, Root",AFHSTU
-253,Citrullus lanatus (Thunb.) Matsumara,CUCURBITACEAE,,"Terbuz,",Climber,C,Root,AH
+252,Citrullus colocynthis (L.) Schrad.,CUCURBITACEAE,Indravaruni,Indrayan,Climber,W,"Fruit, Root",AFHSTU
+253,Citrullus lanatus (Thunb.) Matsumara,CUCURBITACEAE,,Terbuz,Climber,C,Root,AH
 254,Citrus acida Pers.,RUTACEAE,,Limbu,Tree,C,Fruit,S
 255,Citrus aurantifolia (Christm. &,RUTACEAE,,Limbu,Tree,C,"Flower, Fruit",AFSU
 256,Citrus aurantium L.,RUTACEAE,,Narangi,Tree,C,Fruit,AFSU
-257,Citrus bergamia Risso.,RUTACEAE,,"Limbu chaal,",Tree,C/W,Fruit,AU
+257,Citrus bergamia Risso.,RUTACEAE,,Limbu chaal,Tree,C/W,Fruit,AU
 258,Citrus limon (L.) Burm.f.,RUTACEAE,Nimbu,Lemon,Tree,C,Fruit,AFHTUW
-259,Citrus medica L.,RUTACEAE,Bijapura,"Matunga,",Tree,W,Fruit,ASU
+259,Citrus medica L.,RUTACEAE,Bijapura,Matunga,Tree,W,Fruit,ASU
 260,Citrus reticulata Blanco,RUTACEAE,,Santra,Tree,C,Fruit,ATU
 261,Clausena dentata (Willd.) Roem.,RUTACEAE,,Mahasindur,Shrub,W,Root,FS
 262,Cleistanthus collinus (Roxb.) Benth.,EUPHORBIACEAE,,"Kutaja, Garbar",Tree,W,"Bark (Stem),",AS
 263,Clematis gouriana Roxb. ex DC.,RANUNCULACEAE,,Morvel,Climber,W,Whole Plant,A
 264,Clematis triloba Heyne,RANUNCULACEAE,,Morvel,Climber,W,Whole Plant,AFU
-265,Cleome gynandra L.,CLEOMACEAE,Ajagandha,"Cat whiskers,",Herb,W,Whole Plant,AFST
+265,Cleome gynandra L.,CLEOMACEAE,Ajagandha,Cat whiskers,Herb,W,Whole Plant,AFST
 266,Cleome viscosa L.,CLEOMACEAE,,Nai kadugu,Herb,W,"Root,",AFSU
 267,Clerodendrum indicum (L.) Kuntze,VERBENACEAE,,Bharangi,Shrub,W/C,Root,AF
-268,Clerodendrum inerme (L.) Gaertn.,VERBENACEAE,,"Nir-Notsjil,",Shrub,C/W,Whole Plant,AFS
+268,Clerodendrum inerme (L.) Gaertn.,VERBENACEAE,,Nir-Notsjil,Shrub,C/W,Whole Plant,AFS
 269,Clerodendrum phlomidis L.f.,LAMIACEAE,Agnimantha,"Agnimanth, Arnimul",Shrub,W,"Leaf, Root",AFSU
 270,Clerodendrum serratum (L.) Moon,VERBENACEAE,Bharangi,Bharangi,Shrub,W,Bark (Root),AFSTU
 271,Clitoria ternatea L.,FABACEAE,Aparajita,Kajli,Climber,C/W,Root,AFSTU
-272,Coccinia grandis (L.) Voigt,CUCURBITACEAE,Bimbi,"Bhrngaraj,",Climber,C/W,Whole Plant,AHS
+272,Coccinia grandis (L.) Voigt,CUCURBITACEAE,Bimbi,Bhrngaraj,Climber,C/W,Whole Plant,AHS
 273,Cocculus hirsutus (L.) Theob.,MENISPERMACEAE,,Vasanvel,Climber,W,Leaf,AFSU
 274,Cochlospermum religiosum (L.) Alston,COCHLOSPERMA-,,Katira,Tree,W/C,Gum,AFSU
 275,Cocos nucifera L.,ARECACEAE,Narikela,Nariyal,Tree,C,Flower,AFSTU
 276,Coffea arabica L.,RUBIACEAE,,Coffee,Shrub,C,Fruit (Seed),AFHSUW
-277,Coffea travancorensis Wight & Arn.,RUBIACEAE,,"Katu-mulla,",Shrub,W,Root,F
+277,Coffea travancorensis Wight & Arn.,RUBIACEAE,,Katu-mulla,Shrub,W,Root,F
 278,Coix lacryma-jobi L.,POACEAE,Gavedhuka,"mulla, Sankhlu, Dabhir",Herb,W,Fruit,AFSU
 279,Colchicum luteum Baker,LILIACEAE,,Suranjan,Herb,W,"Root,",ASU
 280,Coleus zeylanicus (Benth.) Cramer,LAMIACEAE,,Valakah,Herb,W,Whole Plant,A
 281,Combretum decandrum Roxb. non Jacq.,COMBRETACEAE,,Korakukundi,Climber,W,Fruit (Seed),F
-282,Commiphora caudata (Wight & Arn.),BURSERACEAE,,"Kiluvai,",Tree,W,Bark (Stem),FS
+282,Commiphora caudata (Wight & Arn.),BURSERACEAE,,Kiluvai,Tree,W,Bark (Stem),FS
 283,Commiphora myrrha (T.Nees) Engl.,BURSERACEAE,,Hirabol,Tree,I,Oleo-Gum,ATU
 284,Commiphora wightii (Arn.) Bhandari,BURSERACEAE,Guggulu,"Guggul, Guggulu",Shrub,I/W,Oleo-Gum,A
 285,Convolvulus arvensis L.,CONVOLVULACEAE,,Chandvel,Climber,C/W,Leaf,AHSU
 286,Convolvulus microphyllus Sieb.,CONVOLVULACEAE,Sankhapuspi,Shankapushpi,Herb,W,"Flower,",A
 287,Convolvulus scammonia L.,CONVOLVULACEAE,,Saqmunia,Climber,I,Gum Resin,HSU
 288,Coptis teeta Wall.,RANUNCULACEAE,,Mamira,Herb,C/W,Root,ASU
-289,Corallocarpus epigaeus (Rottl. & Willd.),CUCURBITACEAE,,"Akasgaddah,",Climber,W,Root,AST
+289,Corallocarpus epigaeus (Rottl. & Willd.),CUCURBITACEAE,,Akasgaddah,Climber,W,Root,AST
 290,Corchorus depressus Stocks,TILIACEAE,,Bahuphali,Herb,W,Aerial Parts,AU
 291,Corchorus trilocularis L.,TILIACEAE,,Arenukam,Shrub,W,Whole Plant,A
 292,Cordia dichotoma G.Forst.,CORDIACEAE,,Lasora,Tree,W/C,Fruit,AFSU
 293,Cordia monoica Roxb.,CORDIACEAE,,Narivari,Tree,W,Bark (Stem),FS
 294,Cordia wallichii G.Don,CORDIACEAE,,Sapistan,Tree,W,Fruit,F
 295,Cordyceps sinensis (Berk.) Saac,CLAVICIPITACEAE,,Yarsa Gomba,Herb,W,Whole Plant,F
-296,Coriandrum sativum L.,APIACEAE,Dhanyaka,"Dhaniya,",Herb,C,"Fruit, Leaf",AFSTU
+296,Coriandrum sativum L.,APIACEAE,Dhanyaka,Dhaniya,Herb,C,"Fruit, Leaf",AFSTU
 297,Corylus jacquemontii Decne.,BETULACEAE,,Findak (Subs.),Tree,W,Fruit,F
-298,Coscinium fenestratum (Gaertn.) Colebr.,MENISPERMACEAE,Kaliyaka,"Maramanjal,",Climber,W,Stem,AFST
-299,Costus speciosus (J.Konig) Sm.,COSTACEAE,Kebuka,"Kustha,",Shrub,W,Root,AFSU
+298,Coscinium fenestratum (Gaertn.) Colebr.,MENISPERMACEAE,Kaliyaka,Maramanjal,Climber,W,Stem,AFST
+299,Costus speciosus (J.Konig) Sm.,COSTACEAE,Kebuka,Kustha,Shrub,W,Root,AFSU
 300,Crataegus oxyacantha L.,ROSACEAE,,Hawthorn,Tree,C/W,"Fruit, Flower",FH
-301,Crataeva religiosa G.Forst.,CAPPARACEAE,Varuna,"Varun chhal,",Tree,W/C,"Bark (Stem),",AFS
+301,Crataeva religiosa G.Forst.,CAPPARACEAE,Varuna,Varun chhal,Tree,W/C,"Bark (Stem),",AFS
 302,Crocus sativus L.,IRIDACEAE,Kunkuma,Kesar,Herb,C,Flower,AFHSTU
-303,Crotalaria juncea L.,FABACEAE,Sana,"Dhanahari,",Herb,C/W,Fruit (Seed),AFSU
-304,Crotalaria verrucosa L.,FABACEAE,,"Banshana,",Herb,W,Fruit (Seed),AFS
+303,Crotalaria juncea L.,FABACEAE,Sana,Dhanahari,Herb,C/W,Fruit (Seed),AFSU
+304,Crotalaria verrucosa L.,FABACEAE,,Banshana,Herb,W,Fruit (Seed),AFS
 305,Croton oblongifolius Roxb.,EUPHORBIACEAE,,Bhutankusha,Tree,W,Bark (Root),AFST
-306,Croton tiglium L.,EUPHORBIACEAE,Jayapala,"Jamlghota,",Tree,C,Fruit (Seed),AFHSTU
+306,Croton tiglium L.,EUPHORBIACEAE,Jayapala,Jamlghota,Tree,C,Fruit (Seed),AFHSTU
 307,Cryptocoryne spiralis (Retz.),ARACEAE,,Natti - ati -,Herb,W,Root,FS
-308,Cryptolepis buchananii R.Br. ex,PERIPLOCACEAE,Krsnasariva,"Medaksinghi,",Climber,W,Root,AFS
-309,Cucumis melo L.,CUCURBITACEAE,Ervaru,"Kakadi beej,",Climber,C/W,Fruit (Seed),AFSTU
+308,Cryptolepis buchananii R.Br. ex,PERIPLOCACEAE,Krsnasariva,Medaksinghi,Climber,W,Root,AFS
+309,Cucumis melo L.,CUCURBITACEAE,Ervaru,Kakadi beej,Climber,C/W,Fruit (Seed),AFSTU
 310,Cucumis sativus L.,CUCURBITACEAE,Trapusam,Beej Kheera,Climber,C,Fruit,AFSTU
 311,Cucumis trigonus Roxb.,CUCURBITACEAE,,Jangli-Indrayan,Climber,C,"Fruit (Fruit,",AFS
 312,Cucurbita maxima Duch.,CUCURBITACEAE,,Pumpkin,Climber,C,Fruit,AFSU
 313,Cucurbita moschata (Lam.),CUCURBITACEAE,,"Kaddu, Kumrah",Climber,C,Fruit (Seed),FSU
-314,Cuminum cyminum L.,APIACEAE,Svetajiraka,"Jeera,",Herb,C,Fruit,AFSTU
+314,Cuminum cyminum L.,APIACEAE,Svetajiraka,Jeera,Herb,C,Fruit,AFSTU
 315,Curculigo orchioides Gaertn.,HYPOXIDACEAE,Talamuli,Kali,Herb,W,Root,AFSTU
 316,Curcuma amada Roxb.,ZINGIBERACEAE,Amra Haridra,"Musli, Amba haldi",Herb,C/W,Root,AFSU
 317,Curcuma angustifolia Roxb.,ZINGIBERACEAE,,Tikhur,Herb,C/W,Root,AFSU
 318,Curcuma aromatica Salisb.,ZINGIBERACEAE,,Kasturi,Herb,C/W,Root,AFSU
 319,Curcuma caesia Roxb.,ZINGIBERACEAE,,"arishna,, Nar-",Herb,W,Root,F
-320,Curcuma longa L.,ZINGIBERACEAE,Haridra,"Kala-haldi, Arishna, Haldi,",Herb,C,Root,AFHSTU
-321,Curcuma zerumbet Roxb.,ZINGIBERACEAE,Karcura,"Kachur,",Herb,C/W,Root,T
-322,Cuscuta reflexa Roxb.,CONVOLVULACEAE,,"Aftimoon,",Climber,W,"Fruit (Seed),",AFSU
+320,Curcuma longa L.,ZINGIBERACEAE,Haridra,"Kala-haldi, Arishna, Haldi",Herb,C,Root,AFHSTU
+321,Curcuma zerumbet Roxb.,ZINGIBERACEAE,Karcura,Kachur,Herb,C/W,Root,T
+322,Cuscuta reflexa Roxb.,CONVOLVULACEAE,,Aftimoon,Climber,W,"Fruit (Seed),",AFSU
 323,Cyathula prostrata (L.) Blume,AMARANTHACEAE,,"Kasus, Kadalaavanakkin",Herb,W,Root,AF
 324,Cycas circinalis L.,CYCADACEAE,,Madhana,Tree,W,"Flower, Pith",AFS
 325,Cyclea peltata (Lam.) Hook.f. &,MENISPERMACEAE,,Paada kizhangu,Climber,W,Root,AFS
@@ -330,28 +329,28 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 328,Cymbopogon martinii (Roxb.) Wats,POACEAE,Rohisa,Ginger grass,Herb,W,Root,AST
 329,Cynodon dactylon (L.) Pers.,POACEAE,Durva,"Durva, Karuka",Herb,C,Whole Plant,AFHSTU
 330,Cyperus esculentus L.,CYPERACEAE,,Musta,Herb,W,Root,AU
-331,Cyperus rotundus L.,CYPERACEAE,Musta,"Nagarmotha,",Herb,W,Root,ASTU
+331,Cyperus rotundus L.,CYPERACEAE,Musta,Nagarmotha,Herb,W,Root,ASTU
 332,Cyperus scariosus R.Br.,CYPERACEAE,,Nagarmotha,Herb,W,Root,AFSU
 333,Dactylorhiza hatagirea (D.Don.) Soo,ORCHIDACEAE,,Salampanja,Herb,W,Root,AFSTU
 334,Dalbergia latifolia Roxb.,FABACEAE,,Kala Sheeshan,Tree,W,Bark (Stem),AFS
 335,Dalbergia sissoo DC.,FABACEAE,Simsapa,Shisham,Tree,C/W,Wood,ASTU
-336,Datura arborea L.,SOLANACEAE,,"Datura,",Shrub,I,Whole Plant,H
+336,Datura arborea L.,SOLANACEAE,,Datura,Shrub,I,Whole Plant,H
 337,Datura innoxia Mill.,SOLANACEAE,,Datura,Herb,W,"Leaf,",A
 338,Datura metel L.,SOLANACEAE,Dhattura,Duttura,Herb,W,"Leaf,",ASW
-339,Datura stramonium L.,SOLANACEAE,,"Datura,",Herb,W,"Leaf, Fruit",AFHSU
+339,Datura stramonium L.,SOLANACEAE,,Datura,Herb,W,"Leaf, Fruit",AFHSU
 340,Daucus carota L. var. sativa DC.,APIACEAE,,Gaajar Beej,Herb,C,Fruit (Seed),AFSU
 341,Decalepis hamiltonii Wight & Arn.,PERIPLOCACEAE,,Magali,Climber,W,Root,AFS
 342,Delonix elata (L.) Gamble,CAESALPINIACEAE,,Sanchal,Tree,C,Leaf,AFS
-343,Delphinium denudatum Wall. ex,RANUNCULACEAE,,"Jadwar,",Herb,W,Root,AU
+343,Delphinium denudatum Wall. ex,RANUNCULACEAE,,Jadwar,Herb,W,Root,AU
 344,Dendrobium nobile Lindl.,ORCHIDACEAE,,-,Herb,W,Whole Plant,F
 345,Dendrophthoe falcata (L.F) Blume,LORANTHACEAE,Vanda,Bandaka,Shrub,W,"Stem,",AF
 346,Derris scandens (Roxb.) Benth.,FABACEAE,,Gonj,Climber,W,Whole Plant,FS
-347,Desmodium gangeticum (L.) DC.,FABACEAE,Salaparni,"Salparni,",Herb,W,"Root,",AFHSTU
+347,Desmodium gangeticum (L.) DC.,FABACEAE,Salaparni,Salparni,Herb,W,"Root,",AFHSTU
 348,Desmodium pulchellum (L.) Benth.,FABACEAE,,"Lodhra, Kheri",Shrub,W,Root,A
 349,Desmodium triflorum (L.) DC.,FABACEAE,,Hamsapapdi,Herb,W,Whole Plant,AFS
 350,Desmostachya bipinnata (L.) Stapf,POACEAE,Kusa,Dharbha,Herb,W,Root,ASTU
 351,Dichrostachys cinerea (L.) Wight & Arn.,MIMOSACEAE,,Virtuli,Shrub,W,"Stem, Leaf",AFST
-352,Didymocarpus pedicellata R.Br.,GESNERIACEAE,,"Shilapushpi,",Herb,W,Root,A
+352,Didymocarpus pedicellata R.Br.,GESNERIACEAE,,Shilapushpi,Herb,W,Root,A
 353,Dillenia pentagyna Roxb.,DILLENIACEAE,,Nagkesaram,Tree,W,"Fruit, Flower",AFS
 354,Dioscorea alata L.,DIOSCOREACEAE,,Sewalli kodi,Climber,C/W,"Root, Stem",AFS
 355,Dioscorea bulbifera L.,DIOSCOREACEAE,Varahi,Varahi kand,Climber,C/W,Root,AFSTU
@@ -363,22 +362,22 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 361,Diospyros lotus L.,EBENACEAE,,Amlok,Tree,W,Fruit,F
 362,Diospyros melanoxylon Roxb.,EBENACEAE,,Tendu,Tree,W,Leaf,AFSU
 363,Diplocyclos palmatus (L.) C.Jeffrey,CUCURBITACEAE,,Shivling beej,Climber,W,Fruit (Seed),AFS
-364,Dodonaea angustifolia (L.f.) Benth.,SAPINDACEAE,,"Aliar,",Shrub,W,Leaf,F
+364,Dodonaea angustifolia (L.f.) Benth.,SAPINDACEAE,,Aliar,Shrub,W,Leaf,F
 365,Dolichos biflorus L.,FABACEAE,Kulattha,"Kulthi, Muthira",Herb,C,Fruit (Seed),AFSTU
 366,Dorema ammoniacum D.Don,APIACEAE,,Ushaq,Herb,I,Gum,AHU
 367,Drosera peltata Smith,DROSERACEAE,,Drosera,Herb,W,Whole Plant,FS
 368,Dryobalanops aromatica Gaertn.,DIPTEROCARPA-,,Baraas,Tree,I,Exudate,A
-369,Dryopteris filix-mas (L.) Schott,DRYOPTERIDACEAE,,"Shield fern,",Herb,W,Root,HS
+369,Dryopteris filix-mas (L.) Schott,DRYOPTERIDACEAE,,Shield fern,Herb,W,Root,HS
 370,Drypetes roxburghii (Wall.) Hurus.,EUPHORBIACEAE,,Putrjivak,Tree,C/W,"Bark (Stem),",AFS
 371,Dysoxylum malabaricum Bedd. ex Hiern,MELIACEAE,,Vellakil,Tree,W,Wood,AFS
-372,Ecbolium viride (Forssk.) Alston,ACANTHACEAE,,"Udajati,",Herb,W,Flower,AF
+372,Ecbolium viride (Forssk.) Alston,ACANTHACEAE,,Udajati,Herb,W,Flower,AF
 373,Echinops echinatus Roxb.,ASTERACEAE,,Utkanta,Herb,W,Whole Plant,AFSU
 374,Eclipta prostrata (L.) L.,ASTERACEAE,Bhrngaraja,Bhringaraj,Herb,W,Whole Plant,AFS
 375,Elaeocarpus sphaericus (Gaertn.) K.Schum.,ELAEOCARPACEAE,Rudraksa,Rudraksh,Tree,C/W,Fruit,AF
 376,Elephantopus scaber L.,ASTERACEAE,,Gjihiva,Herb,W,Whole Plant,AFS
-377,Elettaria cardamomum Maton,ZINGIBERACEAE,Suksmaila,"Elachi Chhoti,",Herb,C/W,Fruit,A
+377,Elettaria cardamomum Maton,ZINGIBERACEAE,Suksmaila,Elachi Chhoti,Herb,C/W,Fruit,A
 378,Eleutherococcus senticosus,ARALIACEAE,,Ginseng,Shrub,I,Root,W
-379,Embelia ribes Burm.f.,MYRSINACEAE,Vidanga,"Vaividang,",Climber,W,Fruit,AFHSTU
+379,Embelia ribes Burm.f.,MYRSINACEAE,Vidanga,Vaividang,Climber,W,Fruit,AFHSTU
 380,Embelia tsjeriam-cottam (Roem.,MYRSINACEAE,,Vaividang,Shrub,W,Fruit,AF
 381,Emblica officinalis Gaertn.,EUPHORBIACEAE,Amalaki,"Amla, Anwala",Tree,W/C,"Fruit (Seed,",AFSTU
 382,Emilia sonchifolia (L.) DC.,ASTERACEAE,,Muyalcheviyan,Herb,W,Whole Plant,AFS
@@ -388,8 +387,8 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 386,Ephedra gerardiana Wall. ex J.A. Mey,EPHEDRACEAE,,Somalatha,Shrub,W,Whole Plant,AH
 387,Ephedra intermedia Schr. & Mey,EPHEDRACEAE,,Somalatha,Shrub,W,"Stem, Leaf,",F
 388,Ephedra sinica Stapf,EPHEDRACEAE,,Ephedra,Shrub,W,"Stem, Leaf,",F
-389,Equisetum arvense L.,EQUISETACEAE,,"Bottle brush,",Herb,W,Whole Plant,FW
-390,Erythrina suberosa Roxb.,FABACEAE,,"Pangra,",Tree,W,Bark (Stem),FS
+389,Equisetum arvense L.,EQUISETACEAE,,Bottle brush,Herb,W,Whole Plant,FW
+390,Erythrina suberosa Roxb.,FABACEAE,,Pangra,Tree,W,Bark (Stem),FS
 391,Erythrina variegata L.,FABACEAE,Paribhadra,Murikkila,Tree,C/W,"Leaf,",AFST
 392,Eucalyptus citriodora Hook.,MYRTACEAE,,Eucalyptus,Tree,C,Leaf,F
 393,Eucalyptus globulus Labill,MYRTACEAE,Tailaparnah,Eucalyptus,Tree,C,"Bark (Stem),",AFHSW
@@ -397,30 +396,30 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 395,Eulophia campestris Wall. ex Lindl.,ORCHIDACEAE,,Salam mishri,Herb,W,Root,AU
 396,Euphorbia antiquorum L.,EUPHORBIACEAE,,Kallippalaveru,Tree,W,Stem,AFSU
 397,Euphorbia hirta L.,EUPHORBIACEAE,Dugdhika,"Dudhi, Dudhika",Herb,W,Whole Plant,AFSU
-398,Euphorbia neriifolia L.,EUPHORBIACEAE,Snuhi,"Pattankisend,",Shrub,C/W,"Exudate,",AFSTU
+398,Euphorbia neriifolia L.,EUPHORBIACEAE,Snuhi,Pattankisend,Shrub,C/W,"Exudate,",AFSTU
 399,Euphorbia nivulia Buch.-Ham.,EUPHORBIACEAE,,Sehunda,Tree,W,Stem,AFS
 400,Euphorbia thymifolia L.,EUPHORBIACEAE,,Choti - Dudhi,Herb,W,Whole Plant,AFU
 401,Euphorbia tirucalli L.,EUPHORBIACEAE,,Modu kalli,Shrub,C,Whole Plant,AFSU
-402,Euphorbia tortilis Rottler ex Ainslie,EUPHORBIACEAE,,"Tirugakalli,",Shrub,W,Stem,AS
+402,Euphorbia tortilis Rottler ex Ainslie,EUPHORBIACEAE,,Tirugakalli,Shrub,W,Stem,AS
 403,Euryale ferox Salisb. ex K.D.Koenig,NYMPHAEACEAE,,Phoolmakhana,Herb,C/W,Fruit (Seed),ASU
-404,Evolvulus alsinoides (L.) L.,CONVOLVULACEAE,,"Shankhavali,",Herb,W,Whole Plant,AFSTU
+404,Evolvulus alsinoides (L.) L.,CONVOLVULACEAE,,Shankhavali,Herb,W,Whole Plant,AFSTU
 405,Excoecaria agallocha L.,EUPHORBIACEAE,,"Agaru, Tejbala",Tree,W,Bark (Stem),AFS
 406,Fagonia cretica L.,ZYGOPHYLLACEAE,Dhanvayasah,Dhamasa,Herb,W,Whole Plant,ATU
 407,Ferula assa-foetida L.,APIACEAE,,"Hingu, Hing",Shrub,I,Oleo-Gum,AFHSU
 408,Ferula foetida (Bunge) Regel.,APIACEAE,Hingu,Hing hira,Shrub,I,Oleo-Gum,ASTU
-409,Ferula jaeschkeana Vatke,APIACEAE,Hingupatri,"Hingupatri,",Shrub,W,Oleo-Gum,A
+409,Ferula jaeschkeana Vatke,APIACEAE,Hingupatri,Hingupatri,Shrub,W,Oleo-Gum,A
 410,Ferula narthex Boiss.,APIACEAE,,Sahasravedhi,Herb,W,Root,AFHU
 411,Ficus arnottiana (Miq.) Miq.,MORACEAE,Nandi,Kallaltholi,Tree,W,Bark (Stem),AFS
-412,Ficus benghalensis L.,MORACEAE,Nayagrodha,"Vadachhal,",Tree,W/C,Bark (Stem),AFHSTU
-413,Ficus carica L.,MORACEAE,,"Anjeer,",Tree,C,"Bark (Stem),",AFSU
+412,Ficus benghalensis L.,MORACEAE,Nayagrodha,Vadachhal,Tree,W/C,Bark (Stem),AFHSTU
+413,Ficus carica L.,MORACEAE,,Anjeer,Tree,C,"Bark (Stem),",AFSU
 414,Ficus gibbosa Blume,MORACEAE,,Ithitholi,Tree,W,Bark (Stem),FS
 415,Ficus mollis Vahl,MORACEAE,,Kaaduatthi,Tree,W,Fruit,F
-416,Ficus racemosa L.,MORACEAE,Udumbara,"Umbar chal,",Tree,C/W,Aerial Root,AFSTU
-417,Ficus religiosa L.,MORACEAE,Asvattha,"Lakh pipal,",Tree,C/W,"Bark (Stem),",AFHSTU
+416,Ficus racemosa L.,MORACEAE,Udumbara,Umbar chal,Tree,C/W,Aerial Root,AFSTU
+417,Ficus religiosa L.,MORACEAE,Asvattha,Lakh pipal,Tree,C/W,"Bark (Stem),",AFHSTU
 418,Ficus tsiela Roxb. ex Buch.-Ham.,MORACEAE,,Plaksha,Tree,W,Stembark,AFS
-419,Ficus tsjakela Burm.f.,MORACEAE,,"Pilkhan,",Tree,W,"Bark (Stem),",A
+419,Ficus tsjakela Burm.f.,MORACEAE,,Pilkhan,Tree,W,"Bark (Stem),",A
 420,Flacourtia indica (Burm.f.) Merr.,FLACOURTIACEAE,Sruvavrksa,Kattar,Shrub,W,Root,AFST
-421,Flacourtia jangomas (Lour.) Raeusch.,FLACOURTIACEAE,,"Talish pattar,",Tree,W,Leaf,AS
+421,Flacourtia jangomas (Lour.) Raeusch.,FLACOURTIACEAE,,Talish pattar,Tree,W,Leaf,AS
 422,Flemingia chappar Buch.-Ham.,FABACEAE,,Salpan (Subs.),Shrub,W,Root,F
 423,Flemingia grahamiana Wight & Arn.,FABACEAE,,Warrus/ Varus,Herb,W,Fruit,F
 424,Flemingia macrophylla (Willd.),FABACEAE,,Varrus / Varus,Shrub,W,Fruit,AF
@@ -433,25 +432,25 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 431,Fritillaria roylei Hook.,LILIACEAE,Ksirakakoli,Kakoli,Herb,W,Root (Bulb),A
 432,Fumaria indica (Hauskn.) Pugsley,FUMARIACEAE,Parpata,Shahtara,Herb,W,Whole Plant,A
 433,Fumaria officinalis L.,FUMARIACEAE,,Pittapapdo,Herb,I,Whole Plant,AFU
-434,Garcinia gummi-gutta (L.) N.Robson,CLUSIACEAE,,"Kokam,",Tree,C/W,"Fruit, Resin",A
-435,Garcinia indica (Dup.) Choisy,CLUSIACEAE,,"Kokam,",Tree,W/C,Fruit,AT
+434,Garcinia gummi-gutta (L.) N.Robson,CLUSIACEAE,,Kokam,Tree,C/W,"Fruit, Resin",A
+435,Garcinia indica (Dup.) Choisy,CLUSIACEAE,,Kokam,Tree,W/C,Fruit,AT
 436,Garcinia morella (Gaertn.) Desr.,CLUSIACEAE,,Kadukaai puli,Tree,W,"Fruit, Resin",AFHSTU
 437,Garcinia pedunculata Roxb. ex,CLUSIACEAE,,Amlavetasa,Tree,W,Fruit,AT
-438,Gardenia gummifera L.f.,RUBIACEAE,,"Dekamalli,",Tree,W,Resin,AFSTU
+438,Gardenia gummifera L.f.,RUBIACEAE,,Dekamalli,Tree,W,Resin,AFSTU
 439,Gardenia resinifera Roth,RUBIACEAE,,Dikamali,Tree,W,Gum,AS
-440,Garuga pinnata Roxb.,BURSERACEAE,,"Ghoghar,",Tree,W,Oleo-Gum-,AFST
-441,Gentiana kurroo Royle,GENTIANACEAE,,"Trahimaan,",Herb,W,"Root,",ATU
+440,Garuga pinnata Roxb.,BURSERACEAE,,Ghoghar,Tree,W,Oleo-Gum-,AFST
+441,Gentiana kurroo Royle,GENTIANACEAE,,Trahimaan,Herb,W,"Root,",ATU
 442,Geophila reniformis D.Don,RUBIACEAE,,Kakamaci,Herb,W,Root,F
-443,Girardinia heterophylla Decne.,URTICACEAE,,"Gaddanelli,",Herb,W,Bark (Stem),F
+443,Girardinia heterophylla Decne.,URTICACEAE,,Gaddanelli,Herb,W,Bark (Stem),F
 444,Givotia rottleriformis Griff. ex Wight,EUPHORBIACEAE,,Polki,Tree,W,Bark (Stem),FS
 445,Glinus lotoides L.,AIZOACEAE,,Gandhi-Buti,Herb,W,Whole Plant,AS
 446,Glinus oppositifolius (L.) A.DC.,AIZOACEAE,,Ushnasundara,Herb,W,Whole Plant,AFS
 447,Gloriosa superba L.,LILIACEAE,Langali,Kalihari,Climber,C/W,"Fruit (Seed),",AFSTU
 448,Glossocardia bosvallea (L.f.) DC.,ASTERACEAE,,Parpataka,Herb,W,Whole Plant,A
-449,Glycosmis arborea (Roxb.) DC.,RUTACEAE,,"Potali,",Shrub,W,Root,A
-450,Glycyrrhiza glabra L.,FABACEAE,Yasti,"Kupilah, Mulathi,",Shrub,I,Root,AFSTUW
-451,Glycyrrhiza uralensis DC.,FABACEAE,,"Mulathi,",Shrub,I,Root,F
-452,Gmelina arborea Roxb.,LAMIACEAE,Gambhari,"Ghambar chal,",Tree,W/C,Bark (Root),AFST
+449,Glycosmis arborea (Roxb.) DC.,RUTACEAE,,Potali,Shrub,W,Root,A
+450,Glycyrrhiza glabra L.,FABACEAE,Yasti,"Kupilah, Mulathi",Shrub,I,Root,AFSTUW
+451,Glycyrrhiza uralensis DC.,FABACEAE,,Mulathi,Shrub,I,Root,F
+452,Gmelina arborea Roxb.,LAMIACEAE,Gambhari,Ghambar chal,Tree,W/C,Bark (Root),AFST
 453,Gmelina asiatica L.,VERBENACEAE,,Kapas Beej,Shrub,W,Bark (Root),AFS
 454,Gossypium arboreum L.,MALVACEAE,,Kapas,Shrub,C,Flower,AFSU
 455,Gossypium herbaceum L.,MALVACEAE,Karpasa,Kapas,Shrub,C,Fruit (Seed),AFHSTU
@@ -460,7 +459,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 458,Grewia elastica Royle,TILIACEAE,,Phalsa chhaal,Tree,,C/W,Bark (Stem)
 460,Grewia microcos L.,TILIACEAE,,Asolin,Shrub,,W,Leaf
 459,Grewia subinaequalis DC.,TILIACEAE,,-,Tree,,W,Bark (Stem)
-461,Gymnema sylvestre R.Br. ex Schult.,ASCLEPIADACEAE,Mesarngi,"Gudmar,",Climber,,W,Leaf
+461,Gymnema sylvestre R.Br. ex Schult.,ASCLEPIADACEAE,Mesarngi,Gudmar,Climber,,W,Leaf
 462,Habenaria edgeworthii Hook.f.,ORCHIDACEAE,Riddhi,Riddhi,Herb,,W,Root (Tuber)
 463,Hedychium acuminatum Roscoe,ZINGIBERACEAE,,Kantapalci,Herb,,W,Root
 464,Hedychium coronarium J.Konig,ZINGIBERACEAE,,Garland,Herb,,W,Flower
@@ -472,24 +471,24 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 470,Helicteres isora L.,STERCULIACEAE,,Murudshing,Shrub,,W,Fruit
 471,Heliotropium indicum L.,BORAGINACEAE,,"Marodphali, Thekkada",Herb,,W,Root
 472,Helleborus niger L.,RANUNCULACEAE,,Katuka Rohini,Herb,,I,Root
-473,Hemidesmus indicus (L.) R.Br.,PERIPLOCACEAE,Sveta sariva,"Anatmool,",Climber,,W,Root
-474,Hemionitis arifolia (Burm.) Moore,HEMIONITIDACEAE,,"Akhukarni,",Herb,W,Leaf,AF
+473,Hemidesmus indicus (L.) R.Br.,PERIPLOCACEAE,Sveta sariva,Anatmool,Climber,,W,Root
+474,Hemionitis arifolia (Burm.) Moore,HEMIONITIDACEAE,,Akhukarni,Herb,W,Leaf,AF
 475,Heracleum candolleanum (Wight &,APIACEAE,,Kattumalli,Herb,W,Fruit (Seed),F
 476,Heracleum lanatum Michx.,APIACEAE,,Krandel,Herb,C/W,Whole Plant,F
 477,Heracleum rigens DC.,APIACEAE,,Cittrelam,Herb,W,Fruit (Seed),FS
-478,Hibiscus rosa-sinensis L.,MALVACEAE,,"Jashwanti,",Shrub,C,Flower,AFSU
+478,Hibiscus rosa-sinensis L.,MALVACEAE,,Jashwanti,Shrub,C,Flower,AFSU
 479,Hibiscus surattensis L.,MALVACEAE,,Ranbhindi,Shrub,W,"Stem, Leaf",FS
 480,Hibiscus tiliaceus L.,MALVACEAE,,Parutti,Herb,W,Root,AFS
 481,Hippophae rhamnoides L.,ELAEAGNACEAE,,Sea Buckthorn,Shrub,W,Fruit,F
 482,Hippophae salicifolia D.Don,ELAEAGNACEAE,,Sea Buckthorn,Shrub,C/W,Fruit,F
-483,Holarrhena pubescens (Buch.-Ham.),APOCYNACEAE,"Indrayava,",Inderjao,Shrub,W,"Fruit (Seed),",AFH
+483,Holarrhena pubescens (Buch.-Ham.),APOCYNACEAE,Indrayava,Inderjao,Shrub,W,"Fruit (Seed),",AFH
 484,Holoptelea integrifolia (Roxb.) Planch.,ULMACEAE,Cirabilva,Aavitholi,Tree,W,Bark (Stem),AFS
 485,Holostemma ada-kodien Schult.,ASCLEPIADACEAE,,Jeevanti,Climber,W,Root,AF
-486,Homonoia riparia Lour.,EUPHORBIACEAE,,"Serna,",Shrub,W,Root,AS
+486,Homonoia riparia Lour.,EUPHORBIACEAE,,Serna,Shrub,W,Root,AS
 487,Hordeum vulgare L.,POACEAE,Yava,"ka, Jaw",Herb,C,Fruit (Seed),AFSTU
 488,Hugonia mystax L.,LINACEAE,,Kamsamrah,Shrub,W,Root,AFS
-489,Hybanthus enneaspermus (L.f.),VIOLACEAE,,"Ratanpurus,",Herb,W,Whole Plant,AFS
-490,Hydnocarpus kurzii (King) Warb.,FLACOURTIACEAE,,"Nirati,",Tree,W,Fruit (Seed),AFS
+489,Hybanthus enneaspermus (L.f.),VIOLACEAE,,Ratanpurus,Herb,W,Whole Plant,AFS
+490,Hydnocarpus kurzii (King) Warb.,FLACOURTIACEAE,,Nirati,Tree,W,Fruit (Seed),AFS
 491,Hydnocarpus pentandrus,FLACOURTIACEAE,,Marotti,Tree,W,Fruit (Seed),AFS
 492,Hydrocotyle javanica Thunb.,APIACEAE,,Brahma,Herb,W,Whole Plant,F
 493,Hygrophila schulli (Buch.-Ham.),ACANTHACEAE,Kokilaksa,Tal makhana,Herb,W,"Root,",AF
@@ -504,7 +503,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 502,Illicium verum Hook.f.,MAGNOLIACEAE,,"(Subs.), Star Anise",Tree,I,Fruit,AS
 503,Imperata cylindrica (L.) Raeusch.,POACEAE,Darbha,Thatch grass,Herb,W,Root,AFS
 504,Indigofera tinctoria L.,FABACEAE,Nili,"Akika, Avuri",Shrub,C,"Fruit, Leaf,",AFHSTU
-505,Inula racemosa Hook.f.,ASTERACEAE,Puskara,"Pushkarmool,",Herb,C,Root,AFT
+505,Inula racemosa Hook.f.,ASTERACEAE,Puskara,Pushkarmool,Herb,C,Root,AFT
 506,Inula royleana DC.,ASTERACEAE,,Pushkarmool,Herb,W,Root,A
 507,Ipomoea mauritiana Jacq.,CONVOLVULACEAE,Kshiravidari,Palmudhukkan,Climber,W,"Stem, Root",AF
 508,Ipomoea nil (L.) Roth,CONVOLVULACEAE,,Kaladana,Climber,W,Fruit (Seed),AFS
@@ -519,14 +518,14 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 517,Jasminum angustifolium (L.) Thunb.,OLEACEAE,,Ban-mallika,Climber,C/W,"Flower, Root",AFS
 518,Jasminum grandiflorum L.,OLEACEAE,,Chameliphool,Climber,C/W,"Flower,",AFSTU
 519,Jasminum officinale L.,OLEACEAE,Jati,Ban chameli,Climber,C/W,Flower,AFHU
-520,Jasminum sambac (L.) Aiton,OLEACEAE,,"Mallika,",Climber,C/W,Flower,AFSTU
+520,Jasminum sambac (L.) Aiton,OLEACEAE,,Mallika,Climber,C/W,Flower,AFSTU
 521,Jatropha curcas L.,EUPHORBIACEAE,,"Mogra, Nepalam seed",Shrub,C,"Bark (Stem),",AFHSU
 522,Juglans regia L.,JUGLANDACEAE,Aksoda,Akhrot,Tree,C/W,"Bark (Stem),",AFHSTU
 523,Juniperus communis L.,CUPRESSACEAE,Hapusa,Hauber,Tree,W,Fruit,AHTUW
 524,Juniperus macropoda Boiss.,CUPRESSACEAE,,Hapusa,Tree,W,Mature Fruit,A
 525,Jurinea macrocephala DC.,ASTERACEAE,,Dhoop,Herb,W,Root,AF
 526,Justicia gendarussa Burm.f.,ACANTHACEAE,,Nilanirgundi,Shrub,C/W,"Leaf, Root",AFSU
-527,Kaempferia galanga L.,ZINGIBERACEAE,,"Kachora,",Herb,C,Root,AFS
+527,Kaempferia galanga L.,ZINGIBERACEAE,,Kachora,Herb,C,Root,AFS
 528,Kaempferia rotunda L.,ZINGIBERACEAE,,Bhuichampa,Herb,C,Root,AFS
 529,Kalanchoe laciniata (L.) DC.,CRASSULACEAE,,Hemsagara,Herb,W,Leaf,AS
 530,Kedrostis rostrata (Rottler) Cogn.,CUCURBITACEAE,,Arunkovai,Climber,W,Whole Plant,FS
@@ -539,14 +538,14 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 537,Lathyrus sativus L.,FABACEAE,,"Lakh, Khesari",Climber,C,Fruit (Seed),AHU
 538,Laurus nobilis L.,LAURACEAE,,Hub-ul-ghar,Tree,I,Fruit,FU
 539,Lavandula stoechas L.,LAMIACEAE,,Ustakuthus,Herb,W,Flower,U
-540,Lawsonia inermis L.,LYTHRACEAE,Madaynati,"Henna,",Shrub,C,Leaf,AFSTU
+540,Lawsonia inermis L.,LYTHRACEAE,Madaynati,Henna,Shrub,C,Leaf,AFSTU
 541,Lepidium sativum L.,BRASSICACEAE,Candrasura,"Mehndi, Kurassaan",Herb,W,"Leaf, Root,",AFSU
 542,Leptadenia reticulata (Retz.),ASCELPIADACEAE,,Jivanti,Climber,W,"Root, Stem,",AFST
-543,Leucas aspera (Willd.) Link,LAMIACEAE,Dronapuspi,"Dronpushpi,",Herb,W,"Root, Leaf,",AFHS
+543,Leucas aspera (Willd.) Link,LAMIACEAE,Dronapuspi,Dronpushpi,Herb,W,"Root, Leaf,",AFHS
 544,Lilium polyphyllum D.Don,LILIACEAE,Kakoli,Kakoli,Herb,W,Root,A
 545,Limonia acidissima L.,RUTACEAE,Kapittha,Wood apple,Tree,C/W,"Fruit,",AFSU
 546,Linum usitatissimum L.,LINACEAE,Atasi,Alsi,Herb,C,Fruit (Seed),AFHSTUW
-547,Litsea glutinosa (Lour.) C.B.Rob.,LAURACEAE,Medasakah,"Menda Lakadi,",Tree,W,"Leaf, Bark",AFS
+547,Litsea glutinosa (Lour.) C.B.Rob.,LAURACEAE,Medasakah,Menda Lakadi,Tree,W,"Leaf, Bark",AFS
 548,Lobelia nicotianaefolia Roth ex,LOBELIACEAE,,Lobelia leaves,Shrub,W,Leaf,AFS
 549,Lodoicea maldivica (J.F.Gmel.),ARECACEAE,Aklari,Dariai narial,Tree,I,Fruit,AFU
 550,Luffa acutangula (L.) Roxb.,CUCURBITACEAE,Kosataki,Tori,Climber,C,"Leaf, Fruit",AFHSTU
@@ -574,21 +573,21 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 572,Maytenus emarginata (Willd.),CELASTRACEAE,,Kattangi,Shrub,W,Leaf,F
 573,Meconopsis aculeata Royle,PAPAVERACEAE,,Kunda,Herb,W,Root,F
 574,Medicago sativa L.,FABACEAE,,Alfalfa,Herb,C,Leaf,AHUW
-575,Melastoma malabathricum L.,MELASTOMATACEAE,,"Palore,",Shrub,W,"Leaf,",AFS
+575,Melastoma malabathricum L.,MELASTOMATACEAE,,Palore,Shrub,W,"Leaf,",AFS
 576,Melia azedarach L.,MELIACEAE,Mahanimba,"n, Bakayan phal",Tree,W/C,"Fruit, Leaf,",AFSTU
 577,Melocanna bambusoides Trin.,POACEAE,,Bansalochan,Tree,W,Siliceous,F
 578,Mentha aquatica L.,LAMIACEAE,,Watermint,Herb,I,Whole Plant,F
-579,Mentha arvensis L.,LAMIACEAE,,"Pudina,",Herb,C,Whole Plant,AFSUW
-580,Mentha piperita L.,LAMIACEAE,,"Menthol,",Herb,C,Leaf,HUW
+579,Mentha arvensis L.,LAMIACEAE,,Pudina,Herb,C,Whole Plant,AFSUW
+580,Mentha piperita L.,LAMIACEAE,,Menthol,Herb,C,Leaf,HUW
 581,Mentha viridis (L. ) L.,LAMIACEAE,Pudinah,Pudino,Herb,C,Whole Plant,F
-582,Merremia emarginata (Burm.f.),CONVOLVULACEAE,,"Underkarni,",Herb,W,Whole Plant,AS
+582,Merremia emarginata (Burm.f.),CONVOLVULACEAE,,Underkarni,Herb,W,Whole Plant,AS
 583,Merremia hederacea (Burm.f.) Hallier f.,CONVOLVULACEAE,,Kudici-Valli,Climber,W,Whole Plant,FS
 584,Merremia tridentata (L.) Hallier f.,CONVOLVULACEAE,,Prasarani,Herb,W,Whole Plant,AFS
 585,Merremia umbellata (L.) Hallier f.,CONVOLVULACEAE,,Jalap (Subs.),Climber,C,Root,F
-586,Mesua ferrea L.,CLUSIACEAE,Nagakesar,"Nagakesari,",Tree,W,Flower,AFHSTU
+586,Mesua ferrea L.,CLUSIACEAE,Nagakesar,Nagakesari,Tree,W,Flower,AFHSTU
 587,Michelia champaca L.,MAGNOLIACEAE,Champaka,Champaka,Tree,C/W,Flower,AFST
 588,Micromeria biflora (Buch.-Ham. ex,LAMIACEAE,,Indian Wild,Herb,W,Whole Plant,F
-589,Mimosa pudica L.,MIMOSACEAE,Lajjalu,"Lajwanti,",Herb,W,"Fruit (Seed),",AFST
+589,Mimosa pudica L.,MIMOSACEAE,Lajjalu,Lajwanti,Herb,W,"Fruit (Seed),",AFST
 590,Mimusops elengi L.,SAPOTACEAE,,Bakul,Tree,W/C,"Bark (Stem),",AFSTU
 591,Mirabilis jalapa L.,NYCTAGINACEAE,,Gulabash,Herb,C/W,Whole Plant,AFSU
 592,Mitragyna parvifolia (Roxb.) Korth.,RUBIACEAE,,Kadamb,Tree,C/W,Leaf,AFS
@@ -604,50 +603,50 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 602,Moringa concanensis Nimmo ex,MORINGACEAE,,Kadvo saragvo,Tree,W,Bark (Stem),AST
 603,Moringa oleifera Lam.,MORINGACEAE,Sigru,Sahenjana,Tree,C/W,"Fruit (Fruit,",AFSTU
 604,Morus alba L.,MORACEAE,,Toot,Tree,C,Bark (Stem),AFSU
-605,Mucuna pruriens (L.) DC.,FABACEAE,Atmagupta,"Kavach beej,",Climber,W/C,"Root, Fruit",AFHSTU
-606,Mucuna utilis Wall. ex Wight,FABACEAE,,"Kavach beej,",Climber,C,Fruit (Seed),F
+605,Mucuna pruriens (L.) DC.,FABACEAE,Atmagupta,Kavach beej,Climber,W/C,"Root, Fruit",AFHSTU
+606,Mucuna utilis Wall. ex Wight,FABACEAE,,Kavach beej,Climber,C,Fruit (Seed),F
 607,Mukia maderaspatana (L.) M.Roem.,CUCURBITACEAE,,Mucukkai,Climber,W,"Leaf, Root,",AFS
 608,Murraya koenigii (L.) Spreng.,RUTACEAE,,Kariveppila,Tree,C/W,Leaf,AFS
 609,Musa sapientum L.,MUSACEAE,,Kadali,Herb,W,Flower,ASU
 610,Mussaenda frondosa L.,RUBIACEAE,,Sribati,Shrub,W,Leaf,AFS
-611,Myrica esculenta Buch.-Ham. ex D.Don,MYRICACEAE,Katphala,"Katphala,",Tree,W,"Bark (Stem),",AFSTU
-612,Myristica dactyloides auct. non Gaertn.,MYRISTICACEAE,,"Jaiphal,",Tree,W,Fruit,AS
+611,Myrica esculenta Buch.-Ham. ex D.Don,MYRICACEAE,Katphala,Katphala,Tree,W,"Bark (Stem),",AFSTU
+612,Myristica dactyloides auct. non Gaertn.,MYRISTICACEAE,,Jaiphal,Tree,W,Fruit,AS
 613,Myristica fragrans Houtt.,MYRISTICACEAE,Jatiphala,Jatipatre,Tree,C,Fruit,AFHSTUW
 614,Myristica malabarica Lam.,MYRISTICACEAE,,Rampatri,Tree,W,"Bark (Stem),",AFS
-615,Myrsine africana L.,MYRSINACEAE,,"Chapra,",Tree,W,Fruit,AU
+615,Myrsine africana L.,MYRSINACEAE,,Chapra,Tree,W,Fruit,AU
 616,Myrsine capitellata Wall.,MYRSINACEAE,,"Vidanga, Vidanga (Subs.)",Shrub,W,Fruit,F
 617,Myxopyrum serratulum A.W.Hill,OLEACEAE,,Chathuravalli,Shrub,W,Root,AF
-618,Nardostachys jatamansi (D.Don) DC.,VALERIANACEAE,Jatamansi,"Balchad,",Herb,W,Root,A
+618,Nardostachys jatamansi (D.Don) DC.,VALERIANACEAE,Jatamansi,Balchad,Herb,W,Root,A
 619,Naringi crenulata (Roxb.) Nicolson,RUTACEAE,,Kadunimba,Tree,W,Fruit,AF
 620,Nelumbo nucifera Gaertn.,NELUMBONACEAE,Kamala,Kamal phul,Herb,W/C,"Root (Bulb),",AFSTU
 621,Nepeta cataria L.,LAMIACEAE,,Badranjboya,Herb,C/W,Fruit,FUW
 622,Nepeta hindostana (B.Heyne ex,LAMIACEAE,,Badranjboya,Herb,W,Whole Plant,FU
-623,Nerium oleander L.,APOCYNACEAE,Karavira,"Oleander,",Shrub,W/C,Root,AFH
+623,Nerium oleander L.,APOCYNACEAE,Karavira,Oleander,Shrub,W/C,Root,AFH
 624,Nervilia aragoana Gaudich.,ORCHIDACEAE,,Sthalapadma,Herb,W,Root,A
 625,Nervilia plicata (Andrews) Schltr.,ORCHIDACEAE,,Padmacarini,Herb,W,Leaf,AF
 626,Nicotiana tabacum L.,SOLANACEAE,,Tambaku,Herb,C,Leaf,AFHSU
-627,Nigella sativa L.,RANUNCULACEAE,Upakuncika,"Jeera (Black),",Herb,C,Fruit (Seed),AFSU
+627,Nigella sativa L.,RANUNCULACEAE,Upakuncika,Jeera (Black),Herb,C,Fruit (Seed),AFSU
 628,Nilgirianthus ciliatus (Nees) Bremek.,ACANTHACEAE,,"Kurinji, Karvi",Shrub,W,Root,A
 629,Nilgirianthus heyneanus (Nees) Bremek.,ACANTHACEAE,,Kurinji (Subs.),Shrub,W,"Leaf, Flower,",F
 630,Nyctanthes arbor-tristis L.,OLEACEAE,,Paruatak pan,Tree,C/W,Leaf,AFHS
-631,Nymphaea alba L.,NYMPHAEACEAE,Kumuda,"Neel kamal,",Herb,W,Flower,ASTU
+631,Nymphaea alba L.,NYMPHAEACEAE,Kumuda,Neel kamal,Herb,W,Flower,ASTU
 632,Nymphaea nouchali Burm.f.,NYMPHAEACEAE,,Niloth phal,Herb,W/C,Flower (Red),AFS
 633,Nymphaea stellata Willd.,NYMPHAEACEAE,Utpala,Nilofar,Herb,W,Flower,AFST
-634,Ocimum americanum L.,LAMIACEAE,,"Kali tulsi,",Herb,W,"Whole Plant,",AFHS
-635,Ocimum basilicum L.,LAMIACEAE,,"Sweet basil,",Herb,C/W,"Leaf, Whole",A
+634,Ocimum americanum L.,LAMIACEAE,,Kali tulsi,Herb,W,"Whole Plant,",AFHS
+635,Ocimum basilicum L.,LAMIACEAE,,Sweet basil,Herb,C/W,"Leaf, Whole",A
 636,Ocimum gratissimum L.,LAMIACEAE,,Ram tulasi,Shrub,C/W,Whole Plant,AFHSU
 637,Ocimum kilimandscharicum Gurke,LAMIACEAE,,Karpoora,Shrub,C,Whole Plant,A
 638,Ocimum tenuiflorum L.,LAMIACEAE,Tulasi,Tulasi,Herb,C,"Leaf, Fruit",AFHS
-639,Olea dioica Roxb.,OLEACEAE,,"Koli, Itala,",Tree,W,Bark (Stem),FS
+639,Olea dioica Roxb.,OLEACEAE,,"Koli, Itala",Tree,W,Bark (Stem),FS
 640,Onosma bracteatum Wall.,BORAGINACEAE,Gojihva,Gule-Gazbaan,Herb,I/W,"Flower, Leaf",ASU
 641,Onosma echioides L.,BORAGINACEAE,,Ratanjot,Herb,W,Root,AU
 642,Onosma hispidum Wall. ex G.Don,BORAGINACEAE,,Ratan jot,Herb,W,Root,F
 643,Operculina turpethum (L.) J.Silva Manso,CONVOLVULACEAE,Trivrta,Nishoth,Climber,W,"Root, Stem",AFHSTU
 644,Orchis mascula (L.) L.,ORCHIDACEAE,,Salam misri,Herb,I,Root,FSU
-645,Origanum majorana L.,LAMIACEAE,,"Gandhira,",Herb,C,Whole Plant,AHSU
+645,Origanum majorana L.,LAMIACEAE,,Gandhira,Herb,C,Whole Plant,AHSU
 646,Oroxylum indicum (L.) Benth. ex Kurz,BIGNONIACEAE,Syonaka,"Marjoram, Tetuchaal, Arlu",Tree,W,Bark,AFSTU
 647,Orthosiphon glabratus Benth.,LAMIACEAE,,Pratanika,Herb,W,Whole Plant,F
-648,Oryza sativa L.,POACEAE,Sali,"Aval,",Herb,C,Fruit (Grains),AFSTU
+648,Oryza sativa L.,POACEAE,Sali,Aval,Herb,C,Fruit (Grains),AFSTU
 649,Oxalis corniculata L.,OXALIDACEAE,Cangeri,"Thavidu, Puliyaarila",Herb,W,"Whole Plant,",AFSU
 650,Pachygone ovata (Poir.) Miers ex,MENISPERMACEAE,,Kadukkod,Climber,W,Leaf,F
 651,Paederia foetida L.,RUBIACEAE,Prasarini,Prasaarani,Climber,W,"Root,",A
@@ -655,7 +654,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 653,Paeonia emodi Wall. ex Royle,PAEONIACEAE,,Ud saleev,Shrub,W,Root,AU
 654,Panax ginseng C.A.Mey.,ARALIACEAE,,Ginseng,Herb,I,Root,W
 655,Panax pseudoginseng Wall.,ARALIACEAE,,Ginseng,Herb,W,Root,FHW
-656,Pandanus fascicularis Lam.,PANDANACEAE,Ketaki,"Kewada,",Shrub,W,"Flower, Stem",AF
+656,Pandanus fascicularis Lam.,PANDANACEAE,Ketaki,Kewada,Shrub,W,"Flower, Stem",AF
 657,Papaver somniferum L.,PAPAVERACEAE,Khaskhasa,"Ketaki, Postdan",Herb,C,"Fruit (Seed),",AFHSUW
 658,Paris polyphylla Sm.,MELANTHIACEAE,,"Khaskh, Daiswa",Herb,W,Root,A
 659,Parmelia kamstchadalis Ach.,PARMELIACEAE,,"Svetavaca, Chadela",Herb,W,Fruit,F
@@ -663,11 +662,11 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 661,Parmelia perlata (Huds.) Ach.,PARMELIACEAE,Saileya,Chadela,Herb,W,Fruiting,ASTU
 662,Passiflora foetida L.,PASSIFLORACEAE,,Foul passiflora,Climber,W,Whole Plant,AFS
 663,Passiflora incarnata L.,PASSIFLORACEAE,,Passion flower,Climber,C/W,"Flower, Stem",HW
-664,Pavonia odorata Willd.,MALVACEAE,,"Moramasi,",Herb,W,"Fruit, Root,",AFST
+664,Pavonia odorata Willd.,MALVACEAE,,Moramasi,Herb,W,"Fruit, Root,",AFST
 665,Pavonia zeylanica (L.) Cav.,MALVACEAE,,Sitranmuttiver,Herb,C/W,Root,AFS
 666,Pedalium murex L.,PEDALIACEAE,,Gokhru bada,Herb,W,"Fruit, Root,",AFSU
 667,Peganum harmala L.,ZYGOPHYLLACEAE,,Harmal,Herb,W,Fruit (Seed),AFSU
-668,Pentapetes phoenicea L.,STERCULIACEAE,,"Dopohoria,",Herb,C/W,Flower,AFS
+668,Pentapetes phoenicea L.,STERCULIACEAE,,Dopohoria,Herb,C/W,Flower,AFS
 669,Pergularia daemia (Forssk.) Choiv.,ASCLEPIADACEAE,,Atrilal,Climber,W,Leaf,AFS
 670,Pericampylus glaucus (Lam.) Merr.,MENISPERMACEAE,,Barakkanta,Climber,W,Root,F
 671,Peristrophe bicalyculata (Retz.) Nees,ACANTHACEAE,Kakajangha,Atrilal,Herb,W,Whole Plant,F
@@ -676,7 +675,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 674,Phoenix loureirii Kunth,ARECACEAE,,Sitreechu,Tree,W,Fruit,S
 675,Phoenix pusilla Gaertn.,ARECACEAE,,Chitteenth,Shrub,W,Root,AF
 676,Phoenix sylvestris (L.) Roxb.,ARECACEAE,,Khajur,Tree,C/W,Root,AFST
-677,Phyla nodiflora (L.) Greene,VERBENACEAE,Jalapippali,"Chota-okra,",Herb,W,Whole Plant,AFS
+677,Phyla nodiflora (L.) Greene,VERBENACEAE,Jalapippali,Chota-okra,Herb,W,Whole Plant,AFS
 678,Phyllanthus amarus Schumach. & Thonn.,EUPHORBIACEAE,Tamalaki,Bhumiamla,Herb,W/C,Whole Plant,AFS
 679,Phyllanthus debilis Klein ex Willd.,EUPHORBIACEAE,,Bhumiamla,Herb,W,Whole Plant,F
 680,Phyllanthus maderaspatensis L.,EUPHORBIACEAE,,Kanocha,Herb,W,"Fruit (Seed),",AFSU
@@ -684,24 +683,24 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 682,Phyllanthus urinaria L.,EUPHORBIACEAE,,Lal-Bhuin-,Herb,W,Whole Plant,AS
 683,Phyllanthus virgatus G.Forst.,EUPHORBIACEAE,,Niruri,Herb,W,Whole Plant,F
 684,Phyllostachys bambusoides Sieb. & Zucc.,POACEAE,,Banslochan,Herb,W,Exudate,F
-685,Physalis minima L.,SOLANACEAE,,"Tulatipati,",Herb,W,"Leaf,",AFST
-686,Physochlaina praealta (Decne.) Miers,SOLANACEAE,,"Lal tang,",Herb,W,Whole Plant,F
-687,Picrasma quassioides (D.Don) Benn.,SIMAROUBACEAE,,"Bang, Bharangi,",Tree,W,Bark (Stem),AU
+685,Physalis minima L.,SOLANACEAE,,Tulatipati,Herb,W,"Leaf,",AFST
+686,Physochlaina praealta (Decne.) Miers,SOLANACEAE,,Lal tang,Herb,W,Whole Plant,F
+687,Picrasma quassioides (D.Don) Benn.,SIMAROUBACEAE,,"Bang, Bharangi",Tree,W,Bark (Stem),AU
 688,Picrorhiza kurroa Royle ex Benth.,SCROPHULARIACEAE,Katuka,Kutaki,Herb,W,Root,AFSTU
 689,Picrorhiza scrophulariiflora Pennell,SCROPHULARIACEAE,,Kutki,Herb,W,Root,A
-690,Pimpinella anisum L.,APIACEAE,Anisuna,"Ajamoda,",Herb,C/W,Fruit,AHSUW
+690,Pimpinella anisum L.,APIACEAE,Anisuna,Ajamoda,Herb,C/W,Fruit,AHSUW
 691,Pinus roxburghii Sarg.,PINACEAE,Sarala,Gandabiroja,Tree,W,"Oleo-Resin,",AFSTU
 692,Piper betle L.,PIPERACEAE,Nagavalli,Betle,Climber,C,Leaf,AFSTU
 693,Piper chaba Hunter,PIPERACEAE,Cavya,Kabab,Climber,I,"Fruit, Stem",ATU
 694,Piper cubeba L.f.,PIPERACEAE,Kankola,"Gajpippal, Tailed pepper",Climber,I,Fruit,AFHSTUW
-695,Piper longum L.,PIPERACEAE,"Pippalimula,","Pipal, Thippili,",Shrub,W/C,"Root, Fruit",AFSTU
-696,Piper nigrum L.,PIPERACEAE,Marica,"Pipal Gol,",Climber,C/W,"Stem, Fruit",AFHSTU
+695,Piper longum L.,PIPERACEAE,Pippalimula,"Pipal, Thippili",Shrub,W/C,"Root, Fruit",AFSTU
+696,Piper nigrum L.,PIPERACEAE,Marica,Pipal Gol,Climber,C/W,"Stem, Fruit",AFHSTU
 697,Piper peepuloides Roxb.,PIPERACEAE,,Pippali (Subs.),Climber,W,Fruit,F
 698,Piper wallichii (Miq.) Han.-Mazz.,PIPERACEAE,,Renukbeej,Climber,W,Fruit,AF
 699,Pistacia integerrima Stew. ex Brand.,PISTACIACEAE,,Kakarsinghi,Tree,W,Galls,A
 700,Pistacia lentiscus L.,PISTACIACEAE,Rumimastagi,Rumimasta,Shrub,I,Gum,ASU
 701,Pistacia vera L.,PISTACIACEAE,,Magaj,Shrub,I,Fruit (Seed),AU
-702,Plantago lanceolata L.,PLANTAGINACEAE,,"Irani, Baltanga,",Herb,W,Fruit (Seed),AU
+702,Plantago lanceolata L.,PLANTAGINACEAE,,"Irani, Baltanga",Herb,W,Fruit (Seed),AU
 703,Plantago major L.,PLANTAGINACEAE,,"plantain, Lahuriya",Herb,W,Fruit (Seed),AHSU
 704,Plantago ovata Forssk.,PLANTAGINACEAE,,Isabgol,Herb,C,"Fruit (Seed,",AFSUW
 705,Plectranthus amboinicus (Lour.) Spreng.,LAMIACEAE,,Patharcur,Shrub,C,"Fruit, Root",A
@@ -711,7 +710,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 709,Pluchea lanceolata (DC.) Oliv. & Hiern,ASTERACEAE,Rasna,Rasna,Herb,W,"Leaf, Root",AFT
 710,Plumbago indica L.,PLUMBAGINACEAE,,Chitrak,Herb,C/W,Root,AFS
 711,Plumbago zeylanica L.,PLUMBAGINACEAE,Citraka,Chitrak,Herb,W,Root,AFSTU
-712,Podophyllum hexandrum Royle,BERBERIDACEAE,,"Bankakri,",Herb,W,"Fruit, Root",A
+712,Podophyllum hexandrum Royle,BERBERIDACEAE,,Bankakri,Herb,W,"Fruit, Root",A
 713,Pogostemon cablin (Blanco) Benth.,LAMIACEAE,,"si, Patchouli",Herb,C,Leaf,A
 714,Pogostemon heyneanus Benth.,LAMIACEAE,,Patchouli,Herb,W/C,Whole Plant,AFS
 715,Polyalthia longifolia (Sonn.) Thwaites,ANNONACEAE,,Ashok (Subs.),Tree,C,Bark (Stem),AFS
@@ -724,7 +723,7 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 722,Polygonum punctatum Buch.-Ham.,POLYGONACEAE,,Kangani-,Herb,W,Whole Plant,H
 723,Polygonum viviparum L.,POLYGONACEAE,,"pillu, Unjwar, Anjbar",Herb,W,Root,F
 724,Polypodium vulgare L.,POLYPODIACEAE,,Bisphaiz,Herb,W,Root,FU
-725,Pongamia pinnata (L.) Pierre,FABACEAE,Karanja,"Honge beej,",Tree,C/W,"Bark (Stem),",AF
+725,Pongamia pinnata (L.) Pierre,FABACEAE,Karanja,Honge beej,Tree,C/W,"Bark (Stem),",AF
 726,Portulaca oleracea L.,PORTULACACEAE,Kozuppa,"seed, Lonika",Herb,W,"Fruit (Seed),",AFSU
 727,Potentilla nepalensis Hook.,ROSACEAE,,Dori ghas,Herb,W,Root,A
 728,Pothos scandens L.,ARACEAE,,Bendarli,Climber,W,Leaf,F
@@ -733,20 +732,20 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 731,Premna latifolia Roxb.,VERBENACEAE,,Bakar,Tree,W,"Root,",A
 732,Premna serratifolia L.,VERBENACEAE,,Arnimool/,Shrub,W,Root,AFS
 733,Premna tomentosa Willd.,VERBENACEAE,,Sonachal,Tree,W,Bark (Stem),FS
-734,Prosopis cineraria (L.) Druce,MIMOSACEAE,,"Jhand,",Tree,W,Stem,AF
+734,Prosopis cineraria (L.) Druce,MIMOSACEAE,,Jhand,Tree,W,Stem,AF
 735,Prunus armeniaca L.,ROSACEAE,,"Chonkar, Chuli",Tree,C,Fruit (Seed),AUFTW
-736,Prunus avium (L.) L.,ROSACEAE,Elavalukam,"Wild cherry,",Tree,W,Fruit,A
+736,Prunus avium (L.) L.,ROSACEAE,Elavalukam,Wild cherry,Tree,W,Fruit,A
 737,Prunus cerasoides D.Don,ROSACEAE,Padmaka,Padamkasht,Tree,C/W,"Flower,",AFT
-738,Prunus dulcis (Mill.) D.A.Webb.,ROSACEAE,,"Badam,",Tree,C,"Bark (Stem),",AFH
-739,Prunus mahaleb L.,ROSACEAE,,"badam, Mahaleb,",Tree,C,Fruit,AU
+738,Prunus dulcis (Mill.) D.A.Webb.,ROSACEAE,,Badam,Tree,C,"Bark (Stem),",AFH
+739,Prunus mahaleb L.,ROSACEAE,,"badam, Mahaleb",Tree,C,Fruit,AU
 740,Pseudarthria viscida (L.) Wight & Arn.,FABACEAE,,Moovila,Shrub,W,"Leaf, Root",AFS
 741,Psidium guajava L.,MYRTACEAE,,Gujava,Tree,C,Leaf,FU
-742,Psoralea corylifolia L.,FABACEAE,Bakuchi,"Bawachi,",Herb,W,"Fruit, Root",AFHSTU
+742,Psoralea corylifolia L.,FABACEAE,Bakuchi,Bawachi,Herb,W,"Fruit, Root",AFHSTU
 743,Pterocarpus marsupium Roxb.,FABACEAE,Asana,Damul-,Tree,W,Wood,AFHSTU
 744,Pterocarpus santalinus L.f.,FABACEAE,Raktacandana,Raktachandana,Tree,W,Wood,AFSTU
 745,Pueraria lobata (Willd.) Ohwi,FABACEAE,,Mudgapar,Climber,C/W,"Root,",A
-746,Pueraria tuberosa (Roxb. ex Willd.) DC.,FABACEAE,"Vidari,","Surpaparni, Vidhari kand,",Climber,W,Root (Tuber),AFTU
-747,Punica granatum L. var. granatum,PUNICACEAE,Dadima,"Dadam chal,",Shrub,C/W,"Flower, Fruit",AFHSTU
+746,Pueraria tuberosa (Roxb. ex Willd.) DC.,FABACEAE,Vidari,"Surpaparni, Vidhari kand",Climber,W,Root (Tuber),AFTU
+747,Punica granatum L. var. granatum,PUNICACEAE,Dadima,Dadam chal,Shrub,C/W,"Flower, Fruit",AFHSTU
 748,Punica granatum L. var. nana Pers.,PUNICACEAE,,Anaar,Shrub,C,Flower,F
 749,Pyrus cydonia L.,ROSACEAE,,Bee dana,Tree,C,Fruit (Seed),F
 750,Quercus infectoria G.Olivier,FAGACEAE,Mayakku,Majuphal,Tree,I,Gall,AFSUW
@@ -756,11 +755,11 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 754,Rauvolfia tetraphylla L.,APOCYNACEAE,,"Buti, Barachandrika",Shrub,C/W,Root,F
 755,Rhaphidophora pertusa (Roxb.) Schott,ARACEAE,,Ganeshkanda,Climber,C/W,Whole Plant,AFS
 756,Rheum australe D.Don,POLYGONACEAE,,Revan chini,Herb,W,Root,A
-757,Rheum moorcroftianum Royle,POLYGONACEAE,,"Revand-chini,",Herb,W,Root,A
+757,Rheum moorcroftianum Royle,POLYGONACEAE,,Revand-chini,Herb,W,Root,A
 758,Rheum palmatum L.,POLYGONACEAE,,Revand-chini,Herb,W,Root,ASUW
 759,Rheum spiciforme Royle,POLYGONACEAE,,Amlaparni,Herb,W,Root,A
 760,Rheum webbianum Royle,POLYGONACEAE,,Revand-chini,Herb,W,Root,AU
-761,Rhinacanthus nasutus (L.) Kurz,ACANTHACEAE,,"Juyiparni,",Shrub,C/W,"Leaf, Root",AFS
+761,Rhinacanthus nasutus (L.) Kurz,ACANTHACEAE,,Juyiparni,Shrub,C/W,"Leaf, Root",AFS
 762,Rhododendron anthopogon D.Don,ERICACEAE,,Talisapatra,Shrub,W,Leaf,A
 763,Rhododendron campanulatum D.Don.,ERICACEAE,,Cherailu,Shrub,W,"Leaf, Wood",F
 764,Rhododendron lepidotum Wall.,ERICACEAE,,Talisa (Subs.),Shrub,W,Leaf,F
@@ -768,14 +767,14 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 766,Ricinus communis L.,EUPHORBIACEAE,Eranda,Arand,Shrub,C/W,"Leaf,",AFHSTUW
 767,Rosa alba L.,ROSACEAE,,Gulseoti,Shrub,C,Flower,AFSU
 768,Rosa centifolia L.,ROSACEAE,Satapatrika,Gulab,Shrub,C,Flower,AFSU
-769,Rosa damascena Mill.,ROSACEAE,,"Gulab,",Shrub,C,"Flower,",AFHSU
+769,Rosa damascena Mill.,ROSACEAE,,Gulab,Shrub,C,"Flower,",AFHSU
 770,Rosa indica L.,ROSACEAE,,Gulab,Shrub,C,Flower,FS
 771,Roscoea alpina Royle,ZINGIBERACEAE,,Kshirkakoli,Herb,W,Root,F
 772,Roscoea purpurea Sm.,ZINGIBERACEAE,,Kshirkakoli,Herb,W,Root,F
 773,Rosmarinus officinalis L.,LAMIACEAE,,Rosemary,Shrub,I,"Flower, Oil",FHW
 774,Rotula aquatica Lour.,LYTHRACEAE,,Pasanbheda,Herb,W,Root,AF
 775,Rourea santaloides Wight & Arn.,CONNARACEAE,,Varadara,Climber,W,Root,F
-776,Rubia cordifolia L.,RUBIACEAE,Manjistha,"Majith,",Climber,W,Root,AFSTU
+776,Rubia cordifolia L.,RUBIACEAE,Manjistha,Majith,Climber,W,Root,AFSTU
 777,Rubia sikkimensis Kurz,RUBIACEAE,,"ha, Naga",Climber,W,Root,F
 778,Rumex nepalensis Spreng.,POLYGONACEAE,,"Moyum, Yellow dock",Herb,W,Root,AHUW
 779,Ruta graveolens L.,RUTACEAE,,Sadab,Herb,C,"Fruit (Seed),",AFHSUW
@@ -794,25 +793,25 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 792,Salvia plebeia R.Br.,LAMIACEAE,,"Tuth, Kachora",Herb,W,Fruit (Seed),AS
 793,Salvia sclarea L.,LAMIACEAE,,Behman safed,Herb,I,Fruit (Seed),U
 794,Santalum album L.,SANTALACEAE,Svetacandana,Chandan,Tree,W,Wood,AFHSTUW
-795,Sapindus emarginatus Vahl.,SAPINDACEAE,,"Reetha,",Tree,W/C,"Bark (Stem),",AFU
+795,Sapindus emarginatus Vahl.,SAPINDACEAE,,Reetha,Tree,W/C,"Bark (Stem),",AFU
 796,Sapindus mukorossi Gaertn.,SAPINDACEAE,,Aretha mota,Tree,C/W,Fruit,A
 797,Saraca asoca (Roxb.) W.J.de Wilde,CAESALPINIACEAE,Ashoka,Ashoka,Tree,W,Bark (Stem),AFHS
-798,Sarcostemma viminale (L.) R.Br.,ASCLEPIADACEAE,,"Soma,",Climber,W,Whole Plant,A
+798,Sarcostemma viminale (L.) R.Br.,ASCLEPIADACEAE,,Soma,Climber,W,Whole Plant,A
 800,Saussurea costus (Falc.) Lipsch.,ASTERACEAE,Kustha,"Kuth, Uplet",Herb,C/W,"Root, Stem",AFSTU
 799,Saussurea hypoleuca Spreng. ex DC.,ASTERACEAE,,Kuth (Subs.),Herb,W,Root,F
 801,Schizachyrium exile (Hochot.) Stapf,POACEAE,,Sprkka,Herb,W,Whole Plant,A
 802,Schleichera oleosa (Lour.) Oken,SAPINDACEAE,,Kusum beeja,Tree,W,Fruit (Seed),AFS
 803,Schrebera swietenoides Roxb.,OLEACEAE,,Ghanti phal,Tree,W,"Bark (Stem),",AFST
 804,Scindapsus officinalis (Roxb.) Schott.,ARACEAE,Gajapippali,Gaj pipal,Climber,W,Fruit,AFSTU
-805,Securinega leucopyrus (Willd.) Mull.-Arg.,EUPHORBIACEAE,,"Hartho,",Shrub,W,"Leaf, Fruit",AFS
+805,Securinega leucopyrus (Willd.) Mull.-Arg.,EUPHORBIACEAE,,Hartho,Shrub,W,"Leaf, Fruit",AFS
 806,Selinum candollei DC.,APIACEAE,Mura,Mura,Herb,W,Root,A
 807,Selinum vaginatum (Edgew.) C.B.Clarke,APIACEAE,,Butkesh,Herb,W,Root,F
-808,Semecarpus anacardium L.f.,ANACARDIACEAE,Bhallataka,"Balave,",Tree,W,"Fruit, Root,",AFHSTU
+808,Semecarpus anacardium L.f.,ANACARDIACEAE,Bhallataka,Balave,Tree,W,"Fruit, Root,",AFHSTU
 809,Senna italica Mill.,CAESALPINIACEAE,,Nila aavaarai,Herb,W,"Leaf, Fruit",AFH
 810,Sesamum orientale L.,"orientale, PEDALIACEAE",Tila,Til,Herb,C,Fruit (Seed),AS
 811,Sesbania grandiflora (L.) Poir.,FABACEAE,Itkata,Agase,Tree,C,Fruit (Seed),AFSTU
 812,Sesbania speciosa Taub.,FABACEAE,,Seemai agathi,Tree,W/C,Whole Plant,F
-813,Seseli diffusum (Roxb. ex Sm.) Santapau,APIACEAE,,"Kirmani,",Herb,W,Fruit,A
+813,Seseli diffusum (Roxb. ex Sm.) Santapau,APIACEAE,,Kirmani,Herb,W,Fruit,A
 814,Setaria italica (L.) Beauv,POACEAE,,Kangni,Herb,C,Fruit (Seed),AFSTU
 815,Shorea robusta Gaertn.,DIPTEROCARPACEAE,,Raal,Tree,C/W,Resinous,AFSTU
 816,Sida acuta Burm.f.,MALVACEAE,,Bala,Herb,W,"Root,",AFS
@@ -820,16 +819,16 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 818,Sida rhombifolia L.,MALVACEAE,Mahabala,Bala,Herb,W,"Root,",AFS
 819,Silybum marianum (L.) Gaertn.,ASTERACEAE,,Milk thistle,Herb,C/W,Fruit (Seed),HW
 820,Simmondsia chinensis (Link),SIMMONDSIACEAE,,Jojoba,Shrub,C,Fruit,W
-821,Sinapis alba L.,BRASSICACEAE,,"Safedrai,",Herb,C/W,Fruit (Seed),AHS
+821,Sinapis alba L.,BRASSICACEAE,,Safedrai,Herb,C/W,Fruit (Seed),AHS
 822,Sisymbrium irio L.,BRASSICACEAE,Khubkalan,mKhuustbakradl an,Herb,W,Fruit (Seed),AU
-823,Skimmia laureola (DC.) Zucc. ex Walp.,RUTACEAE,,"Ner, Patrang,",Shrub,W,Leaf,F
+823,Skimmia laureola (DC.) Zucc. ex Walp.,RUTACEAE,,"Ner, Patrang",Shrub,W,Leaf,F
 824,Smilax aspera L.,SMILACACEAE,,Chopchi,Climber,W,Root,AH
 825,Smilax china L.,SMILACACEAE,Madhusnuhi,(CShuobbs.c)h ini,Climber,I,Root,ASU
-826,Smilax glabra Roxb.,SMILACACEAE,,"Chobchini,",Climber,W,Root,A
+826,Smilax glabra Roxb.,SMILACACEAE,,Chobchini,Climber,W,Root,A
 827,Smilax zeylanica L.,SMILACACEAE,,Chopchi,Climber,W,Root,AFS
 828,Solanum anguivi Lam.,SOLANACEAE,Brhati,"(Subs.), Katheli-badhi",Shrub,W,Root,AS
 829,Solanum melongena L.,SOLANACEAE,,Baingan,Herb,C,"Fruit, Leaf",AFSU
-830,Solanum nigrum L.,SOLANACEAE,Kakamaci,"Makoi,",Herb,W,"Fruit, Root,",AFHSTU
+830,Solanum nigrum L.,SOLANACEAE,Kakamaci,Makoi,Herb,W,"Fruit, Root,",AFHSTU
 831,Solanum torvum Sw.,SOLANACEAE,,Padarchunda,Shrub,C/W,"Fruit, Root",AFS
 832,Solanum trilobatum L.,SOLANACEAE,,Alarka,Climber,W,Root,AFS
 833,Solanum virginianum L.,SOLANACEAE,Kantakari,Kateli,Herb,W,"Fruit, Root,",AH
@@ -839,24 +838,24 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 837,Sphaeranthus africanus L.,ASTERACEAE,,Mundi,Herb,W,Flower,A
 838,Sphaeranthus amaranthoides Burm.,ASTERACEAE,,Cevayam,Herb,W,Flower,FS
 839,Sphaeranthus indicus L.,ASTERACEAE,Munditika,Gorak mundi,Herb,W,Flower,AFSTU
-840,Spilanthes oleracea L.,ASTERACEAE,,"Akarkara,",Herb,C/W,"Flower, Root",A
+840,Spilanthes oleracea L.,ASTERACEAE,,Akarkara,Herb,C/W,"Flower, Root",A
 841,Spondias pinnata (L.f.) Kurz,ANACARDIACEAE,Amrata,"mugali, Amate",Tree,W,Bark (Stem),AFSTU
-842,Stephania glabra (Roxb.) Miers,MENISPERMACEAE,,"Patha,",Climber,W,Root,A
+842,Stephania glabra (Roxb.) Miers,MENISPERMACEAE,,Patha,Climber,W,Root,A
 843,Sterculia foetida L.,STERCULIACEAE,,hJaan libada,Tree,W/C,"Fruit, Wood",AFS
-844,Sterculia urens Roxb.,STERCULIACEAE,,"Karaya,",Tree,W,Gum,AFSW
+844,Sterculia urens Roxb.,STERCULIACEAE,,Karaya,Tree,W,Gum,AFSW
 845,Stereospermum chelonoides (L.f.) DC.,BIGNONIACEAE,Patalai,"Kateera, Patala",Tree,W,Root,AFS
 846,Stereospermum colais (Buch.-Ham.,BIGNONIACEAE,,Patala,Tree,W,Root,AF
 847,Streblus asper Lour.,MORACEAE,Sakhotaka,Bajradanti,Tree,W,Root,AFS
 848,Strophanthus wightianus Wight,APOCYNACEAE,,Naithal,Climber,W,Root,F
-849,Strychnos nux-blanda A.W.Hill,LOGANIACEAE,,"Kuchla,",Tree,W,Fruit (Seed),F
-850,Strychnos nux-vomica L.,LOGANIACEAE,Visamusti,"(Subs.), Kuchla,",Tree,W,"Fruit (Seed),",AFHSTUW
-851,Strychnos potatorum L.f.,LOGANIACEAE,Kataka,"beeja, Nirmali,",Tree,W,Fruit (Seed),AFSTU
+849,Strychnos nux-blanda A.W.Hill,LOGANIACEAE,,Kuchla,Tree,W,Fruit (Seed),F
+850,Strychnos nux-vomica L.,LOGANIACEAE,Visamusti,"(Subs.), Kuchla",Tree,W,"Fruit (Seed),",AFHSTUW
+851,Strychnos potatorum L.f.,LOGANIACEAE,Kataka,"beeja, Nirmali",Tree,W,Fruit (Seed),AFSTU
 852,Stylocoryna lucens (Hook.f.) Gamble,RUBIACEAE,,"nuts, Paphanals",Shrub,W,Root,A
 853,Swertia alata (Royle ex D.Don),GENTIANACEAE,,Kiratatikta,Herb,W,Whole Plant,A
 854,Swertia angustifolia Ham.,GENTIANACEAE,,Chiraeta,Herb,W,Whole Plant,AU
 855,Swertia chirayita (Roxb. ex,GENTIANACEAE,Kiratatikta,Chiraiyata,Herb,W/C,Whole Plant,AFH
 856,Symplocos cochinchinensis S.Moore,SYMPLOCACEAE,,Lodhra,Tree,W,Bark (Stem),AFS
-857,Symplocos paniculata (Thunb.) Miq.,SYMPLOCACEAE,,"Lodhra,",Tree,W,Bark (Stem),AU
+857,Symplocos paniculata (Thunb.) Miq.,SYMPLOCACEAE,,Lodhra,Tree,W,Bark (Stem),AU
 858,Symplocos racemosa Roxb.,SYMPLOCACEAE,Lodhra,Pathani lodh,Tree,W,Bark (Stem),AFSTU
 859,Syzygium aromaticum (L.) Merr.,MYRTACEAE,Lavanga,"Laung, Cloves",Tree,C,Dried Flower,AFSTUW
 860,Syzygium caryophyllatum (L.) Alston,MYRTACEAE,,"Clove, Lavang",Tree,W,"Stem, Flower",AFSU
@@ -868,14 +867,14 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 866,Tamarindus indica L.,CAESALPINIACEAE,Cinca,Imli,Tree,C/W,"Fruit, Leaf,",AFSTU
 867,Tamarix indica Roxb.,TAMARICACEAE,,Jhan,Shrub,W,Bark (Stem),AFU
 868,Tanacetum vulgare L.,ASTERACEAE,,Tansy,Herb,I,Flower,HW
-869,Taraxacum officinale F.H.Wigg.,ASTERACEAE,,"Kanphul,",Herb,C/W,Root,AFHW
+869,Taraxacum officinale F.H.Wigg.,ASTERACEAE,,Kanphul,Herb,C/W,Root,AFHW
 870,Taxus wallichiana Zucc.,TAXACEAE,Sthauneya,Talispatra,Tree,W/C,Leaf,AFW
 871,Tecomella undulata (Sm.) Seem.,BIGNONIACEAE,,Rohitaka,Shrub,W,Bark (Stem),AT
 872,Tectona grandis L.f.,VERBENACEAE,Saka,Teak,Tree,C/W,Root,AFSTU
-873,Tephrosia purpurea (L.) Pers.,FABACEAE,,"Sarad foka,",Herb,W,"Leaf, Root,",AFSU
+873,Tephrosia purpurea (L.) Pers.,FABACEAE,,Sarad foka,Herb,W,"Leaf, Root,",AFSU
 874,Teramnus labialis (L.f.) Spreng.,FABACEAE,Masaparni,Masparni,Climber,W,Whole Plant,AFST
 875,Terminalia arjuna (Roxb. ex DC.),COMBRETACEAE,Arjuna,Arjun,Tree,W/C,"Fruit (Seed),",AFHSTU
-876,Terminalia bellirica (Gaertn.) Roxb.,COMBRETACEAE,Bibhitaka,"Behda,",Tree,W/C,Fruit,AFSU
+876,Terminalia bellirica (Gaertn.) Roxb.,COMBRETACEAE,Bibhitaka,Behda,Tree,W/C,Fruit,AFSU
 877,Terminalia chebula Retz.,COMBRETACEAE,Haritaki,"Bibhitaki, Harda, Himaj",Tree,W,"Fruit, Galls",AFHSTU
 878,Terminalia crenulata Roth,COMBRETACEAE,,Asan,Tree,W,Bark (Stem),AF
 879,Terminalia paniculata Roth,COMBRETACEAE,,Vanmaruthu,Tree,W,Bark (Stem),AFS
@@ -883,13 +882,13 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 881,Thalictrum foliolosum DC.,RANUNCULACEAE,,Mamira,Herb,W,Root,AFS
 882,Thespesia populnea (L.) Sol. ex Correa,MALVACEAE,Kapitan,Phalisa-Chhal,Tree,C,Bark (Stem),AFSU
 883,Thymus serpyllum L.,LAMIACEAE,,Ban,Herb,W,Whole Plant,AHU
-884,Tiliacora acuminata (Poir.) Miers ex,MENISPERMACEAE,,"Satar Farsi, Kappatiga,",Climber,C/W,Leaf,FS
-885,Tinospora cordifolia (Willd.) Miers,MENISPERMACEAE,Guduci,"Giloy, Galo,",Climber,W,Stem,AFHSTU
-886,Tinospora crispa (L.),MENISPERMACEAE,,"Giloy, Galo,",Climber,W,Stem,F
+884,Tiliacora acuminata (Poir.) Miers ex,MENISPERMACEAE,,"Satar Farsi, Kappatiga",Climber,C/W,Leaf,FS
+885,Tinospora cordifolia (Willd.) Miers,MENISPERMACEAE,Guduci,"Giloy, Galo",Climber,W,Stem,AFHSTU
+886,Tinospora crispa (L.),MENISPERMACEAE,,"Giloy, Galo",Climber,W,Stem,F
 887,Tinospora sinensis (Lour.) Merr.,MENISPERMACEAE,,Amrata,Climber,W,Stem,AFS
 888,Toddalia asiatica (L.) Lam.,RUTACEAE,,Janglikalimirch,Shrub,W,Root,AFS
 889,Toona ciliata M.Roem.,MELIACEAE,Tuni,Thooniya-,Tree,W,Bark (Stem),F
-890,Trachyspermum ammi (L.) Sprague,APIACEAE,Yavani,"Ajmo,",Herb,C,Fruit,AFSTU
+890,Trachyspermum ammi (L.) Sprague,APIACEAE,Yavani,Ajmo,Herb,C,Fruit,AFSTU
 891,Trachyspermum roxburghianum,APIACEAE,,"Ajwayan, Sath Ajwain",Herb,W,Fruit,AFSU
 892,Tragia involucrata L.,EUPHORBIACEAE,Vrscikalli,Barhanta,Climber,W,Root,AFS
 893,Trapa natans L.,TRAPACEAE,Srngataka,Singhada,Herb,C/W,Fruit,A
@@ -899,36 +898,36 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 897,Tribulus lanuginosus L.,ZYGOPHYLLACEAE,,Gokhru,Herb,W,Fruit,AU
 898,Tribulus rajasthanensis M.M.Bhandari,ZYGOPHYLLACEAE,,Gokhru (Subs.),Herb,W,Fruit,AU
 899,"Tribulus subramanyamii P.Singh,",ZYGOPHYLLACEAE,,Gokhru (Subs.),Herb,W,Fruit,AU
-900,Tribulus terrestris L.,ZYGOPHYLLACEAE,Goksura,"Gokhru,",Herb,W,Fruit,AFHSTU
+900,Tribulus terrestris L.,ZYGOPHYLLACEAE,Goksura,Gokhru,Herb,W,Fruit,AFHSTU
 901,Trichodesma zeylanicum (Burm.f.) R.Br.,BORAGINACEAE,,"ra, Dhadhona",Herb,W,Whole Plant,AFS
 902,Trichopus zeylanicus Gaertn.,DIOSCOREACEAE,,Arogyapacha,Herb,W,Root,F
 903,Trichosanthes anguina L.,CUCURBITACEAE,,Snakegourd,Climber,C,Stem,AST
 904,Trichosanthes cordata Roxb.,CUCURBITACEAE,,Vidari,Climber,W,Stem Root,A
 905,Trichosanthes cucumerina L.,CUCURBITACEAE,,Patol,Climber,W,Whole Plant,AFS
 906,Trichosanthes dioica Roxb.,CUCURBITACEAE,,"panchang, Patol",Climber,C,"Root, Leaf",AFHST
-907,Trichosanthes lobata Roxb.,CUCURBITACEAE,,"Patola,",Climber,W,Leaf,A
-908,Trichosanthes tricuspidata Lour.,CUCURBITACEAE,Visala,"Indrayan,",Climber,W,Root,AFS
+907,Trichosanthes lobata Roxb.,CUCURBITACEAE,,Patola,Climber,W,Leaf,A
+908,Trichosanthes tricuspidata Lour.,CUCURBITACEAE,Visala,Indrayan,Climber,W,Root,AFS
 909,Tridax procumbens L.,ASTERACEAE,,Jayanti,Herb,W,Whole Plant,AFS
 910,Trigonella corniculata (L.) L.,FABACEAE,,Kasuri Methi,Herb,W/C,Whole Plant,AUS
 911,Trigonella foenum-graecum L.,FABACEAE,Methi,Methi,Herb,C,Fruit (Seed),AFSUW
 912,Tulipa stellata Hook.,LILIACEAE,,Meethi,Herb,W,Whole Plant,F
-913,Tylophora indica (Burm.f.) Merr.,ASCLEPIADACEAE,,"Antamul,",Climber,W,Root,AFHS
+913,Tylophora indica (Burm.f.) Merr.,ASCLEPIADACEAE,,Antamul,Climber,W,Root,AFHS
 914,"Typha elephantina Grah., non Roxb.",TYPHACEAE,Potagala,Anaikkorai,Herb,W,Root,AFS
 915,Typhonium trilobatum (L.) Schott,ARACEAE,,Karunai,Herb,W,Root,FS
 916,Uncaria gambier Thwaites,RUBIACEAE,,Kath,Climber,I,Bark (Stem),AS
 917,Uraria lagopodioides (L.) DC.,FABACEAE,,Kalasi,Herb,W,Leaf,AFSU
 918,Uraria picta (Jacq.) DC.,FABACEAE,Prsniparni,Prshniparni,Herb,W,Root,AFST
 919,Uraria rufescens (DC.) Schindl.,FABACEAE,,Kalasi (Subs.),Herb,W,Root,AF
-920,Urginea indica (Roxb) Kunth. [=,LILIACEAE,,"Janglipyaz,",Herb,W,Root,ASU
+920,Urginea indica (Roxb) Kunth. [=,LILIACEAE,,Janglipyaz,Herb,W,Root,ASU
 921,Urtica dioica L.,URTICACEAE,,"squills, Nettle",Herb,W,Leaf,AHW
-922,Valeriana hardwickii Wall.,VALERIANACEAE,,"Tagar-ganth,",Herb,W,"Root,",AU
+922,Valeriana hardwickii Wall.,VALERIANACEAE,,Tagar-ganth,Herb,W,"Root,",AU
 923,Valeriana jatamansi Jones,VALERIANACEAE,Tagara,Musakbal,Herb,W,"Root,",AF
 924,Valeriana pyrolaefolia Decne.,VALERIANACEAE,,Mushkaba,Herb,W,Root,A
 925,Vanda tessellata (Roxb.) Hook. ex G.Don,ORCHIDACEAE,,Rasna,Herb,W,Root,AFSU
 926,Vateria indica L.,DIPTEROCARPACEAE,Saraja,Mandadhup,Tree,C/W,Root,AFSU
 927,Ventilago madraspatana Gaertn.,RHAMNACEAE,,Pitti,Climber,W,"Root, Stem",AFS
 928,Vernonia cinerea (L.) Less.,ASTERACEAE,Sahadevi,Dandotpala,Herb,W,"Leaf, Root,",AFSTU
-929,Vetiveria zizanioides (L.) Nash,POACEAE,Usira,"Lavancha,",Herb,W/C,Root,AFHSTU
+929,Vetiveria zizanioides (L.) Nash,POACEAE,Usira,Lavancha,Herb,W/C,Root,AFHSTU
 930,Vigna mungo (L.) Hepper,FABACEAE,,VUredtt iver,Herb,C,Fruit (Seed),AFS
 931,Vigna radiata (L.) R.Wilczek,FABACEAE,,Masha,Herb,C,"Root, Fruit",AF
 932,Vigna sublobata (Roxb.) Babu & Sharma,FABACEAE,,Masaparni,Herb,C,"Root,",AS
@@ -939,23 +938,23 @@ S.No.,Botanical Name,Family Name,API Sanskrit Names,Trade Name,Habit,Source,Part
 937,Viola pilosa Bi.,VIOLACEAE,,Banafasha,Herb,W,Flower,AF
 938,Vitex agnus-castus L.,VERBENACEAE,,Chaste tree,Shrub,I,Fruit,HU
 939,Vitex altissima L.f.,VERBENACEAE,,Myrole,Tree,W,Whole Plant,FS
-940,Vitex negundo L.,VERBENACEAE,"Nirgundi,",Neergundi,Shrub,W/C,"Fruit, Leaf,",AFSTU
+940,Vitex negundo L.,VERBENACEAE,Nirgundi,Neergundi,Shrub,W/C,"Fruit, Leaf,",AFSTU
 941,Vitis vinifera L.,VITACEAE,Draksa,Draksh,Climber,C,Fruit,AFSTU
 942,Walsura trifoliata (A.Juss.) Harms,MELIACEAE,,Valsura,Tree,W,Whole Plant,FS
 943,Wedelia chinensis (Osbeck) Merr.,ASTERACEAE,,Bhangra,Herb,C/W,Leaf,AF
 944,Withania coagulans Dunal,SOLANACEAE,,Paneer- dodi,Shrub,W,Fruit,AU
-945,Withania somnifera (L.) Dunal,SOLANACEAE,Asvagandha,"Ashwagandha,",Shrub,C/W,"Root,",AFHSTU
-946,Woodfordia fruticosa (L.) Kurz,LYTHRACEAE,Dhataki,"Dhaiphool,",Shrub,W,"Bark (Stem),",AFSTU
+945,Withania somnifera (L.) Dunal,SOLANACEAE,Asvagandha,Ashwagandha,Shrub,C/W,"Root,",AFHSTU
+946,Woodfordia fruticosa (L.) Kurz,LYTHRACEAE,Dhataki,Dhaiphool,Shrub,W,"Bark (Stem),",AFSTU
 947,Wrightia arborea (Dennst.) Mabb.,APOCYNACEAE,,Kutajah,Tree,W,"Fruit (Seed),",AF
 948,Wrightia tinctoria (Roxb.) R.Br.,APOCYNACEAE,,Indrajau,Tree,C/W,"Leaf,",AFHSU
 949,Xylia xylocarpa (Roxb.) Taub.,MIMOSACEAE,,Trumullu,Tree,W,Bark (Stem),AF
 950,Zanthoxylum acanthopodium DC.,RUTACEAE,,Kabab,Shrub,W,Fruit,ASU
-951,Zanthoxylum armatum DC.,RUTACEAE,"Tejovati,","Tummad, Tejbal",Shrub,W,Fruit,A
+951,Zanthoxylum armatum DC.,RUTACEAE,Tejovati,"Tummad, Tejbal",Shrub,W,Fruit,A
 952,Zanthoxylum nitidum (Roxb.) DC.,RUTACEAE,,Kumkumada,Shrub,W,Bark (Stem),F
-953,Zanthoxylum rhetsa (Roxb.) DC.,RUTACEAE,,"Tejbal,",Tree,W,"Fruit, Flower",AFS
+953,Zanthoxylum rhetsa (Roxb.) DC.,RUTACEAE,,Tejbal,Tree,W,"Fruit, Flower",AFS
 954,Zea mays L.,POACEAE,,"Triphala, Maize",Herb,C,Fruit (Seed),AFHSUW
 955,Zehneria umbellata (Klein) Thwaites,CUCURBITACEAE,,Karuvikkilann,Climber,W,Root,FS
-956,Zingiber officinale Roscoe,ZINGIBERACEAE,"Sunthi,","u, Soonth, Sonth",Herb,C,"Root,",AFSU
+956,Zingiber officinale Roscoe,ZINGIBERACEAE,Sunthi,"u, Soonth, Sonth",Herb,C,"Root,",AFSU
 957,Zingiber zerumbet (L.) Roscoe ex Sm.,ZINGIBERACEAE,,Narkachur,Herb,C/W,Fruit,AFSU
 958,Ziziphus jujuba (L.) Gaertn.,RHAMNACEAE,Kola,Ber,Tree,C/W,Fruit,AFSTU
 959,Ziziphus sativa Gaertn.,RHAMNACEAE,,Unnab,Tree,W,Fruit,AFU

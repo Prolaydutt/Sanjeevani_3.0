@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.core.config import get_settings
+from app.core.rate_limit import RateLimitMiddleware
 from app.db.session import check_db_health
 from app.routers import auth, cost, facilities, medicines, news, prescriptions, reports, support, symptoms
 from app.schemas.all import HealthStatusResponse
@@ -35,6 +36,7 @@ app = FastAPI(
 
 # Needed by Authlib OAuth state storage
 app.add_middleware(SessionMiddleware, secret_key=settings.jwt_secret)
+app.add_middleware(RateLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,

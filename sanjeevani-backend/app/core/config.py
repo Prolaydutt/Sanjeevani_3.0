@@ -32,7 +32,8 @@ class Settings(BaseSettings):
     geoapify_key: str = ""
     geoapify_api_key: str = ""
 
-    # Email / SMTP (Layer 3 & Support)
+    # Email: Resend HTTPS API (production) & Mailpit SMTP (local dev)
+    resend_api_key: str = ""
     smtp_user: str = ""
     smtp_pass: str = ""
     smtp_host: str = ""

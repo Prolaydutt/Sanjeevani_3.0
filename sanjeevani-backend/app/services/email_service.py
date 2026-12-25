@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from email.message import EmailMessage
 import logging
 from pathlib import Path
 import aiosmtplib
+import httpx
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app.core.config import get_settings
@@ -12,6 +12,7 @@ from app.core.config import get_settings
 logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[1] / "templates" / "email"
+RESEND_API_URL = "https://api.resend.com/emails"
 
 _jinja_env = Environment(
     loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -19,62 +20,69 @@ _jinja_env = Environment(
 )
 
 
-@dataclass(frozen=True)
-class SmtpTransportConfig:
-    host: str
-    port: int
-    use_tls: bool
-    start_tls: bool
-    username: str
-    password: str
-    from_email: str
-
-
-def is_smtp_configured() -> bool:
+def is_email_configured() -> bool:
     s = get_settings()
-    if s.smtp_host.strip():
+    if s.resend_api_key.strip():
         return True
-    return bool(s.smtp_user.strip() and s.smtp_pass.strip())
+    if s.app_env == "development" and s.smtp_host.strip():
+        return True
+    return False
 
 
-def resolve_smtp_config() -> SmtpTransportConfig:
-    s = get_settings()
-    host = s.smtp_host.strip()
-    user = s.smtp_user.strip()
-    password = s.smtp_pass
-    from_email = s.from_email.strip() or user or "noreply@sanjeevani.local"
+# Backwards-compatible alias used by auth/support routers and lifespan
+is_smtp_configured = is_email_configured
 
-    if not host:
-        domain_source = user or from_email
-        domain = domain_source.rsplit("@", 1)[-1].lower() if "@" in domain_source else ""
-        if domain == "gmail.com":
-            host, port, use_tls, start_tls = "smtp.gmail.com", 465, True, False
-        elif domain in {"outlook.com", "hotmail.com", "live.com"}:
-            host, port, use_tls, start_tls = "smtp.office365.com", 587, False, True
-        elif domain == "yahoo.com":
-            host, port, use_tls, start_tls = "smtp.mail.yahoo.com", 465, True, False
-        else:
-            raise ValueError(
-                "SMTP_HOST is required when using a custom or non-preset email domain."
-            )
-    else:
-        port = s.smtp_port or (465 if s.smtp_secure else 587)
-        if port == 465:
-            use_tls, start_tls = True, False
-        elif port == 587:
-            use_tls, start_tls = False, True
-        else:
-            use_tls = bool(s.smtp_secure)
-            start_tls = False
 
-    return SmtpTransportConfig(
-        host=host,
+async def _send_via_resend(
+    *,
+    api_key: str,
+    from_email: str,
+    to_email: str,
+    subject: str,
+    html_body: str,
+    text_body: str,
+) -> None:
+    payload = {
+        "from": from_email,
+        "to": [to_email],
+        "subject": subject,
+        "html": html_body,
+        "text": text_body,
+    }
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        resp = await client.post(RESEND_API_URL, json=payload, headers=headers)
+        resp.raise_for_status()
+
+
+async def _send_via_mailpit(
+    *,
+    host: str,
+    port: int,
+    use_tls: bool,
+    from_email: str,
+    to_email: str,
+    subject: str,
+    html_body: str,
+    text_body: str,
+) -> None:
+    msg = EmailMessage()
+    msg["From"] = from_email
+    msg["To"] = to_email
+    msg["Subject"] = subject
+    msg.set_content(text_body)
+    msg.add_alternative(html_body, subtype="html")
+
+    await aiosmtplib.send(
+        msg,
+        hostname=host,
         port=port,
         use_tls=use_tls,
-        start_tls=start_tls,
-        username=user,
-        password=password,
-        from_email=from_email,
+        start_tls=False,
+        timeout=15.0,
     )
 
 
@@ -85,26 +93,35 @@ async def send_email(
     html_body: str,
     text_body: str,
 ) -> None:
-    cfg = resolve_smtp_config()
-    msg = EmailMessage()
-    msg["From"] = cfg.from_email
-    msg["To"] = to_email
-    msg["Subject"] = subject
-    msg.set_content(text_body)
-    msg.add_alternative(html_body, subtype="html")
+    s = get_settings()
+    from_email = s.from_email.strip() or "Sanjeevani <noreply@sanjeevani.local>"
+    resend_key = s.resend_api_key.strip()
 
-    send_kwargs: dict[str, object] = {
-        "hostname": cfg.host,
-        "port": cfg.port,
-        "use_tls": cfg.use_tls,
-        "start_tls": cfg.start_tls,
-        "timeout": 15.0,
-    }
-    if cfg.username and cfg.password:
-        send_kwargs["username"] = cfg.username
-        send_kwargs["password"] = cfg.password
+    if resend_key:
+        await _send_via_resend(
+            api_key=resend_key,
+            from_email=from_email,
+            to_email=to_email,
+            subject=subject,
+            html_body=html_body,
+            text_body=text_body,
+        )
+        return
 
-    await aiosmtplib.send(msg, **send_kwargs)
+    if s.app_env == "development" and s.smtp_host.strip():
+        await _send_via_mailpit(
+            host=s.smtp_host.strip(),
+            port=s.smtp_port or 1025,
+            use_tls=bool(s.smtp_secure),
+            from_email=from_email,
+            to_email=to_email,
+            subject=subject,
+            html_body=html_body,
+            text_body=text_body,
+        )
+        return
+
+    raise RuntimeError("Email provider not configured (set RESEND_API_KEY, or Mailpit in development).")
 
 
 def _first_name(full_name: str | None) -> str:
@@ -121,11 +138,11 @@ async def send_password_reset_otp_email(
     expires_minutes: int = 10,
 ) -> None:
     s = get_settings()
-    if not is_smtp_configured():
+    if not is_email_configured():
         if s.app_env == "development":
             print(f"[DEV ONLY] Password reset OTP for {to_email}: {otp}")
             return
-        logger.warning("SMTP is not configured; cannot send password reset email.")
+        logger.warning("Email provider is not configured; cannot send password reset email.")
         return
 
     ctx = {
@@ -150,11 +167,11 @@ async def send_google_account_notice_email(
     full_name: str | None,
 ) -> None:
     s = get_settings()
-    if not is_smtp_configured():
+    if not is_email_configured():
         if s.app_env == "development":
             print(f"[DEV ONLY] Google sign-in notice for {to_email}: use Continue with Google.")
             return
-        logger.warning("SMTP is not configured; cannot send Google account notice email.")
+        logger.warning("Email provider is not configured; cannot send Google account notice email.")
         return
 
     ctx = {
@@ -182,11 +199,11 @@ async def send_complaint_emails(
     ticket_id: str,
 ) -> None:
     s = get_settings()
-    if not is_smtp_configured():
+    if not is_email_configured():
         if s.app_env == "development":
             print(f"[DEV ONLY] Complaint {ticket_id} logged for {user_email} ({category_label})")
             return
-        logger.warning("SMTP is not configured; skipping complaint confirmation emails.")
+        logger.warning("Email provider is not configured; skipping complaint confirmation emails.")
         return
 
     ctx = {

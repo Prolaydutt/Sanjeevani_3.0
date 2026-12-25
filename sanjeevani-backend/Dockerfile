@@ -20,4 +20,5 @@ RUN python scripts/train_nlp.py
 
 EXPOSE 8000
 
-CMD ["gunicorn", "app.main:app", "-k", "uvicorn.workers.UvicornWorker", "-w", "2", "-b", "0.0.0.0:8000"]
+# Single worker keeps RSS well under Render's 512 MB free-tier limit; binds to $PORT
+CMD ["sh", "-c", "gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 1 -b 0.0.0.0:${PORT:-8000}"]

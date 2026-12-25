@@ -66,7 +66,8 @@ def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tu
             continue
 
         hindi_name = str(row.get("Hindi Name") or row.get("hindi_name") or "")
-        sanskrit_name = str(row.get("Marathi Name") or row.get("sanskrit_name") or "")
+        marathi_name = str(row.get("Marathi Name") or "")
+        sanskrit_name = str(row.get("sanskrit_name") or marathi_name)
         dosha = str(row.get("Doshas") or row.get("dosha") or "")
         ayurvedic_herbs = str(row.get("Ayurvedic Herbs") or row.get("ayurvedic_herbs") or "")
         formulation = str(row.get("Formulation") or row.get("formulation") or "")
@@ -130,11 +131,24 @@ def _csv_branch_sync(query: str, tokens: list[str], predicted_intent: str) -> tu
         common_name = str(row.get("Trade Name") or row.get("common_name") or "").strip()
         part_used = str(row.get("Part(s) Used") or row.get("part_used") or "").strip()
         source_reference = str(row.get("Source") or row.get("source_reference") or "").strip()
-        primary_indications = str(row.get("Med. Sys. Tag") or row.get("primary_indications") or "").strip()
-        rasa = str(row.get("Family Name") or row.get("rasa") or "").strip()
-        virya = str(row.get("Habit") or row.get("virya") or "").strip()
+        med_sys_tag = str(row.get("Med. Sys. Tag") or "").strip()
+        family_name = str(row.get("Family Name") or "").strip()
+        habit = str(row.get("Habit") or "").strip()
+
+        # Med. Sys. Tag holds medical system codes (e.g. AFU), not clinical indications.
+        primary_indications = str(row.get("primary_indications") or "").strip()
+        rasa = str(row.get("rasa") or "").strip()
+        virya = str(row.get("virya") or "").strip()
         vipaka = str(row.get("vipaka") or "").strip()
         dosha_action = str(row.get("dosha_action") or "").strip()
+
+        if not source_reference and med_sys_tag:
+            source_reference = f"Systems: {med_sys_tag}"
+        elif med_sys_tag:
+            source_reference = f"{source_reference} · Systems: {med_sys_tag}"
+        if family_name or habit:
+            meta = " · ".join(p for p in [family_name, habit] if p)
+            source_reference = f"{source_reference} ({meta})" if source_reference else meta
 
         score = 0.0
         plant_keys = f"{sanskrit_name} {common_name} {botanical_name}".lower()
